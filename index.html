@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dinheiro na Moral</title>
 <meta name="claude:search" content="Jogo educativo de educação financeira para crianças, adolescentes e adultos, com trilhas por idade, módulos com cinco níveis e chefões. O jogador paga compras com moedas e notas do Real, decide entre querer e precisar e ganha moedas virtuais, medalhas e patentes. Tem ranking, missão do dia e painel do professor para turmas e tarefas. Visual colorido em verde e dourado, com um porquinho mascote.">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -60,6 +64,16 @@ label{font-weight:800;display:block;margin:12px 0 6px}
 .sav{font-size:24px;background:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
 .stit{font-size:13px;font-weight:800;background:var(--ink);color:var(--gold);border-radius:8px;padding:6px 8px;min-height:44px;display:grid;place-items:center}
 .bank{border-left:8px solid var(--g)}
+body.dal .flash.ok{background:#1d4ed8ee}body.dal .flash.no{background:#c2410cee}
+body.dal .warn{color:#c2410c}body.dal .choice .p{border-color:#1d4ed8;color:#1d4ed8}body.dal .choice .q{border-color:#c2410c;color:#9a3412}
+.spk{position:absolute;right:20px;margin-top:-6px;background:#eef6f1;border:0;border-radius:12px;width:44px;height:44px;font-size:22px}
+#qp{position:relative}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.tog:first-of-type{border-top:0}
+.sw{width:56px;height:32px;border-radius:16px;border:0;background:#c5d3cb;position:relative;flex:none;padding:0}
+.sw::after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:var(--g)}.sw.on::after{left:28px}
+body.dal .sw.on{background:#1d4ed8}
 .desf{background:#fff1e6;border-left:8px solid #ff7a00}
 .cyc{border-left:8px solid #1e66f5}
 .ev{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;padding:5px 0;font-size:14px}
@@ -659,7 +673,7 @@ $('#enta').addEventListener('click',()=>{
   if(!/^[A-Za-zÀ-ÿ]{3,15}$/.test(n))return er.textContent='Use de 3 a 15 letras, sem números, espaços ou símbolos.';
   er.textContent='';const t=$('#turma').value;
   if(DB.alunos[k]){Object.assign(DB.alunos[k],{turma:t,trilha:TRI,av:AV})}else DB.alunos[k]=novo(n,t,TRI,AV);
-  DB.alunos[k].ult=today();U={tipo:'aluno',key:k};save();saveSess();home()});
+  DB.alunos[k].ult=today();U={tipo:'aluno',key:k};save();saveSess();home();convite()});
 function logout(){if(FS)pushAll();U=null;try{localStorage.removeItem(KEY+'_s')}catch(e){}renderLogin()}
 
 /* ===== início ===== */
@@ -679,6 +693,8 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   <div class="poupa"><span class="f">🐷</span><p><b>Poupa diz:</b> ${esc(pick(TIPS))}</p></div>
   <h2 class="sec">Módulos</h2>
   <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span><span class="ic">${x.ic}</span><b>${x.nome}</b><span>${x.desc}</span><span class="small">${x.rec==='Todas as trilhas'?'':'Indicado: '+x.rec}</span><span class="tr">${trophy(s)}${s&&s.max&&!s.done?'Nível '+s.max+'/5':''}</span></button>`}).join('')}</div>
+  ${podeInstalar()?'<button class="btn gold" id="instb" style="width:100%;margin-top:16px">📲 Instalar o app no celular</button>':''}
+  ${ajustesHTML()}
   <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.</p>`;
   show('home')}
 $('#homebody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
@@ -702,6 +718,7 @@ function nextQ(){
   do{q=GEN[G.mid](lv,me().trilha);n++}while(G.used.has(q.key)&&n<60);G.used.add(q.key);G.cur=q;hud();
   if(G.boss)$('#qp').insertAdjacentHTML('beforeend','');
   RENDER[q.t](q);
+  if(CFG.voz&&TTS)$('#qp').insertAdjacentHTML('afterbegin','<button class="spk" id="spk" aria-label="Ouvir de novo">🔊</button>');falaQ(q);
   if(G.boss){$('#qp').insertAdjacentHTML('afterbegin',`<div class="bossbox">${MODMAP[G.mid].boss.ic}</div>`);timer(15)}}
 function timer(s){clearInterval(G.tm);const end=Date.now()+s*1000;const f=$('#tfill');f.style.width='100%';
   G.tm=setInterval(()=>{const l=end-Date.now();f.style.width=Math.max(0,l/(s*10))+'%';if(l<=0){clearInterval(G.tm);answer(false,'Tempo esgotado!')}},100)}
@@ -714,6 +731,7 @@ function answer(ok,exp){
   else{G.er++;G.lvlErr++;G.seq=0;a.er++;if(!G.boss)G.lives--}
   hud();
   checkMission(a);save();
+  fala(ok?'Acertou!':'Errou. '+(exp||''));
   const pa=$('#pa');pa.insertAdjacentHTML('beforeend',`<div class="flash ${ok?'ok':'no'}"><div><big>${ok?'✔':'✘'}</big>${ok?pick(['Na moral!','Mandou bem!','Isso aí!','Certinho!']):esc(exp||'Não foi dessa vez.')}</div></div>`);
   setTimeout(()=>{if(!G)return;G.lock=false;
     if(G.boss){if(!ok)return bossEnd(false);G.q++;return nextQ()}
@@ -732,7 +750,7 @@ function bossEnd(win){const a=me(),s=modS(a,G.mid),x=MODMAP[G.mid];s.bossAvail=f
   if(win){const p=Math.round(200*mult());gain(a,p);s.boss=true;medal(a,'boss_'+G.mid);save();
     modal(`<div class="big">🥇</div><h2>Chefão derrotado!</h2><p>Você venceu <b>${x.boss.nome}</b> e ganhou <b>+${p}</b> Moralzinhas e o troféu de ouro.</p>`,[['Início',home]])}
   else{save();modal(`<div class="big">${x.boss.ic}</div><h2>O chefão venceu</h2><p>Conquiste o módulo de novo para ter outra chance contra <b>${x.boss.nome}</b>.</p>`,[['Início',home]])}}
-document.addEventListener('click',e=>{if(e.target.id!=='quit'||!G)return;
+document.addEventListener('click',e=>{if(e.target.id==='spk'&&G&&G.cur)return falaQ(G.cur);if(e.target.id!=='quit'||!G)return;
   modal('<h2>Sair da partida?</h2><p>Você mantém as Moralzinhas que já ganhou.</p>',[['Sair',()=>{clearInterval(G.tm);if(G.boss)modS(me(),G.mid).bossAvail=false;save();home()}],['Continuar',()=>{}]])});
 
 /* ===== telas das perguntas ===== */
@@ -844,6 +862,38 @@ $('#lojabody').addEventListener('click',e=>{const a=me();
   if(a.moral<x[4])return modal(`<div class="big">🐷</div><h2>Faltam ${x[4]-a.moral}</h2><p>Você tem ${a.moral} Moralzinhas e ${esc(x[3])} custa ${x[4]}.</p><p class="small mut">Que tal continuar jogando e guardar até lá? Isso é ter uma meta!</p>`,[['Entendi',()=>{}]]);
   modal(`<div class="big">${x[1]==='av'?x[2]:'🛍️'}</div><h2>Comprar?</h2><p><b>${esc(x[3])}</b> por <b>${x[4]}</b> Moralzinhas.</p><p>Você tem ${a.moral} e vai ficar com <b>${a.moral-x[4]}</b>.</p><p class="small mut">É um desejo ou uma necessidade? Seus pontos do ranking não diminuem.</p>`,
     [['Comprar',()=>{a.moral-=x[4];a.inv.push(id);medal(a,'compra1');if(a.inv.length>=5)medal(a,'colecao');toast('🛍️ Comprado!');use()}],['Agora não',()=>{}]])});
+
+/* ===== acessibilidade: voz e daltonismo ===== */
+let CFG={voz:false,dal:false};try{CFG=Object.assign(CFG,JSON.parse(localStorage.getItem('dnm_cfg')||'{}'))}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem('dnm_cfg',JSON.stringify(CFG))}catch(e){}document.body.classList.toggle('dal',CFG.dal)};
+document.body.classList.toggle('dal',CFG.dal);
+const TTS=!!window.speechSynthesis;
+const falaTxt=t=>String(t).replace(/R\$ ?([\d.]+),(\d\d)/g,(m,r,c)=>{r=r.replace(/\./g,'');const R=+r,C=+c;return(R?R+(R===1?' real':' reais'):'')+(R&&C?' e ':'')+(C?C+(C===1?' centavo':' centavos'):'')+(!R&&!C?'zero reais':'')}).replace(/%/g,' por cento').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu,'').replace(/×/g,' vezes ').replace(/÷/g,' dividido por ').replace(/−/g,' menos ');
+function fala(t){if(!CFG.voz||!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(falaTxt(t));u.lang='pt-BR';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/pt[-_]BR/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function falaQ(q){if(!CFG.voz)return;let t='';
+  if(q.t==='m1')t=`${q.it[1]} custa ${brl(q.price)}. `+(q.troco?`O cliente pagou com ${brl(q.paid)}. Monte o troco.`:'Pague o valor exato.');
+  else if(q.t==='m2a')t=`${q.txt}. Quero ou preciso?`;
+  else if(q.t==='m2b')t=`O dinheiro só dá para um. O que vem primeiro? ${q.a}, ou ${q.b}?`;
+  else t=`${q.txt}. `+q.opts.map((o,i)=>`Opção ${i+1}: ${o}.`).join(' ');
+  if(G&&G.boss)t='Chefão! '+t;fala(t)}
+function ajustesHTML(){return`<div class="card"><b>⚙️ Acessibilidade</b>
+  <div class="tog"><span>🔊 Voz: ler as perguntas em voz alta${TTS?'':' <span class="small mut">(este aparelho não tem voz)</span>'}</span><button class="sw ${CFG.voz?'on':''}" data-cfg="voz" aria-label="Voz" aria-pressed="${CFG.voz}"></button></div>
+  <div class="tog"><span>🎨 Modo daltonismo: azul e laranja no lugar de verde e vermelho</span><button class="sw ${CFG.dal?'on':''}" data-cfg="dal" aria-label="Modo daltonismo" aria-pressed="${CFG.dal}"></button></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cfg]');if(!b)return;const k=b.dataset.cfg;CFG[k]=!CFG[k];saveCfg();
+  b.classList.toggle('on',CFG[k]);b.setAttribute('aria-pressed',CFG[k]);if(k==='voz'&&CFG.voz)fala('Voz ligada. Vou ler as perguntas para você.');if(k==='voz'&&!CFG.voz&&TTS)speechSynthesis.cancel()});
+
+/* ===== app instalável ===== */
+let DEFP=null;const STANDALONE=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFP=e;if(CUR==='home')home()});
+addEventListener('appinstalled',()=>{DEFP=null;toast('📲 App instalado!')});
+const podeInstalar=()=>!STANDALONE()&&(DEFP||IOS)&&location.protocol==='https:'&&!/claude/.test(location.hostname);
+function instalar(){if(DEFP){DEFP.prompt();DEFP.userChoice.finally(()=>{DEFP=null;if(CUR==='home')home()})}
+  else if(IOS)modal('<div class="big">📲</div><h2>Instalar no iPhone</h2><p>Toque em <b>Compartilhar</b> (o quadrado com a seta ⬆️) e depois em <b>Adicionar à Tela de Início</b>.</p>',[['Entendi',()=>{}]])}
+function convite(){let vis=false;try{vis=sessionStorage.getItem('dnm_conv')}catch(e){}if(vis||!podeInstalar())return;try{sessionStorage.setItem('dnm_conv','1')}catch(e){}
+  modal('<div class="big">🐷</div><h2>Instale o app!</h2><p>Coloque o Dinheiro na Moral na tela do seu celular e abra com um toque, como um aplicativo.</p>',[['Instalar',instalar],['Agora não',()=>{}]])}
+document.addEventListener('click',e=>{if(e.target.closest('#instb'))instalar()});
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ===== painel do professor e do adm ===== */
 let PT='turmas',RT=null;
