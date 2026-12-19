@@ -60,6 +60,11 @@ label{font-weight:800;display:block;margin:12px 0 6px}
 .sav{font-size:24px;background:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
 .stit{font-size:13px;font-weight:800;background:var(--ink);color:var(--gold);border-radius:8px;padding:6px 8px;min-height:44px;display:grid;place-items:center}
 .bank{border-left:8px solid var(--g)}
+.desf{background:#fff1e6;border-left:8px solid #ff7a00}
+.cyc{border-left:8px solid #1e66f5}
+.ev{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;padding:5px 0;font-size:14px}
+.ev b{text-align:right}
+.eb{height:14px;background:#e3efe8;border-radius:7px;overflow:hidden}.eb i{display:block;height:100%;background:var(--g);border-radius:7px}
 .bank .btn{font-size:15px;padding:10px 8px}
 .tri button,.avs button{background:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 4px;min-height:48px}
 .tri button b{display:block;font-size:16px}
@@ -319,6 +324,7 @@ const MEDALS=[
 [['m3','🧾','Mestre do Troco'],['m4','🫙','Guardião dos Potes'],['m5','🎯','Meta Batida'],['m6','🛒','Rei da Barganha'],['m7','🍋','Empreendedor Mirim'],['m8','🕵️','Caçador de Golpes'],['m9','📊','Domador de Juros'],['m10','💳','Zero Dívidas'],['m11','🎈','Anti-Inflação'],['m12','🌳','Investidor de Primeira'],['m13','📜','Consumidor Consciente'],['m14','💼','Adulto na Moral'],['m15','🎲','Mês na Moral']].forEach(([id,ic,n],i)=>MEDALS.push([id,ic,n,'Conquistou o Módulo '+(i+3)]));
 MODS.slice(2).forEach(m=>MEDALS.push(['boss_'+m.id,m.boss.ic,'Venceu '+m.boss.nome,'Chefão do Módulo '+m.id.slice(1)]));
 MEDALS.push(['compra1','🛍️','Primeira Compra','Comprou na lojinha'],['colecao','🧺','Colecionador','Tem 5 itens da loja'],['banco1','🏦','Primeiro Investimento','Guardou no Banco do Poupa'],['juros100','📈','Primeiros Juros','Recebeu juros do Banco do Poupa']);
+MEDALS.push(['camp1','🥇','Campeão do Ciclo','1º lugar geral num ciclo'],['camp2','🥈','Vice do Ciclo','2º lugar geral num ciclo'],['camp3','🥉','Pódio do Ciclo','3º lugar geral num ciclo'],['desafio','🔥','Desafio Cumprido','Cumpriu um Desafio da semana']);
 MEDALS.push(['todos','👑','Magnata Completo','Conquistou os 15 módulos']);
 const PAT=[[0,'Moedinha'],[300,'Poupador'],[1000,'Esperto'],[2500,'Investidor'],[5000,'Magnata na Moral']];
 const MIS=[
@@ -583,15 +589,26 @@ const modS=(a,id)=>a.mods[id]||(a.mods[id]={max:0,done:false,bossAvail:false,bos
 const pat=v=>{let p=PAT[0],nx=null;for(let i=0;i<PAT.length;i++){if(v>=PAT[i][0]){p=PAT[i];nx=PAT[i+1]||null}}return{p,nx}};
 function dly(a){if(!a.daily||a.daily.d!==today())a.daily={d:today(),levels:0,best:0,m2:0,ac:0,ok:false};return a.daily}
 function missao(){let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))%9973;return MIS[h%MIS.length]}
-function gain(a,p){a.moral+=p;a.total+=p;if(a.total>=1000)medal(a,'mil')}
-function fixA(a){if(a.total==null)a.total=a.moral;a.inv=a.inv||[];a.eq=a.eq||{};a.banco=a.banco||{s:0,last:today(),j:0};a.tf=a.tf||[];return a}
+/* ciclos de 14 dias: começam segunda 00:00 (Brasília), 1º ciclo em 14/12/2026 */
+const C0=Date.UTC(2026,11,14,3,0),CD=14*864e5;
+const cyc=()=>Math.max(0,Math.floor((Date.now()-C0)/CD));
+const cdate=ms=>new Date(ms).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit'});
+const cIni=k=>cdate(C0+k*CD),cFim=k=>cdate(C0+(k+1)*CD-1);
+const cLeft=()=>Math.ceil((C0+(cyc()+1)*CD-Date.now())/864e5);
+function ensureCycle(a){const c=cyc();if(!a.cic)a.cic={n:c,pts:0,done:{}};a.hist=a.hist||{};
+  if(a.cic.n!==c){if(a.cic.pts)a.hist[a.cic.n]=a.cic.pts;Object.keys(a.hist).forEach(k=>{if(+k<c-12)delete a.hist[k]});a.cic={n:c,pts:0,done:{}}}}
+const ptsC=(x,k)=>x.cic&&x.cic.n===k?x.cic.pts:(x.hist&&x.hist[k])||0;
+function podio(L,k){return L.filter(x=>ptsC(x,k)>0).sort((x,y)=>ptsC(y,k)-ptsC(x,k)).slice(0,3)}
+function campMedals(a){if(a.staff)return;const c=cyc(),L=alunos();for(let k=c-1;k>=Math.max(0,c-6);k--){const i=podio(L,k).indexOf(a);if(i>=0)medal(a,'camp'+(i+1))}}
+function gain(a,p){ensureCycle(a);a.cic.pts+=p;a.moral+=p;a.total+=p;if(a.total>=1000)medal(a,'mil')}
+function fixA(a){if(a.total==null)a.total=a.moral;a.inv=a.inv||[];a.eq=a.eq||{};a.banco=a.banco||{s:0,last:today(),j:0};a.tf=a.tf||[];ensureCycle(a);return a}
 function medal(a,id){if(a.medals.includes(id))return;a.medals.push(id);const m=MEDALS.find(x=>x[0]===id);if(m)toast(`🏅 Nova medalha: ${m[2]}`)}
 function checkMission(a){const d=dly(a);if(!d.ok&&missao().t(d)){d.ok=true;gain(a,50);medal(a,'missao');toast('🎯 Missão do dia cumprida! +50')}}
 function water(a){const t=today();if(a.cof.last===t)return;a.cof.days=a.cof.last===yest()?a.cof.days+1:1;a.cof.last=t;
   const b=Math.min(100,a.cof.days*5);gain(a,b);toast(`🐷 Seu cofrinho rendeu +${b} (${a.cof.days} ${a.cof.days>1?'dias seguidos':'dia'})`);
   if(a.cof.days>=3)medal(a,'cof3');if(a.cof.days>=7)medal(a,'cof7')}
 const feito=(t,x)=>(x.tf&&x.tf.includes(t.id))||(t.feitos||[]).includes(x.nick);
-function tasksCheck(a,mid,lv){if(a.staff)return;DB.tarefas.filter(t=>t.turma===a.turma&&t.mod===mid&&lv>=t.nivel&&today()<=t.prazo&&!feito(t,a)).forEach(t=>{a.tf=a.tf||[];a.tf.push(t.id);gain(a,20);medal(a,'tarefa');toast('📘 Tarefa concluída! +20')})}
+function tasksCheck(a,mid,lv){if(a.staff)return;DB.tarefas.filter(t=>t.turma===a.turma&&t.mod===mid&&lv>=t.nivel&&today()<=t.prazo&&!feito(t,a)).forEach(t=>{a.tf=a.tf||[];a.tf.push(t.id);if(t.des){gain(a,50);medal(a,'desafio');toast('🔥 Desafio da semana cumprido! +50')}else{gain(a,20);medal(a,'tarefa');toast('📘 Tarefa concluída! +20')}})}
 const turmaList=()=>['CONVIDADO',...DB.turmas.map(t=>t.nome).sort((x,y)=>x.localeCompare(y,'pt'))];
 const alunos=()=>Object.values(DB.alunos).filter(x=>!x.staff);
 function novo(nick,turma,trilha,av,staff){return{nick,turma,trilha,av,staff:!!staff,moral:0,total:0,inv:[],eq:{},banco:{s:0,last:today(),j:0},ac:0,er:0,partidas:0,ult:today(),mods:{},medals:[],cof:{last:null,days:0},daily:null}}
@@ -646,13 +663,16 @@ $('#enta').addEventListener('click',()=>{
 function logout(){if(FS)pushAll();U=null;try{localStorage.removeItem(KEY+'_s')}catch(e){}renderLogin()}
 
 /* ===== início ===== */
-function home(){G=null;const a=me();a.ult=today();save();
+function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);save();
   bancoRende(a);const {p,nx}=pat(a.total);const prog=nx?Math.round((a.total-p[0])/(nx[0]-p[0])*100):100;const tr=TRILHAS[a.trilha];
   $('#topbar').innerHTML=`${avHTML(a,'av')}<div class="info"><h2>${esc(a.nick)}</h2>${a.eq.tit?`<div class="tit">${esc(titOf(a))}</div>`:''}<div class="small">${U.tipo==='aluno'?'Turma '+esc(a.turma)+' · ':''}${tr.ic} ${tr.nome}${U.tipo==='prof'?' · Professor(a)':U.tipo==='adm'?' · Administrador':''}</div><div class="small">🎖️ ${p[1]}${nx?` → ${nx[1]}`:''}</div><div class="pbar"><i style="width:${prog}%"></i></div></div><div class="wal"><b>${a.moral}</b><span class="small">Moralzinhas</span><span>🏆 ${a.total} pontos</span></div>`;
   const d=dly(a),m=missao();const cofOn=a.cof.last===today()||a.cof.last===yest();const days=cofOn?a.cof.days:0;
-  const tasks=U.tipo==='aluno'?DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()):[];
+  const tasks=U.tipo==='aluno'?DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()&&!t.des):[];const des=U.tipo==='aluno'?DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()&&t.des):[];
+  const cp=ptsC(a,cyc());
   const trophy=s=>!s||!s.done?'':(s.boss?'🥇':s.prata?'🥈':'🥉')+(s.bossAvail?' 👹':'');
   $('#homebody').innerHTML=`
+  ${des.map(t=>{const ok=feito(t,a),al=alunos().filter(x=>x.turma===t.turma),fz=al.filter(x=>feito(t,x)).length;return`<div class="card desf"><b>🔥 Desafio da semana</b><div>${MODMAP[t.mod].ic} ${MODMAP[t.mod].nome}: chegar ao nível ${t.nivel}</div><div class="small">${ok?'✅ Você cumpriu! +50':'Vale +50 · até '+fdate(t.prazo)} · ${fz} de ${al.length} da turma já cumpriram</div></div>`}).join('')}
+  ${U.tipo==='aluno'?`<div class="card cyc"><b>🗓️ Ciclo ${cyc()+1}</b> <span class="small mut">${cIni(cyc())} a ${cFim(cyc())} · termina em ${cLeft()} ${cLeft()>1?'dias':'dia'}</span><div>Seus pontos no ciclo: <b>${cp}</b></div></div>`:''}
   <div class="card cof"><span class="pig">${days>=7?'🏦':'🐷'}</span><div><b>Cofrinho que Rende</b><div class="mut small">${days?`${days} ${days>1?'dias seguidos':'dia'}. ${a.cof.last===today()?'Já rendeu hoje!':'Conclua um nível hoje para render.'}`:'Conclua um nível hoje e veja seu cofrinho render juros.'}</div></div></div>
   <div class="card mis ${d.ok?'ok':''}"><b>🎯 Missão do dia</b><div>${m.txt}</div><div class="small mut">${d.ok?'✅ Cumprida! +50':'Vale +50 Moralzinhas'}</div></div>
   ${tasks.length?`<div class="card"><b>📘 Tarefas da turma</b>${tasks.map(t=>{const ok=feito(t,a);return`<div class="task"><span>${MODMAP[t.mod].nome}: chegar ao nível ${t.nivel}</span><span class="small">${ok?'✅ Feita':'até '+fdate(t.prazo)}</span></div>`}).join('')}</div>`:''}
@@ -670,7 +690,7 @@ $('#homebody').addEventListener('click',e=>{const b=e.target.closest('[data-m]')
 /* ===== motor do jogo ===== */
 let G=null;
 function startGame(mid,boss){G={mid,boss,lvl:1,q:0,lives:3,seq:0,ac:0,er:0,lvlErr:0,ganho:0,used:new Set(),lock:false,tm:null};show('game');nextQ()}
-const adj=p=>modS(me(),G.mid).done?Math.ceil(p*.1):p;
+const adj=p=>{const a=me();ensureCycle(a);return a.cic.done[G.mid]?Math.ceil(p*.1):p};
 function hud(){const x=MODMAP[G.mid];
   $('#hud').innerHTML=`<button id="quit" aria-label="Sair da partida">✕</button><div class="ht"><b>${x.ic} ${x.nome}</b><span>${G.boss?'Chefão: '+x.boss.nome+' · '+(G.q+1)+'/5':'Nível '+G.lvl+' · pergunta '+(G.q+1)+'/10'}</span></div><div class="lv">${G.boss?'⏱️':'❤️ '+G.lives}</div>`;
   $('#lbar').innerHTML=[1,2,3,4,5].map(i=>`<i class="${(G.boss||i<=G.lvl)?'on':''}"></i>`).join('');
@@ -702,9 +722,9 @@ function levelDone(){const a=me(),s=modS(a,G.mid),d=dly(a),x=MODMAP[G.mid],lv=G.
   const b=adj(Math.round(30*mult()));gain(a,b);G.ganho+=b;d.levels++;if(G.mid==='m2')d.m2++;
   medal(a,'nivel');if(G.lvlErr===0)medal(a,'perfeito');s.max=Math.max(s.max,lv);
   water(a);tasksCheck(a,G.mid,lv);checkMission(a);
-  if(lv===5){const bb=s.done?Math.ceil(100*mult()*.1):Math.round(100*mult());const rep=s.done;gain(a,bb);G.ganho+=bb;
+  if(lv===5){ensureCycle(a);const rep=!!a.cic.done[G.mid];const bb=rep?Math.ceil(100*mult()*.1):Math.round(100*mult());gain(a,bb);G.ganho+=bb;a.cic.done[G.mid]=true;
     s.done=true;s.bossAvail=true;if(G.er<=3)s.prata=true;medal(a,G.mid);if(MODS.every(x=>a.mods[x.id]&&a.mods[x.id].done))medal(a,'todos');a.partidas++;save();
-    modal(`<div class="big">🏆</div><h2>Módulo conquistado!</h2><p>Você ganhou <b>${G.ganho}</b> Moralzinhas nesta partida.${rep?'<br><span class="small mut">Módulo já conquistado antes: valeu 10% dos pontos.</span>':''}</p><p><b>${x.boss.ic} ${x.boss.nome}</b> te desafia: 5 perguntas, 15 segundos cada. Errou, perdeu.</p>`,[['Enfrentar chefão',()=>startGame(G.mid,true)],['Agora não',home]])}
+    modal(`<div class="big">🏆</div><h2>Módulo conquistado!</h2><p>Você ganhou <b>${G.ganho}</b> Moralzinhas nesta partida.${rep?'<br><span class="small mut">Módulo já conquistado neste ciclo: valeu 10% dos pontos.</span>':''}</p><p><b>${x.boss.ic} ${x.boss.nome}</b> te desafia: 5 perguntas, 15 segundos cada. Errou, perdeu.</p>`,[['Enfrentar chefão',()=>startGame(G.mid,true)],['Agora não',home]])}
   else{save();modal(`<div class="big">⭐</div><h2>Nível ${lv} concluído!</h2><p>+${b} de bônus. Total na partida: <b>${G.ganho}</b></p>${tipHTML()}`,[['Próximo nível',()=>{G.lvl++;G.q=0;G.lvlErr=0;nextQ()}]])}}
 function gameOver(){const a=me();a.partidas++;save();const mid=G.mid;
   modal(`<div class="big">💔</div><h2>Fim de jogo</h2><p>Você chegou ao nível ${G.lvl} e ganhou <b>${G.ganho}</b> Moralzinhas.</p>${tipHTML()}`,[['Jogar de novo',()=>startGame(mid,false)],['Início',home]])}
@@ -742,17 +762,23 @@ function rMC(q){$('#qp').innerHTML=`<div class="qh">${q.head}</div><div class="q
 const RENDER={m1:rM1,m2a:rM2a,m2b:rM2b,mc:rMC};
 
 /* ===== ranking ===== */
-let RKT='geral';
-function ranking(){const a=me();const staff=U.tipo!=='aluno';
+let RKT='geral',RKM='ciclo';
+function ranking(){const a=me();const staff=U.tipo!=='aluno';const c=cyc();
   const opts=staff?['geral',...turmaList()]:['geral','turma'];if(!opts.includes(RKT))RKT='geral';
   let L=alunos();const ft=RKT==='turma'?a.turma:RKT;if(RKT!=='geral')L=L.filter(x=>x.turma===ft);
-  L.sort((x,y)=>y.total-x.total);
+  const row=(x,i,v,sub)=>`<div class="rk ${x===a?'me':''}"><span class="p">${['🥇','🥈','🥉'][i]||i+1}</span>${avHTML(x,'a')}<span class="nm"><b>${esc(x.nick)}</b><small>${x.eq&&x.eq.tit?esc(titOf(x))+' · ':''}${esc(x.turma)}${sub?' · '+sub:''}</small></span><span class="v">${v}</span></div>`;
+  let body='';
+  if(RKM==='camp'){const ks=[];for(let k=c-1;k>=Math.max(0,c-6);k--)ks.push(k);
+    body=ks.length?ks.map(k=>{const P=podio(L,k);return`<div class="card"><b>Ciclo ${k+1}</b> <span class="small mut">${cIni(k)} a ${cFim(k)}</span>${P.length?P.map((x,i)=>row(x,i,ptsC(x,k))).join(''):'<p class="mut small">Ninguém pontuou neste ciclo.</p>'}</div>`}).join(''):`<div class="card"><p class="mut">O primeiro pódio aparece quando o ciclo ${c+1} terminar, em ${cFim(c)}.</p></div>`}
+  else{const v=x=>RKM==='ciclo'?ptsC(x,c):x.total;const R=L.filter(x=>v(x)>0).sort((x,y)=>v(y)-v(x));
+    body=`<div class="card">${RKM==='ciclo'?`<p class="small mut" style="margin:0 0 6px">Ciclo ${c+1}: ${cIni(c)} a ${cFim(c)} · termina em ${cLeft()} ${cLeft()>1?'dias':'dia'}</p>`:''}${R.length?R.slice(0,50).map((x,i)=>row(x,i,v(x),pat(x.total).p[1])).join(''):'<p class="mut">Ninguém pontuou ainda. Seja o primeiro!</p>'}</div>`}
   $('#rankbody').innerHTML=`<h2 class="sec" style="margin-top:4px">🏆 Ranking</h2>
-  ${staff?`<select id="rksel">${opts.map(o=>`<option value="${esc(o)}" ${o===RKT?'selected':''}>${o==='geral'?'Geral (todas as turmas)':'Turma '+esc(o)}</option>`).join('')}</select>`:`<div class="tabs" id="rktabs"><button data-r="geral" class="${RKT==='geral'?'on':''}">Geral</button><button data-r="turma" class="${RKT==='turma'?'on':''}">Minha turma</button></div>`}
-  <div class="card">${L.length?L.slice(0,50).map((x,i)=>`<div class="rk ${x===a?'me':''}"><span class="p">${['🥇','🥈','🥉'][i]||i+1}</span>${avHTML(x,'a')}<span class="nm"><b>${esc(x.nick)}</b><small>${x.eq&&x.eq.tit?esc(titOf(x))+' · ':''}${esc(x.turma)} · ${pat(x.total).p[1]}</small></span><span class="v">${x.total}</span></div>`).join(''):'<p class="mut">Ninguém pontuou ainda. Seja o primeiro!</p>'}</div>
+  <div class="tabs" id="rkm"><button data-k="ciclo" class="${RKM==='ciclo'?'on':''}">Ciclo</button><button data-k="geral" class="${RKM==='geral'?'on':''}">Geral</button><button data-k="camp" class="${RKM==='camp'?'on':''}">Campeões</button></div>
+  ${staff?`<select id="rksel">${opts.map(o=>`<option value="${esc(o)}" ${o===RKT?'selected':''}>${o==='geral'?'Todas as turmas':'Turma '+esc(o)}</option>`).join('')}</select>`:`<div class="tabs" id="rktabs"><button data-r="geral" class="${RKT==='geral'?'on':''}">Todas as turmas</button><button data-r="turma" class="${RKT==='turma'?'on':''}">Minha turma</button></div>`}
+  ${body}
   <p class="foot">${FS?'🟢 Ranking online: todos os jogadores':'Versão de teste: ranking deste aparelho'}</p>`;
   show('rank')}
-$('#rankbody').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){RKT=b.dataset.r;ranking()}});
+$('#rankbody').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){RKT=b.dataset.r;return ranking()}const k=e.target.closest('[data-k]');if(k){RKM=k.dataset.k;ranking()}});
 $('#rankbody').addEventListener('change',e=>{if(e.target.id==='rksel'){RKT=e.target.value;ranking()}});
 
 /* ===== medalhas ===== */
@@ -760,6 +786,8 @@ function medalhas(){const a=me();const {p,nx}=pat(a.total);
   const tro=MODS.filter(x=>x.ok).map(x=>{const s=a.mods[x.id]||{};return`<div class="li"><span>${x.ic} ${x.nome}</span><span>${s.boss?'🥇 Ouro':s.prata&&s.done?'🥈 Prata':s.done?'🥉 Bronze':s.max?'Nível '+s.max+'/5':'—'}</span></div>`}).join('');
   $('#medbody').innerHTML=`<h2 class="sec" style="margin-top:4px">🎖️ Patente: ${p[1]}</h2>
   <div class="card"><div>${a.total} pontos${nx?` · faltam ${nx[0]-a.total} para <b>${nx[1]}</b>`:' · patente máxima!'}</div><div class="small mut" style="margin-top:6px">${PAT.map(x=>x[1]).join(' → ')}</div></div>
+  ${(()=>{const c=cyc(),ks=[];for(let k=Math.max(0,c-5);k<=c;k++)ks.push(k);const mx=Math.max(1,...ks.map(k=>ptsC(a,k)));
+    return`<h2 class="sec">📈 Sua evolução</h2><div class="card">${ks.map(k=>`<div class="ev"><span>Ciclo ${k+1}${k===c?' (atual)':''}</span><div class="eb"><i style="width:${Math.round(ptsC(a,k)/mx*100)}%"></i></div><b>${ptsC(a,k)}</b></div>`).join('')}</div>`})()}
   <h2 class="sec">Troféus</h2><div class="card">${tro}<p class="small mut">🥉 conquistou o módulo · 🥈 com até 3 erros · 🥇 venceu o chefão</p></div>
   <h2 class="sec">Medalhas (${a.medals.length}/${MEDALS.length})</h2>
   <div class="meds">${MEDALS.map(m=>`<div class="med ${a.medals.includes(m[0])?'':'off'}"><i>${m[1]}</i><b>${m[2]}</b><span>${m[3]}</span></div>`).join('')}</div>
@@ -829,14 +857,15 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
     <label for="tt">Turma</label><select id="tt">${turmaList().map(t=>`<option>${esc(t)}</option>`).join('')}</select>
     <label for="tm">Módulo</label><select id="tm">${ok.map(x=>`<option value="${x.id}">${x.nome}</option>`).join('')}</select>
     <div class="row"><div><label for="tn">Chegar ao nível</label><select id="tn">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></div><div><label for="tp">Prazo</label><input id="tp" type="date" value="${(()=>{const d=new Date();d.setDate(d.getDate()+7);return ds(d)})()}"></div></div>
-    <button class="btn" data-a="addk" style="width:100%;margin-top:12px">Criar tarefa</button></div>
-    <div class="card"><b>Tarefas criadas</b>${DB.tarefas.length?DB.tarefas.slice().reverse().map(t=>{const al=alunos().filter(x=>x.turma===t.turma),tot=al.length,fz=al.filter(x=>feito(t,x)).length;return`<div class="li"><span>${esc(t.turma)} · ${MODMAP[t.mod].nome} · nível ${t.nivel}<br><span class="small mut">até ${fdate(t.prazo)} · ${fz}/${tot} concluíram · por ${esc(t.autor)}</span></span>${adm||t.autor===U.nome?`<button class="btn ghost" data-a="delk" data-id="${t.id}">Excluir</button>`:''}</div>`}).join(''):'<p class="mut">Nenhuma tarefa ainda.</p>'}</div>`}
+    <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input id="tdes" type="checkbox" style="width:24px;min-height:24px"> É o Desafio da semana (vale +50, dura 7 dias)</label>
+    <button class="btn" data-a="addk" style="width:100%;margin-top:12px">Criar</button></div>
+    <div class="card"><b>Tarefas criadas</b>${DB.tarefas.length?DB.tarefas.slice().reverse().map(t=>{const al=alunos().filter(x=>x.turma===t.turma),tot=al.length,fz=al.filter(x=>feito(t,x)).length;return`<div class="li"><span>${t.des?'🔥 Desafio · ':''}${esc(t.turma)} · ${MODMAP[t.mod].nome} · nível ${t.nivel}<br><span class="small mut">até ${fdate(t.prazo)} · ${fz}/${tot} concluíram · por ${esc(t.autor)}</span></span>${adm||t.autor===U.nome?`<button class="btn ghost" data-a="delk" data-id="${t.id}">Excluir</button>`:''}</div>`}).join(''):'<p class="mut">Nenhuma tarefa ainda.</p>'}</div>`}
   if(PT==='rel'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>y.total-x.total);
     const tk=DB.tarefas.filter(t=>t.turma===RT);
     h=`<label for="rt">Turma</label><select id="rt">${ts.map(t=>`<option ${t===RT?'selected':''}>${esc(t)}</option>`).join('')}</select>
-    <div class="card scroll"><table class="stack"><thead><tr><th>Aluno</th><th>Pontos</th><th>Módulos</th><th>Chefões</th><th>Acertos</th><th>Último acesso</th><th>Tarefas</th></tr></thead><tbody>
+    <div class="card scroll"><table class="stack"><thead><tr><th>Aluno</th><th>Pontos</th><th>No ciclo</th><th>Módulos</th><th>Chefões</th><th>Acertos</th><th>Último acesso</th><th>Tarefas</th></tr></thead><tbody>
     ${L.length?L.map(x=>{const sd=daysSince(x.ult);const tot=x.ac+x.er;const mm=id=>{const s=x.mods[id];return !s?'—':s.boss?'🥇':s.done?(s.prata?'🥈':'🥉'):'Nível '+s.max};
-      return`<tr><td><b>${x.av} ${esc(x.nick)}</b><br><span class="small mut">${TRILHAS[x.trilha].nome}</span></td><td>${x.total}</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].done).length}/15</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].boss).length}</td><td>${tot?Math.round(x.ac/tot*100)+'% de '+tot:'—'}</td><td class="${sd>=5?'warn':''}">${sd===0?'Hoje':sd+' dias'}${sd>=5?' ⚠️':''}</td><td>${tk.filter(t=>feito(t,x)).length}/${tk.length}</td></tr>`}).join(''):'<tr><td colspan="7" class="mut">Nenhum aluno nesta turma ainda.</td></tr>'}
+      return`<tr><td><b>${x.av} ${esc(x.nick)}</b><br><span class="small mut">${TRILHAS[x.trilha].nome}</span></td><td>${x.total}</td><td>${ptsC(x,cyc())}</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].done).length}/15</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].boss).length}</td><td>${tot?Math.round(x.ac/tot*100)+'% de '+tot:'—'}</td><td class="${sd>=5?'warn':''}">${sd===0?'Hoje':sd+' dias'}${sd>=5?' ⚠️':''}</td><td>${tk.filter(t=>feito(t,x)).length}/${tk.length}</td></tr>`}).join(''):'<tr><td colspan="8" class="mut">Nenhum aluno nesta turma ainda.</td></tr>'}
     </tbody></table></div><p class="small mut">⚠️ marca quem está há 5 dias ou mais sem jogar.</p>`}
   $('#painelbody').innerHTML=`<h2 class="sec" style="margin-top:4px">🧑‍🏫 Painel ${adm?'do administrador':'do professor'}</h2>
     <div class="tabs" id="ptabs">${tabs.map(t=>`<button data-p="${t[0]}" class="${t[0]===PT?'on':''}">${t[1]}</button>`).join('')}</div>${h}
@@ -851,8 +880,10 @@ $('#painelbody').addEventListener('click',e=>{const t=e.target.closest('[data-p]
   if(a==='addt'){const n=$('#nt').value.trim().toUpperCase();if(!/^[A-Z0-9À-Ý ºª-]{1,20}$/.test(n))return toast('Nome de turma inválido.');
     if(turmaList().includes(n))return toast('Essa turma já existe.');DB.turmas.push({nome:n,prof:U.nome});save();toast('Turma criada');painel()}
   if(a==='delt'){const n=b.dataset.n;modal(`<h2>Excluir a turma ${esc(n)}?</h2><p>Os alunos dela passam para CONVIDADO.</p>`,[['Excluir',()=>{DB.turmas=DB.turmas.filter(t=>t.nome!==n);alunos().forEach(x=>{if(x.turma===n){x.turma='CONVIDADO';pushAluno(x)}});DB.tarefas=DB.tarefas.filter(t=>t.turma!==n);save();painel()}],['Cancelar',()=>{}]])}
-  if(a==='addk'){const p=$('#tp').value;if(!p||p<today())return toast('Escolha um prazo a partir de hoje.');
-    DB.tarefas.push({id:Date.now(),turma:$('#tt').value,mod:$('#tm').value,nivel:+$('#tn').value,prazo:p,autor:U.nome,feitos:[]});save();toast('Tarefa criada');painel()}
+  if(a==='addk'){const des=$('#tdes').checked;let p=$('#tp').value;if(des){const d=new Date();d.setDate(d.getDate()+6);p=ds(d)}
+    if(!p||p<today())return toast('Escolha um prazo a partir de hoje.');
+    if(des&&DB.tarefas.some(t=>t.des&&t.turma===$('#tt').value&&t.prazo>=today()))return toast('Essa turma já tem um Desafio da semana valendo.');
+    DB.tarefas.push({id:Date.now(),turma:$('#tt').value,mod:$('#tm').value,nivel:+$('#tn').value,prazo:p,autor:U.nome,feitos:[],des});save();toast(des?'🔥 Desafio criado':'Tarefa criada');painel()}
   if(a==='delk'){DB.tarefas=DB.tarefas.filter(t=>t.id!==+b.dataset.id);save();painel()}});
 $('#painelbody').addEventListener('change',e=>{if(e.target.id==='rt'){RT=e.target.value;painel()}});
 
