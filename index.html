@@ -955,7 +955,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#instb'))instalar()})
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ===== relatar problema ===== */
-const RTIPOS=['Problema no jogo','Pergunta com erro','Alguém me incomodou','Outro'];
+const RTIPOS=['Problema no jogo','Pergunta com erro','Sugestão','Outro'];
 document.addEventListener('click',e=>{if(!e.target.closest('#relb'))return;const a=me();
   modal(`<h2>🚩 Relatar problema</h2><p class="small mut">Só os professores leem. Não escreva telefone nem endereço.</p><label for="rtp">Tipo</label><select id="rtp">${RTIPOS.map(t=>`<option>${t}</option>`).join('')}</select><label for="rtx">O que aconteceu?</label><textarea id="rtx" maxlength="300" rows="4"></textarea>`,
   [['Enviar',()=>{const tx=$('#rtx').value.trim();if(tx.length<3)return toast('Escreva o que aconteceu.');
