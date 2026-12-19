@@ -1125,7 +1125,7 @@ L_bc:{ic:'🏛️',titulo:'Banco Central do Brasil',resumo:'O que é, para que s
  ['🧰','O que ele faz no dia a dia','O Banco Central fiscaliza os bancos e outras instituições financeiras, cuida da emissão do Real, administra as reservas internacionais do país (como os dólares guardados pelo Brasil), organiza os meios de pagamento e, por meio do Copom, define a taxa Selic.','O Pix foi criado pelo Banco Central e começou a funcionar em 2020.'],
  ['👥','Quem comanda o Banco Central','O Banco Central é dirigido por uma Diretoria Colegiada: 1 presidente e 8 diretores. Eles não são eleitos pelo voto popular. O Presidente da República indica os nomes, o Senado Federal faz uma sabatina, que é uma entrevista pública, e vota. Se forem aprovados, eles são nomeados.','O presidente do Banco Central vai ao Senado duas vezes por ano para explicar as decisões tomadas.'],
  ['⚖️','Autonomia e mandato','Desde 2021, com a Lei Complementar nº 179, o Banco Central tem autonomia: não está ligado a nenhum ministério. O presidente e os diretores têm mandato fixo de 4 anos, e podem ser reconduzidos uma vez. O mandato do presidente do BC começa no dia 1º de janeiro do 3º ano do mandato do Presidente da República, para que os dois não comecem juntos.','A ideia da autonomia é que as decisões sobre juros e inflação sejam técnicas e de longo prazo.'],
- ['👤','Quem é o presidente','O presidente do Banco Central é o economista Gabriel Galípolo. Ele assumiu em 1º de janeiro de 2025, com mandato até 31 de dezembro de 2028. Foi indicado pelo Presidente da República e aprovado pelo Senado.','Antes dele, o presidente foi Roberto Campos Neto, de 2019 a 2024. Ele foi o primeiro a ter mandato fixo. (Informação de dezembro de 2026.)'],
+ ()=>presCap(),
  ['🔗','Para saber mais','Quer saber mais sobre o Banco Central, o Real, o Pix e as decisões sobre juros? Visite o site oficial do Banco Central do Brasil.','']],
  quiz:[['Como é escolhido o presidente do Banco Central?','Indicado pelo Presidente da República e aprovado pelo Senado',['Eleito pelo voto popular','Sorteado entre os bancos']],
   ['Qual é o objetivo principal do Banco Central?','Garantir a estabilidade de preços',['Abrir conta para as pessoas','Vender produtos nas lojas']],
@@ -1151,6 +1151,13 @@ L_copom:{ic:'👥',titulo:'Copom',resumo:'O comitê do Banco Central que decide 
  quiz:[['O que o Copom decide?','A taxa Selic',['O preço da gasolina','O salário mínimo']],
   ['Quem vota no Copom?','O presidente e os diretores do Banco Central',['Os deputados federais','Os gerentes de banco']],
   ['De quanto em quanto tempo o Copom se reúne?','A cada 45 dias',['Todo dia','Uma vez a cada 10 anos']]]}};
+/* presidente do BC: padrão no app, atualizável pelo adm (Painel > Conteúdo) */
+const BC0={nome:'Gabriel Galípolo',prof:'economista',ini:'2025-01-01',fim:'2028-12-31',ant:'Roberto Campos Neto, de 2019 a 2024, o primeiro com mandato fixo',atu:'2026-12-19'};
+const bcInfo=()=>Object.assign({},BC0,DB.bc||{});
+const dLong=s=>{const[y,m,d]=s.split('-').map(Number);return(d===1?'1º':d)+' de '+['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][m-1]+' de '+y};
+function presCap(){const b=bcInfo();
+  if(today()<=b.fim)return['👤','Quem é o presidente atual',`O atual presidente do Banco Central do Brasil é o ${b.prof} ${b.nome}. Ele assumiu em ${dLong(b.ini)}, com mandato até ${dLong(b.fim)}. Foi indicado pelo Presidente da República e aprovado pelo Senado.`,b.ant?`Antes dele, o presidente foi ${b.ant}.`:''];
+  return['👤','Quem é o presidente atual',`O mandato de ${b.nome} terminou em ${dLong(b.fim)}. Para saber quem é o presidente atual do Banco Central, consulte o site oficial do Banco Central do Brasil (www.bcb.gov.br).`,'O presidente do Banco Central muda a cada 4 anos, sempre no dia 1º de janeiro do 3º ano do mandato do Presidente da República.']}
 const modNome=id=>MODMAP[id]?MODMAP[id].nome:LEIT[id]?'📚 Leitura: '+LEIT[id].titulo:id;
 const modIc=id=>MODMAP[id]?MODMAP[id].ic:LEIT[id]?LEIT[id].ic:'';
 function biblioteca(){const a=me();a.lidos=a.lidos||{};
@@ -1158,7 +1165,7 @@ function biblioteca(){const a=me();a.lidos=a.lidos||{};
   ${Object.entries(LEIT).map(([id,l],n)=>`<button class="card bitem" data-lt="${id}"><span class="bic">${l.ic}</span><span><b>${n+1}) ${l.titulo}</b><br><span class="small mut">${l.resumo}</span><br><span class="small">${a.lidos[id]?'✅ Lido em '+fdate(a.lidos[id]):'📖 '+l.cap.length+' telas · cerca de 5 minutos'}</span></span></button>`).join('')}`;
   show('leit')}
 let LT_=null;
-function ler(id,i){LT_={id,i:i||0};const l=LEIT[id],c=l.cap[LT_.i],a=me(),n=l.cap.length,ult=LT_.i===n-1;a.lidos=a.lidos||{};
+function ler(id,i){LT_={id,i:i||0};const l=LEIT[id],c0=l.cap[LT_.i],c=typeof c0==='function'?c0():c0,a=me(),n=l.cap.length,ult=LT_.i===n-1;a.lidos=a.lidos||{};
   $('#leitbody').innerHTML=`<div class="lhead"><button class="btn ghost" data-lb="voltar">← Biblioteca</button><button class="btn ghost" data-lb="inicio">🏠 Início</button><span class="small mut">${LT_.i+1} de ${n}</span></div>
   <div class="dots">${l.cap.map((_,k)=>`<i class="${k<=LT_.i?'on':''}"></i>`).join('')}</div>
   <div class="card lcard"><div class="lic">${c[0]}</div><h2>${c[1]}</h2>${CFG.voz&&TTS?'<button class="spk" data-lb="ouvir" aria-label="Ouvir">🔊</button>':''}<p class="ltxt">${esc(c[2])}</p>
@@ -1175,14 +1182,14 @@ $('#leitbody').addEventListener('click',e=>{const t=e.target.closest('[data-lt]'
   const b=e.target.closest('[data-lb]');if(!b)return;if(b.dataset.lb==='inicio'){if(TTS)speechSynthesis.cancel();return home()}if(!LT_)return;const v=b.dataset.lb,l=LEIT[LT_.id],a=me();
   if(v==='voltar'){if(TTS)speechSynthesis.cancel();return biblioteca()}
   if(v==='prox')return ler(LT_.id,LT_.i+1);if(v==='ant')return ler(LT_.id,LT_.i-1);
-  if(v==='ouvir'){const c=l.cap[LT_.i];return fala(c[1]+'. '+c[2]+(c[3]?' Você sabia? '+c[3]:''))}
+  if(v==='ouvir'){const c0=l.cap[LT_.i],c=typeof c0==='function'?c0():c0;return fala(c[1]+'. '+c[2]+(c[3]?' Você sabia? '+c[3]:''))}
   if(v==='quiz')return quizLeit(LT_.id);
   if(v==='lido'){a.lidos[LT_.id]=today();medal(a,'leitor');if(Object.keys(LEIT).every(k=>a.lidos[k]))medal(a,'bibli');tasksCheck(a,LT_.id,5);save();toast('✅ Leitura marcada como lida!');
     modal(`<div class="big">📚</div><h2>Leitura concluída!</h2><p>Seu professor já pode ver que você leu <b>${esc(l.titulo)}</b>.</p>`,[['📝 Teste o que você leu',()=>quizLeit(LT_.id)],['Fechar',()=>ler(LT_.id,LT_.i)]])}});
 
 /* ===== painel do professor e do adm ===== */
 let PT='turmas',RT=null;
-function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professores']]:[]).concat([['turmas','Turmas'],['tarefas','Tarefas'],['rel','Relatórios'],['hab','Habilidades'],['rls','Relatos'+(DB.relatos.length?' ('+DB.relatos.length+')':'')]]);
+function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professores'],['cont','Conteúdo']]:[]).concat([['turmas','Turmas'],['tarefas','Tarefas'],['rel','Relatórios'],['hab','Habilidades'],['rls','Relatos'+(DB.relatos.length?' ('+DB.relatos.length+')':'')]]);
   if(!tabs.some(t=>t[0]===PT))PT=tabs[0][0];let h='';
   if(PT==='profs'){h=`<div class="card"><label for="np">Cadastrar professor</label><div class="row"><input id="np" maxlength="20" placeholder="Ex.: AnaP"><button class="btn" data-a="addp" style="flex:none">Cadastrar</button></div>
     <div style="margin-top:10px">${DB.profs.length?DB.profs.map((p,i)=>`<div class="li"><span>👩‍🏫 ${esc(p)}</span><button class="btn ghost" data-a="delp" data-i="${i}">Remover</button></div>`).join(''):'<p class="mut">Nenhum professor cadastrado.</p>'}</div></div>`}
@@ -1195,6 +1202,13 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
     <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input id="tdes" type="checkbox" style="width:24px;min-height:24px"> É o Desafio da semana (vale +50, dura 7 dias)</label>
     <button class="btn" data-a="addk" style="width:100%;margin-top:12px">Criar</button></div>
     <div class="card"><b>Tarefas criadas</b>${DB.tarefas.length?DB.tarefas.slice().reverse().map(t=>{const al=alunos().filter(x=>x.turma===t.turma),tot=al.length,fz=al.filter(x=>feito(t,x)).length;return`<div class="li"><span>${t.des?'🔥 Desafio · ':''}${esc(t.turma)} · ${LEIT[t.mod]?modNome(t.mod):modNome(t.mod)+' · nível '+t.nivel}<br><span class="small mut">até ${fdate(t.prazo)} · ${fz}/${tot} concluíram · por ${esc(t.autor)}</span></span>${adm||t.autor===U.nome?`<button class="btn ghost" data-a="delk" data-id="${t.id}">Excluir</button>`:''}</div>`}).join(''):'<p class="mut">Nenhuma tarefa ainda.</p>'}</div>`}
+  if(PT==='cont'){const b=bcInfo();h=`<div class="card"><b>🏛️ Presidente do Banco Central</b><p class="small mut">Aparece na leitura "Banco Central do Brasil". Quando o presidente mudar, atualize aqui: o texto muda para todos na hora. Depois da data de fim do mandato, se nada for atualizado, o app manda o aluno conferir no site do Banco Central.</p>
+    <label for="bcn">Nome</label><input id="bcn" maxlength="70" value="${esc(b.nome)}">
+    <label for="bcp">Profissão</label><input id="bcp" maxlength="40" value="${esc(b.prof)}">
+    <div class="row"><div><label for="bci">Início do mandato</label><input id="bci" type="date" value="${b.ini}"></div><div><label for="bcf">Fim do mandato</label><input id="bcf" type="date" value="${b.fim}"></div></div>
+    <label for="bca">Presidente anterior (opcional)</label><input id="bca" maxlength="120" value="${esc(b.ant)}">
+    <button class="btn" data-a="savebc" style="width:100%;margin-top:12px">Salvar</button>
+    <p class="small mut">Última atualização: ${fdate(b.atu)}/${b.atu.slice(0,4)}</p></div>`}
   if(PT==='hab'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];h=`<label for="rt">Turma</label><select id="rt">${ts.map(t=>`<option ${t===RT?'selected':''}>${esc(t)}</option>`).join('')}</select>${habHTML(RT)}`}
   if(PT==='rls'){h=`<div class="card"><b>🚩 Relatos dos alunos</b>${DB.relatos.length?DB.relatos.slice().reverse().map(r=>`<div class="li"><span><b>${esc(r.tipo)}</b> · ${esc(r.nick)} (${esc(r.turma)}) · ${fdate(r.data)}<br>${esc(r.txt)}</span><button class="btn ghost" data-a="delr" data-id="${r.id}">Resolvido</button></div>`).join(''):'<p class="mut">Nenhum relato. 🎉</p>'}</div>`}
   if(PT==='rel'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>y.total-x.total);
@@ -1221,6 +1235,8 @@ $('#painelbody').addEventListener('click',e=>{const t=e.target.closest('[data-p]
     if(!p||p<today())return toast('Escolha um prazo a partir de hoje.');
     if(des&&DB.tarefas.some(t=>t.des&&t.turma===$('#tt').value&&t.prazo>=today()))return toast('Essa turma já tem um Desafio da semana valendo.');
     DB.tarefas.push({id:Date.now(),turma:$('#tt').value,mod:$('#tm').value,nivel:+$('#tn').value,prazo:p,autor:U.nome,feitos:[],des});save();toast(des?'🔥 Desafio criado':'Tarefa criada');painel()}
+  if(a==='savebc'){const n=$('#bcn').value.trim(),i=$('#bci').value,f=$('#bcf').value;if(n.length<3||!i||!f||f<=i)return toast('Confira o nome e as datas.');
+    DB.bc={nome:n,prof:$('#bcp').value.trim()||'economista',ini:i,fim:f,ant:$('#bca').value.trim(),atu:today()};save();toast('✅ Presidente do Banco Central atualizado');painel()}
   if(a==='delr'){DB.relatos=DB.relatos.filter(r=>r.id!==+b.dataset.id);save();painel()}
   if(a==='delk'){DB.tarefas=DB.tarefas.filter(t=>t.id!==+b.dataset.id);save();painel()}});
 $('#painelbody').addEventListener('change',e=>{if(e.target.id==='rt'){RT=e.target.value;painel()}});
@@ -1228,13 +1244,14 @@ $('#painelbody').addEventListener('change',e=>{if(e.target.id==='rt'){RT=e.targe
 /* ===== início do app ===== */
 /* ===== versão online (Firebase) ===== */
 const FBCFG={apiKey:"AIzaSyAyCox7CarDamBXdvwxryzBIUZboN13teQ",authDomain:"dinheiro-na-moral.firebaseapp.com",projectId:"dinheiro-na-moral",storageBucket:"dinheiro-na-moral.firebasestorage.app",messagingSenderId:"201025393364",appId:"1:201025393364:web:fd2577541a1b80db61a141"};
-var FS=null,PT_=null;let lastCfg='',lastTk={},lastA={},lastRl={},RF_=null;
+var FS=null,PT_=null;let lastCfg='',lastTk={},lastA={},lastRl={},lastBc='',RF_=null;
 const cfgJ=()=>JSON.stringify({pin:DB.pin,profs:DB.profs,turmas:DB.turmas});
 function pushAluno(x){if(!FS)return;const k=Object.keys(DB.alunos).find(k=>DB.alunos[k]===x);if(!k)return;const j=JSON.stringify(x);if(lastA[k]===j)return;lastA[k]=j;FS.collection('alunos').doc(k).set(JSON.parse(j)).catch(()=>toast('⚠️ Sem conexão: tentaremos de novo'))}
 function pushAll(){if(!FS)return;
   const c=cfgJ();if(c!==lastCfg){lastCfg=c;FS.collection('dnm').doc('config').set(JSON.parse(c))}
   DB.tarefas.forEach(t=>{const j=JSON.stringify(t);if(lastTk[t.id]!==j){lastTk[t.id]=j;FS.collection('tarefas').doc(String(t.id)).set(t)}});
   Object.keys(lastTk).forEach(id=>{if(!DB.tarefas.some(t=>String(t.id)===id)){delete lastTk[id];FS.collection('tarefas').doc(id).delete()}});
+  if(DB.bc){const j=JSON.stringify(DB.bc);if(j!==lastBc){lastBc=j;FS.collection('dnm').doc('bc').set(DB.bc).catch(()=>toast('⚠️ Atualize as regras do Firebase para salvar o presidente do BC'))}}
   DB.relatos.forEach(r=>{if(!lastRl[r.id]){lastRl[r.id]=1;FS.collection('relatos').doc(String(r.id)).set(r)}});
   Object.keys(lastRl).forEach(id=>{if(!DB.relatos.some(r=>String(r.id)===id)){delete lastRl[id];FS.collection('relatos').doc(id).delete()}});
   if(U&&me())pushAluno(me())}
@@ -1244,6 +1261,7 @@ function listen(){
   FS.collection('alunos').onSnapshot(q=>{q.docChanges().forEach(ch=>{const id=ch.doc.id;if(U&&id===U.key)return;
     if(ch.type==='removed')delete DB.alunos[id];else{DB.alunos[id]=fixA(ch.doc.data());lastA[id]=JSON.stringify(DB.alunos[id])}});refresh()});
   FS.collection('dnm').doc('config').onSnapshot(d=>{if(!d.exists||d.metadata.hasPendingWrites)return;const c=d.data();DB.pin=c.pin||null;DB.profs=c.profs||[];DB.turmas=c.turmas||[];lastCfg=cfgJ();refresh()});
+  FS.collection('dnm').doc('bc').onSnapshot(d=>{if(d.exists&&!d.metadata.hasPendingWrites){DB.bc=d.data();lastBc=JSON.stringify(DB.bc)}},()=>{});
   FS.collection('relatos').onSnapshot(q=>{if(q.metadata.hasPendingWrites)return;DB.relatos=[];lastRl={};q.forEach(d=>{DB.relatos.push(d.data());lastRl[d.id]=1});DB.relatos.sort((x,y)=>x.id-y.id);refresh()});
   FS.collection('tarefas').onSnapshot(q=>{if(q.metadata.hasPendingWrites)return;DB.tarefas=[];lastTk={};q.forEach(d=>{const t=d.data();DB.tarefas.push(t);lastTk[d.id]=JSON.stringify(t)});refresh()})}
 function boot(){try{const s=JSON.parse(localStorage.getItem(KEY+'_s'));if(s&&DB.alunos[s.key]&&(s.tipo!=='prof'||DB.profs.includes(s.nome)))U=s}catch(e){}

@@ -10,6 +10,13 @@ service cloud.firestore {
         && request.resource.data.turmas is list && request.resource.data.turmas.size() <= 300;
     }
 
+    // Presidente do Banco Central (leitura da Biblioteca), editado pelo adm
+    match /dnm/bc {
+      allow read: if true;
+      allow write: if request.resource.data.keys().hasOnly(['nome', 'prof', 'ini', 'fim', 'ant', 'atu'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 80;
+    }
+
     // Jogadores: pontos nunca diminuem e ninguém apaga registros
     match /alunos/{id} {
       allow read: if true;
