@@ -26,6 +26,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1e66f5;outline-offset:2px}
 input,select{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;border-radius:12px;width:100%;background:#fff;color:var(--ink);min-height:48px}
 label{font-weight:800;display:block;margin:12px 0 6px}
+textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;border-radius:12px;width:100%;color:var(--ink);background:#fff}
 #app{max-width:560px;margin:0 auto;min-height:100dvh;position:relative;background:var(--bg)}
 .scr{padding:16px 16px 100px}
 [hidden]{display:none!important}
@@ -48,7 +49,7 @@ label{font-weight:800;display:block;margin:12px 0 6px}
 .hero h1{font-size:44px;color:var(--gold)}
 .hero p{margin:6px 0 0;font-weight:700}
 .tabs{display:flex;gap:6px;background:#d3e9dc;border-radius:14px;padding:5px;margin:16px 0 4px}
-.tabs button{flex:1;border:0;background:transparent;border-radius:10px;min-height:44px;font-weight:800;color:var(--gd)}
+.tabs{flex-wrap:wrap}.tabs button{flex:1 1 auto;padding:0 8px;border:0;background:transparent;border-radius:10px;min-height:44px;font-weight:800;color:var(--gd)}
 .tabs button.on{background:#fff;box-shadow:0 2px 0 var(--line)}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tit{font-size:13px;font-weight:800;color:var(--gold)}
@@ -111,6 +112,7 @@ body.dal .sw.on{background:#1d4ed8}
       <div id="linst"></div>
       <label for="nick">Seu apelido</label>
       <input id="nick" maxlength="20" autocomplete="off" placeholder="Só letras, sem espaço">
+      <p class="small mut" style="margin:4px 0 0">Use um apelido. Não coloque seu nome completo, telefone ou rede social.</p>
       <div id="pinbox" hidden><label for="admp" id="admpl">PIN</label>
       <input id="admp" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>
       <div id="stubox">
@@ -123,7 +125,7 @@ body.dal .sw.on{background:#1d4ed8}
       </div>
       <div class="err" id="erra"></div>
       <button class="btn gold" id="enta" style="width:100%">Entrar e jogar</button>
-    <p class="foot">© 2026 S.R.Beltrame. Todos os direitos reservados.</p>
+    <p class="foot">© 2026 S.R.Beltrame. Todos os direitos reservados.<br><a href="privacidade.html" style="color:var(--g)">Política de privacidade</a></p>
   </div>
 </section>
 
@@ -297,7 +299,7 @@ const hash=s=>{let h=7;for(const c of s)h=(h*131+c.charCodeAt(0))%1000000007;ret
 /* ===== dados (versão de teste: neste aparelho) ===== */
 const KEY='dnm_teste_v1';let DB=null,MEM=null;
 function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=MEM}
-  if(!DB)DB={profs:[],turmas:[],tarefas:[],alunos:{},pin:null};Object.values(DB.alunos).forEach(a=>fixA(a))}
+  if(!DB)DB={profs:[],turmas:[],tarefas:[],alunos:{},pin:null};DB.relatos=DB.relatos||[];Object.values(DB.alunos).forEach(a=>fixA(a))}
 function save(){MEM=DB;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}if(FS){clearTimeout(PT_);PT_=setTimeout(pushAll,600)}}
 let U=null;
 function saveSess(){try{localStorage.setItem(KEY+'_s',JSON.stringify(U))}catch(e){}}
@@ -458,8 +460,8 @@ function genM7(lv){const h='🍋';
   return numQ(h,`Gastou ${brl(C)} com material e vende cada copo a ${brl(p)}. Quantos copos precisa vender para pagar o gasto?`,n,COP,`${brl(C)} ÷ ${brl(p)}, arredondando para cima = ${n}.`,[Math.floor(C/p)])}
 
 /* M8 Pix, cartão e golpes */
-const GOLPE=['Mensagem: "Troquei de número, me faz um Pix urgente"','Link: "Você ganhou um celular, pague só o frete"','Ligação pedindo a senha do seu banco','Site com preço muito abaixo dos outros que só aceita Pix','Alguém pede o código que chegou por SMS','E-mail: "Sua conta será bloqueada hoje, clique aqui"','Estranho no jogo oferece moedas grátis em troca da sua senha','Perfil de loja pede depósito antes de mostrar o produto','Boleto enviado por um número desconhecido','Pedem para você "devolver" um Pix que caiu por engano em outra conta'];
-const SEGURO=['Pagar lendo o QR Code no caixa da loja','Conferir o nome de quem recebe antes de confirmar o Pix','Usar uma senha diferente em cada aplicativo','Ligar você mesmo para o número oficial do banco','Comprar em site conhecido, com endereço certo','Ativar a verificação em duas etapas','Perguntar a um adulto antes de pagar algo estranho','Cobrir o teclado ao digitar a senha','Apagar mensagem que pede seus dados','Conferir o valor na maquininha antes de pagar'];
+const GOLPE=['Mensagem: "Troquei de número, me faz um Pix urgente"','Link: "Você ganhou um celular, pague só o frete"','Ligação pedindo a senha do seu banco','Site com preço muito abaixo dos outros que só aceita Pix','Alguém pede o código que chegou por SMS','E-mail: "Sua conta será bloqueada hoje, clique aqui"','Estranho no jogo oferece moedas grátis em troca da sua senha','Perfil de loja pede depósito antes de mostrar o produto','Boleto enviado por um número desconhecido','Pedem para você "devolver" um Pix que caiu por engano em outra conta','Mensagem do "banco" com link para "liberar" seu cartão','Vaga de emprego: "ganhe dinheiro só curtindo vídeos"','Perfil copiado de um amigo pedindo dinheiro emprestado','Comprador manda print de Pix que não caiu na sua conta','Investimento que promete dobrar o dinheiro em um mês','Influenciador sorteia prêmio e pede uma "taxa de envio"','Ligação do "suporte técnico" pedindo para instalar um app','QR Code colado por cima de outro num cartaz','Entregador pede um Pix de taxa para liberar a encomenda','Loja falsa com o mesmo nome de uma loja famosa'];
+const SEGURO=['Pagar lendo o QR Code no caixa da loja','Conferir o nome de quem recebe antes de confirmar o Pix','Usar uma senha diferente em cada aplicativo','Ligar você mesmo para o número oficial do banco','Comprar em site conhecido, com endereço certo','Ativar a verificação em duas etapas','Perguntar a um adulto antes de pagar algo estranho','Cobrir o teclado ao digitar a senha','Apagar mensagem que pede seus dados','Conferir o valor na maquininha antes de pagar','Conferir no app do banco se o Pix caiu de verdade','Não mandar foto do cartão para ninguém','Colocar senha na tela do celular','Diminuir o limite do Pix à noite','Desconfiar de mensagens com muita pressa','Manter o celular e os apps atualizados','Ligar de volta para a pessoa antes de mandar dinheiro','Usar cartão virtual em compras pela internet','Não guardar senhas em fotos ou no bloco de notas','Conferir o nome da loja na nota fiscal'];
 const M8B=[['Ligam do "banco" pedindo para confirmar sua senha','Desligar e ligar no número oficial do banco','Falar a senha rapidinho','Passar só metade da senha'],
 ['Amigo pede dinheiro por mensagem, de um número novo','Ligar para o número antigo e confirmar','Fazer o Pix na hora','Mandar o dinheiro em duas partes'],
 ['Loja na rede social com tênis por 80% de desconto','Desconfiar e pesquisar a loja antes','Comprar antes que acabe','Pagar adiantado para garantir'],
@@ -481,7 +483,18 @@ const M8B=[['Ligam do "banco" pedindo para confirmar sua senha','Desligar e liga
 ['Link de rastreio de uma encomenda que você não comprou','Ignorar e apagar','Clicar para ver','Pagar a taxa de entrega'],
 ['Pedem para você ler um QR Code para "ganhar" dinheiro','Não ler: pode ser uma cobrança','Ler e confirmar rápido','Ler e digitar a senha'],
 ['O app do banco pede atualização','Atualizar pela loja oficial de apps','Baixar por link de mensagem','Instalar um app enviado por desconhecido'],
-['Ganhou um cartão novo pelo correio','Guardar e cadastrar sua própria senha','Anotar a senha no cartão','Mostrar o cartão nas redes sociais']];
+['Ganhou um cartão novo pelo correio','Guardar e cadastrar sua própria senha','Anotar a senha no cartão','Mostrar o cartão nas redes sociais'],['Recebeu um print de comprovante, mas o Pix não aparece no app','Não entregar o produto até o dinheiro cair','Entregar porque o print parece real','Pedir outro print'],
+['Um perfil com a foto do seu tio pede R$ 300 emprestados','Ligar para o seu tio e confirmar','Mandar na hora','Mandar metade'],
+['Oferta: "ganhe R$ 100 por dia curtindo vídeos"','Desconfiar: é golpe de tarefa paga','Pagar a taxa de cadastro','Chamar os amigos'],
+['Um "investimento" promete lucro garantido de 20% ao mês','Desconfiar: pode ser pirâmide','Colocar todas as economias','Pegar empréstimo para investir'],
+['O "suporte técnico" pede para instalar um app de acesso remoto','Não instalar e desligar','Instalar e seguir as instruções','Passar o código que aparecer'],
+['O QR Code do estacionamento parece colado por cima de outro','Pagar no caixa ou no app oficial','Ler o QR Code assim mesmo','Pagar em dobro'],
+['O entregador pede um Pix para liberar uma encomenda','Recusar e conferir com a loja','Pagar logo','Passar o número do cartão'],
+['Seu amigo conta que caiu num golpe','Ajudar a avisar o banco e registrar a ocorrência','Rir dele','Não fazer nada'],
+['Vai vender algo na internet e o comprador quer pagar "por fora" do site','Recusar e usar só o pagamento do site','Aceitar','Mandar o produto antes'],
+['Recebeu um código de verificação que você não pediu','Não passar para ninguém','Mandar para quem pedir','Postar nas redes'],
+['Mensagem: "seu nome vai ser negativado, pague agora por este link"','Conferir direto no site oficial','Pagar pelo link','Responder com seus dados'],
+['Um anúncio vende celular novo por 10% do preço','Desconfiar: preço bom demais','Comprar dois','Pagar adiantado por Pix']];
 function genM8(lv){
   if(lv<=2){const g=Math.random()<.5,t=pick(g?GOLPE:SEGURO);return bin('🕵️',t,['🚨 Golpe','✅ Seguro'],g?'🚨 Golpe':'✅ Seguro',g?'É golpe! Nunca passe senha, código ou Pix com pressa.':'Atitude segura!')}
   const q=pick(M8B);return mk('🕵️',q[0]+'. O que fazer?',q[1],q.slice(2),'O certo é: '+q[1]+'.')}
@@ -499,8 +512,8 @@ function genM9(lv){const h='📊';
   return moneyQ(h,`${brl(C)} com juros compostos de 10% ao mês, por 3 meses. Qual o valor final?`,f,`× 1,1 três vezes = ${brl(f)}. Juro sobre juro!`,[C*13/10])}
 
 /* M10 Dívidas e crédito */
-const M10C=['Pagar a fatura inteira evita juros','Cartão de crédito é um empréstimo que você paga depois','Antes de parcelar, veja o valor total','Anotar as dívidas ajuda a pagá-las','Pagar as contas em dia mantém o nome limpo','Os juros do rotativo do cartão estão entre os mais altos','Negociar uma dívida pode baixar os juros','O limite do cartão não é dinheiro extra','Empréstimo tem que ser devolvido com juros','Dívida atrasada pode deixar o nome negativado'];
-const M10E=['Pagar só o mínimo da fatura acaba com a dívida','Limite alto quer dizer que você é rico','Fazer um empréstimo para pagar outro sempre resolve','Parcelar sempre sai mais barato','Se não pagar, a dívida some sozinha','Cartão de crédito é dinheiro de graça','Emprestar seu nome não tem risco','Atrasar um boleto não tem multa','Quanto mais cartões, melhor','Os juros do cartão são pequenos'];
+const M10C=['Pagar a fatura inteira evita juros','Cartão de crédito é um empréstimo que você paga depois','Antes de parcelar, veja o valor total','Anotar as dívidas ajuda a pagá-las','Pagar as contas em dia mantém o nome limpo','Os juros do rotativo do cartão estão entre os mais altos','Negociar uma dívida pode baixar os juros','O limite do cartão não é dinheiro extra','Empréstimo tem que ser devolvido com juros','Dívida atrasada pode deixar o nome negativado','Cheque especial é um empréstimo automático com juros altos','No consignado, a parcela é descontada direto do salário','O custo total de um empréstimo inclui juros e taxas','Atrasar uma conta gera multa e juros','Antes de negativar, a empresa deve avisar o consumidor','Quem cobra uma dívida não pode expor a pessoa ao ridículo','Juntar dívidas caras numa só mais barata pode ajudar','Comprar parcelado compromete o salário dos próximos meses','Dívida de cartão não paga cresce com juros sobre juros','Fazer orçamento ajuda a não se endividar'];
+const M10E=['Pagar só o mínimo da fatura acaba com a dívida','Limite alto quer dizer que você é rico','Fazer um empréstimo para pagar outro sempre resolve','Parcelar sempre sai mais barato','Se não pagar, a dívida some sozinha','Cartão de crédito é dinheiro de graça','Emprestar seu nome não tem risco','Atrasar um boleto não tem multa','Quanto mais cartões, melhor','Os juros do cartão são pequenos','Cheque especial é dinheiro extra que não precisa pagar','Pagar a fatura atrasada não tem custo','O limite do cartão é parte do seu salário','Dívida pequena nunca vira dívida grande','Emprestar o cartão para amigo não tem risco','Negativado nunca mais consegue limpar o nome','Juros de empréstimo são sempre iguais em todo lugar','Pagar só o mínimo é a forma mais barata de pagar','Parcelas pequenas sempre cabem no orçamento','Pedir empréstimo para pagar a fatura é sempre bom negócio'];
 const M10B=[['Fatura de R$ 300 e você tem R$ 300','Pagar tudo','Pagar o mínimo','Não pagar este mês'],
 ['Duas dívidas: uma com juros de 2% e outra de 12% ao mês','Pagar primeiro a de 12%','Pagar primeiro a de 2%','Não pagar nenhuma'],
 ['Sobrou dinheiro no mês e você tem uma dívida cara','Adiantar a dívida','Gastar com lazer','Pegar outro empréstimo'],
@@ -510,7 +523,16 @@ const M10B=[['Fatura de R$ 300 e você tem R$ 300','Pagar tudo','Pagar o mínimo
 ['Um amigo pede para usar seu cartão','Não emprestar','Emprestar sem limite','Dar a senha'],
 ['O banco liga oferecendo empréstimo "fácil"','Pensar e comparar antes de aceitar','Aceitar na hora','Pegar o máximo possível'],
 ['Você não consegue pagar uma dívida','Procurar quem cobra para negociar','Fingir que ela não existe','Fazer outra dívida maior'],
-['Com juros compostos, uma dívida não paga...','Cresce cada vez mais rápido','Diminui sozinha','Fica sempre igual']];
+['Com juros compostos, uma dívida não paga...','Cresce cada vez mais rápido','Diminui sozinha','Fica sempre igual'],['Você tem duas parcelas: uma de R$ 50 e outra de R$ 80, e só R$ 80','Pagar a de juros maiores','Pagar a menor e gastar o resto','Não pagar nenhuma'],
+['O que é cheque especial?','Um empréstimo automático com juros altos','Um presente do banco','Um tipo de poupança'],
+['O que olhar antes de pegar um empréstimo?','O custo total, com juros e taxas','Só o valor da parcela','A cor do cartão'],
+['Recebeu uma proposta para negociar sua dívida com desconto','Ler as condições e ver se cabe no orçamento','Assinar sem ler','Ignorar para sempre'],
+['Seu salário acaba antes do fim do mês','Anotar os gastos e cortar o que não é necessário','Usar o cheque especial todo mês','Pegar outro cartão'],
+['Uma loja oferece cartão próprio com "limite grátis"','Pensar se precisa mesmo dele','Fazer na hora','Fazer e emprestar para os amigos'],
+['O que é o score de crédito?','Uma nota que mostra se você paga as contas em dia','A senha do cartão','O valor do salário'],
+['Comprou em 12 parcelas e já quer comprar outra coisa parcelada','Somar as parcelas e ver se cabe no salário','Comprar sem pensar','Pedir mais limite'],
+['Um cobrador liga para seu chefe para falar da sua dívida','Isso é proibido: pode reclamar','É normal','Tem que pagar o dobro'],
+['Para que serve um orçamento?','Planejar quanto entra e quanto sai','Gastar mais','Esconder as dívidas']];
 function genM10(lv){const h='💳';
   if(lv<=2){const c=Math.random()<.5,t=pick(c?M10C:M10E);return bin(h,t,['✅ Certo','❌ Errado'],c?'✅ Certo':'❌ Errado',c?'Está certo!':'Está errado: '+t.toLowerCase()+' não é verdade.')}
   if(lv===3){const q=pick(M10B);return mk(h,q[0]+'. O que é melhor?',q[1],q.slice(2),'O melhor é: '+q[1]+'.')}
@@ -539,8 +561,8 @@ function genM12(lv){const h='🌳';
   const r=pick([2,3,4,6,8,9,12,18,24,36]);return numQ(h,`Um investimento rende ${r}% ao ano. Pela regra do 72, em quantos anos o dinheiro dobra?`,72/r,ANO,`Divida 72 pela taxa: 72 ÷ ${r} = ${72/r}.`)}
 
 /* M13 Impostos e consumidor */
-const M13C=['Você tem direito à nota fiscal','Comprou pela internet: tem 7 dias para desistir','Se a etiqueta e o caixa mostram preços diferentes, vale o menor','Produto com defeito pode ser trocado ou consertado','O imposto já vem dentro do preço que você paga','Propaganda enganosa é proibida','Os impostos pagam escolas, hospitais e estradas','Você pode reclamar no Procon','Cobrança indevida que você pagou deve ser devolvida','O troco tem que ser dado certo, sem bala no lugar'];
-const M13E=['A loja pode obrigar você a comprar outro produto junto','Criança não paga imposto quando compra um doce','Nota fiscal não serve para nada','A loja pode cobrar mais caro do que a etiqueta','Produto com defeito nunca pode ser trocado','Comprou na loja física: sempre pode devolver em 7 dias','Só empresa paga imposto','Propaganda pode mentir à vontade','A garantia só vale se a loja quiser','Imposto é só para quem tem salário'];
+const M13C=['Você tem direito à nota fiscal','Comprou pela internet: tem 7 dias para desistir','Se a etiqueta e o caixa mostram preços diferentes, vale o menor','Produto com defeito pode ser trocado ou consertado','O imposto já vem dentro do preço que você paga','Propaganda enganosa é proibida','Os impostos pagam escolas, hospitais e estradas','Você pode reclamar no Procon','Cobrança indevida que você pagou deve ser devolvida','O troco tem que ser dado certo, sem bala no lugar','Serviços como conserto devem ter orçamento antes','A garantia da loja soma com a garantia da lei','Cobrança indevida paga pode ser devolvida em dobro','Estudante tem direito à meia-entrada em cinema e shows','A gorjeta em restaurante não é obrigatória','O produto deve ter informações claras em português','O IPVA é um imposto sobre veículos','O IPTU é um imposto sobre imóveis','O Imposto de Renda é cobrado sobre o que a pessoa ganha','A loja deve consertar o defeito em até 30 dias'];
+const M13E=['A loja pode obrigar você a comprar outro produto junto','Criança não paga imposto quando compra um doce','Nota fiscal não serve para nada','A loja pode cobrar mais caro do que a etiqueta','Produto com defeito nunca pode ser trocado','Comprou na loja física: sempre pode devolver em 7 dias','Só empresa paga imposto','Propaganda pode mentir à vontade','A garantia só vale se a loja quiser','Imposto é só para quem tem salário','A loja pode vender produto vencido se estiver em promoção','A gorjeta de 10% é sempre obrigatória','Meia-entrada é só para adultos','A garantia da loja substitui a garantia da lei','Só existe imposto em produtos caros','O IPVA é cobrado sobre casas','Instruções podem vir só em outra língua','A loja pode cobrar por algo que você não pediu','Conserto pode ser feito sem você aprovar o orçamento','Quem compra na promoção perde a garantia'];
 const M13B=[['Prazo para reclamar de defeito em produto que dura pouco, como comida','30 dias','1 ano','2 horas'],
 ['Prazo para reclamar de defeito em produto durável, como celular','90 dias','7 dias','5 anos'],
 ['Prazo para desistir de uma compra feita pela internet','7 dias','30 dias','Não pode desistir'],
@@ -552,7 +574,16 @@ const M13B=[['Prazo para reclamar de defeito em produto que dura pouco, como com
 ['Cobraram duas vezes a mesma compra no cartão','Pedir a devolução do valor','Deixar para lá','Comprar de novo'],
 ['Comprou na loja física e só não gostou da cor','A loja não é obrigada a trocar','A loja tem que devolver o dinheiro','Pode trocar em até 1 ano'],
 ['O imposto que aparece na nota fiscal é','Parte do preço que vai para o governo','Um desconto','Uma gorjeta'],
-['Um anúncio promete algo que o produto não faz','É propaganda enganosa','É normal','É culpa sua']];
+['Um anúncio promete algo que o produto não faz','É propaganda enganosa','É normal','É culpa sua'],['A loja tem quanto tempo para consertar um produto com defeito?','30 dias','1 ano','O tempo que quiser'],
+['Se a loja não consertar no prazo, você pode pedir','Troca, dinheiro de volta ou desconto','Nada','Só um pedido de desculpas'],
+['Imposto pago por quem tem carro','IPVA','IPTU','Imposto de Renda'],
+['Imposto pago por quem tem casa ou terreno','IPTU','IPVA','Imposto de Renda'],
+['Cobraram um valor que você não devia e você pagou. Tem direito a','Receber em dobro','Nada','Metade do valor'],
+['O mecânico quer começar o conserto sem dizer o preço','Pedir um orçamento antes','Deixar fazer','Pagar adiantado'],
+['A gorjeta de 10% no restaurante é','Opcional','Obrigatória','Proibida'],
+['Comprou um produto em promoção e ele veio com defeito','Tem garantia igual','Perdeu a garantia','Só pode reclamar em 1 hora'],
+['O que é a garantia da loja (contratual)?','Um prazo extra, somado ao da lei','O único prazo que existe','Um desconto'],
+['O supermercado vende iogurte vencido','Não comprar e avisar o mercado ou o Procon','Comprar porque está barato','Comer logo']];
 function genM13(lv){const h='📜';
   if(lv<=2){const c=Math.random()<.5,t=pick(c?M13C:M13E);return bin(h,t,['✅ Certo','❌ Errado'],c?'✅ Certo':'❌ Errado',c?'Está certo!':'Está errado!')}
   if(lv<=4){const q=pick(M13B);return mk(h,q[0]+'?',q[1],q.slice(2),'O certo é: '+q[1]+'.')}
@@ -589,7 +620,26 @@ const M15B=[['Você recebeu o salário','Pagar as contas e guardar uma parte','G
 ['Você pede delivery todo dia','Cozinhar mais em casa','Pedir duas vezes por dia','Pedir parcelado no cartão'],
 ['Imprevisto: remédio de R$ 40','Usar a reserva de emergência','Usar o dinheiro da conta de água','Não comprar'],
 ['Chegou o fim do mês e acabou o dinheiro','Revisar os gastos e fazer um orçamento','Usar o cheque especial todo mês','Ignorar o problema'],
-['Viu uma propaganda: "fique rico rápido"','Desconfiar: pode ser golpe','Colocar todo o seu dinheiro','Chamar todos os amigos']];
+['Viu uma propaganda: "fique rico rápido"','Desconfiar: pode ser golpe','Colocar todo o seu dinheiro','Chamar todos os amigos'],['Recebeu o 13º salário','Quitar dívidas e guardar uma parte','Gastar tudo em festas','Emprestar para quem pedir'],
+['O celular caiu e a tela rachou','Usar a reserva ou ver um conserto barato','Comprar um novo parcelado em 24 vezes','Pegar cheque especial'],
+['O mercado do bairro tem promoção de arroz que você usa','Comprar para o mês, se couber no orçamento','Comprar 20 pacotes','Ignorar sempre'],
+['Um amigo pede para você ser fiador','Pensar bem: você pode ter que pagar a dívida dele','Assinar sem ler','Assinar dois'],
+['A passagem de ônibus aumentou','Refazer o orçamento do mês','Fingir que não mudou','Parar de ir trabalhar'],
+['Você quer viajar nas férias','Planejar e guardar todo mês','Pagar tudo no cartão sem ter o dinheiro','Pegar um empréstimo'],
+['A conta de água veio com um valor estranho','Conferir e reclamar com a empresa','Pagar sem olhar','Não pagar nunca'],
+['Seu irmão pede R$ 200 emprestados','Emprestar só se não fizer falta e combinar a devolução','Emprestar o dinheiro do aluguel','Pegar empréstimo para emprestar'],
+['Chegou um aumento de salário','Aumentar o que você guarda','Aumentar todos os gastos','Gastar tudo no primeiro dia'],
+['O carro precisa de revisão','Fazer a revisão e evitar um prejuízo maior','Esperar quebrar','Vender o carro'],
+['Liquidação de fim de ano na loja de roupas','Comprar só o que estava na lista','Comprar tudo o que está barato','Parcelar em 12 vezes'],
+['Vai fazer uma festa de aniversário','Fazer um orçamento e seguir','Gastar sem contar','Usar o cartão de outra pessoa'],
+['Percebeu que gasta muito com lanche na rua','Levar lanche de casa alguns dias','Comprar lanche duas vezes','Ignorar'],
+['Ganhou um dinheiro inesperado','Guardar uma parte na reserva','Gastar tudo na hora','Esconder e esquecer'],
+['A internet de casa está cara','Pesquisar planos mais baratos','Assinar um plano mais caro','Deixar como está'],
+['Recebeu proposta de cartão de crédito sem pedir','Recusar se não precisa','Aceitar e gastar todo o limite','Aceitar três'],
+['Quer comprar um tênis caro','Guardar até ter o dinheiro','Comprar no cheque especial','Pegar empréstimo'],
+['O aluguel vai subir no mês que vem','Rever o orçamento e cortar gastos','Não pagar','Gastar mais agora'],
+['O fim do mês está chegando e sobrou pouco','Gastar só com o necessário','Sair para gastar o que sobrou','Pegar emprestado para passear'],
+['Você quer começar a investir','Primeiro montar a reserva de emergência','Investir o dinheiro do aluguel','Colocar tudo em algo arriscado']];
 function genM15(lv){const h='🎲';
   if(lv<=3){const q=pick(M15B);return mk(h,q[0]+'. Qual a melhor escolha?',q[1],q.slice(2),'Melhor escolha: '+q[1]+'.')}
   if(lv===4){const A=rnd(5,10)*10000,M=rnd(3,8)*10000,T=rnd(10,30)*1000,I=rnd(2,30)*1000,S=A+M+T+I+rnd(1,10)*10000;
@@ -651,6 +701,10 @@ $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(
 /* ===== entrada (um só campo, como no MathSoni) ===== */
 let TRI='moedinha',AV=AVS[0];
 const profOf=k=>DB.profs.find(p=>p.toUpperCase()===k);
+const semAc=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const BADX=['cu','pau','rola','fdp','vsf','pqp','puta','puto','pinto','anus'];
+const BADS=['merd','bosta','porra','caralh','buceta','viad','foda','arromb','otari','retardad','macaco','nazi','hitler','xoxota','corno','vagabund','piranha','safad','sexo','bicha','whats','zap','insta','tiktok','telegram','discord'];
+const nickRuim=n=>{const t=semAc(n);return BADX.includes(t)||BADS.some(w=>t.includes(w))};
 function lmode(){const k=$('#nick').value.trim().toUpperCase();const adm=k==='SONI',pr=!adm&&profOf(k);
   $('#pinbox').hidden=!adm;$('#stubox').hidden=adm||!!pr;
   $('#admpl').textContent=DB.pin?'PIN':'Primeiro acesso: crie um PIN de 4 a 6 números';
@@ -674,6 +728,7 @@ $('#enta').addEventListener('click',()=>{
   if(pr){er.textContent='';const sk='P:'+k;if(!DB.alunos[sk])DB.alunos[sk]=novo(pr,'—','investidor','🧑🏽‍🏫',true);
     U={tipo:'prof',key:sk,nome:pr};save();saveSess();return home()}
   if(!/^[A-Za-zÀ-ÿ]{3,15}$/.test(n))return er.textContent='Use de 3 a 15 letras, sem números, espaços ou símbolos.';
+  if(nickRuim(n))return er.textContent='Esse apelido não é permitido. Escolha outro.';
   er.textContent='';const t=$('#turma').value;
   if(DB.alunos[k]){Object.assign(DB.alunos[k],{turma:t,trilha:TRI,av:AV})}else DB.alunos[k]=novo(n,t,TRI,AV);
   DB.alunos[k].ult=today();U={tipo:'aluno',key:k};save();saveSess();home();convite()});
@@ -697,6 +752,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   <h2 class="sec">Módulos</h2>
   <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span><span class="ic">${x.ic}</span><b>${x.nome}</b><span>${x.desc}</span><span class="small">${x.rec==='Todas as trilhas'?'':'Indicado: '+x.rec}</span><span class="tr">${trophy(s)}${s&&s.max&&!s.done?'Nível '+s.max+'/5':''}</span></button>`}).join('')}</div>
   ${ajustesHTML()}
+  ${U.tipo==='aluno'?'<button class="btn ghost" id="relb" style="width:100%;margin-top:12px">🚩 Relatar um problema ao professor</button>':''}
   <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.</p>`;
   show('home')}
 $('#homebody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
@@ -898,9 +954,16 @@ function convite(){let vis=false;try{vis=sessionStorage.getItem('dnm_conv')}catc
 document.addEventListener('click',e=>{if(e.target.closest('#instb'))instalar()});
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
+/* ===== relatar problema ===== */
+const RTIPOS=['Problema no jogo','Pergunta com erro','Alguém me incomodou','Outro'];
+document.addEventListener('click',e=>{if(!e.target.closest('#relb'))return;const a=me();
+  modal(`<h2>🚩 Relatar problema</h2><p class="small mut">Só os professores leem. Não escreva telefone nem endereço.</p><label for="rtp">Tipo</label><select id="rtp">${RTIPOS.map(t=>`<option>${t}</option>`).join('')}</select><label for="rtx">O que aconteceu?</label><textarea id="rtx" maxlength="300" rows="4"></textarea>`,
+  [['Enviar',()=>{const tx=$('#rtx').value.trim();if(tx.length<3)return toast('Escreva o que aconteceu.');
+    DB.relatos.push({id:Date.now(),nick:a.nick,turma:a.turma,tipo:$('#rtp').value,txt:tx.slice(0,300),data:today()});save();toast('✅ Enviado ao professor. Obrigado!')}],['Cancelar',()=>{}]])});
+
 /* ===== painel do professor e do adm ===== */
 let PT='turmas',RT=null;
-function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professores']]:[]).concat([['turmas','Turmas'],['tarefas','Tarefas'],['rel','Relatórios']]);
+function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professores']]:[]).concat([['turmas','Turmas'],['tarefas','Tarefas'],['rel','Relatórios'],['rls','Relatos'+(DB.relatos.length?' ('+DB.relatos.length+')':'')]]);
   if(!tabs.some(t=>t[0]===PT))PT=tabs[0][0];let h='';
   if(PT==='profs'){h=`<div class="card"><label for="np">Cadastrar professor</label><div class="row"><input id="np" maxlength="20" placeholder="Ex.: AnaP"><button class="btn" data-a="addp" style="flex:none">Cadastrar</button></div>
     <div style="margin-top:10px">${DB.profs.length?DB.profs.map((p,i)=>`<div class="li"><span>👩‍🏫 ${esc(p)}</span><button class="btn ghost" data-a="delp" data-i="${i}">Remover</button></div>`).join(''):'<p class="mut">Nenhum professor cadastrado.</p>'}</div></div>`}
@@ -913,6 +976,7 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
     <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input id="tdes" type="checkbox" style="width:24px;min-height:24px"> É o Desafio da semana (vale +50, dura 7 dias)</label>
     <button class="btn" data-a="addk" style="width:100%;margin-top:12px">Criar</button></div>
     <div class="card"><b>Tarefas criadas</b>${DB.tarefas.length?DB.tarefas.slice().reverse().map(t=>{const al=alunos().filter(x=>x.turma===t.turma),tot=al.length,fz=al.filter(x=>feito(t,x)).length;return`<div class="li"><span>${t.des?'🔥 Desafio · ':''}${esc(t.turma)} · ${MODMAP[t.mod].nome} · nível ${t.nivel}<br><span class="small mut">até ${fdate(t.prazo)} · ${fz}/${tot} concluíram · por ${esc(t.autor)}</span></span>${adm||t.autor===U.nome?`<button class="btn ghost" data-a="delk" data-id="${t.id}">Excluir</button>`:''}</div>`}).join(''):'<p class="mut">Nenhuma tarefa ainda.</p>'}</div>`}
+  if(PT==='rls'){h=`<div class="card"><b>🚩 Relatos dos alunos</b>${DB.relatos.length?DB.relatos.slice().reverse().map(r=>`<div class="li"><span><b>${esc(r.tipo)}</b> · ${esc(r.nick)} (${esc(r.turma)}) · ${fdate(r.data)}<br>${esc(r.txt)}</span><button class="btn ghost" data-a="delr" data-id="${r.id}">Resolvido</button></div>`).join(''):'<p class="mut">Nenhum relato. 🎉</p>'}</div>`}
   if(PT==='rel'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>y.total-x.total);
     const tk=DB.tarefas.filter(t=>t.turma===RT);
     h=`<label for="rt">Turma</label><select id="rt">${ts.map(t=>`<option ${t===RT?'selected':''}>${esc(t)}</option>`).join('')}</select>
@@ -937,19 +1001,22 @@ $('#painelbody').addEventListener('click',e=>{const t=e.target.closest('[data-p]
     if(!p||p<today())return toast('Escolha um prazo a partir de hoje.');
     if(des&&DB.tarefas.some(t=>t.des&&t.turma===$('#tt').value&&t.prazo>=today()))return toast('Essa turma já tem um Desafio da semana valendo.');
     DB.tarefas.push({id:Date.now(),turma:$('#tt').value,mod:$('#tm').value,nivel:+$('#tn').value,prazo:p,autor:U.nome,feitos:[],des});save();toast(des?'🔥 Desafio criado':'Tarefa criada');painel()}
+  if(a==='delr'){DB.relatos=DB.relatos.filter(r=>r.id!==+b.dataset.id);save();painel()}
   if(a==='delk'){DB.tarefas=DB.tarefas.filter(t=>t.id!==+b.dataset.id);save();painel()}});
 $('#painelbody').addEventListener('change',e=>{if(e.target.id==='rt'){RT=e.target.value;painel()}});
 
 /* ===== início do app ===== */
 /* ===== versão online (Firebase) ===== */
 const FBCFG={apiKey:"AIzaSyAyCox7CarDamBXdvwxryzBIUZboN13teQ",authDomain:"dinheiro-na-moral.firebaseapp.com",projectId:"dinheiro-na-moral",storageBucket:"dinheiro-na-moral.firebasestorage.app",messagingSenderId:"201025393364",appId:"1:201025393364:web:fd2577541a1b80db61a141"};
-var FS=null,PT_=null;let lastCfg='',lastTk={},lastA={},RF_=null;
+var FS=null,PT_=null;let lastCfg='',lastTk={},lastA={},lastRl={},RF_=null;
 const cfgJ=()=>JSON.stringify({pin:DB.pin,profs:DB.profs,turmas:DB.turmas});
 function pushAluno(x){if(!FS)return;const k=Object.keys(DB.alunos).find(k=>DB.alunos[k]===x);if(!k)return;const j=JSON.stringify(x);if(lastA[k]===j)return;lastA[k]=j;FS.collection('alunos').doc(k).set(JSON.parse(j)).catch(()=>toast('⚠️ Sem conexão: tentaremos de novo'))}
 function pushAll(){if(!FS)return;
   const c=cfgJ();if(c!==lastCfg){lastCfg=c;FS.collection('dnm').doc('config').set(JSON.parse(c))}
   DB.tarefas.forEach(t=>{const j=JSON.stringify(t);if(lastTk[t.id]!==j){lastTk[t.id]=j;FS.collection('tarefas').doc(String(t.id)).set(t)}});
   Object.keys(lastTk).forEach(id=>{if(!DB.tarefas.some(t=>String(t.id)===id)){delete lastTk[id];FS.collection('tarefas').doc(id).delete()}});
+  DB.relatos.forEach(r=>{if(!lastRl[r.id]){lastRl[r.id]=1;FS.collection('relatos').doc(String(r.id)).set(r)}});
+  Object.keys(lastRl).forEach(id=>{if(!DB.relatos.some(r=>String(r.id)===id)){delete lastRl[id];FS.collection('relatos').doc(id).delete()}});
   if(U&&me())pushAluno(me())}
 function refresh(){clearTimeout(RF_);RF_=setTimeout(()=>{if(!$('#modal').hidden)return;const f=document.activeElement;if(f&&/INPUT|SELECT/.test(f.tagName))return;
   if(CUR==='rank')ranking();else if(CUR==='painel')painel();else if(CUR==='login')renderLogin()},400)}
@@ -957,6 +1024,7 @@ function listen(){
   FS.collection('alunos').onSnapshot(q=>{q.docChanges().forEach(ch=>{const id=ch.doc.id;if(U&&id===U.key)return;
     if(ch.type==='removed')delete DB.alunos[id];else{DB.alunos[id]=fixA(ch.doc.data());lastA[id]=JSON.stringify(DB.alunos[id])}});refresh()});
   FS.collection('dnm').doc('config').onSnapshot(d=>{if(!d.exists||d.metadata.hasPendingWrites)return;const c=d.data();DB.pin=c.pin||null;DB.profs=c.profs||[];DB.turmas=c.turmas||[];lastCfg=cfgJ();refresh()});
+  FS.collection('relatos').onSnapshot(q=>{if(q.metadata.hasPendingWrites)return;DB.relatos=[];lastRl={};q.forEach(d=>{DB.relatos.push(d.data());lastRl[d.id]=1});DB.relatos.sort((x,y)=>x.id-y.id);refresh()});
   FS.collection('tarefas').onSnapshot(q=>{if(q.metadata.hasPendingWrites)return;DB.tarefas=[];lastTk={};q.forEach(d=>{const t=d.data();DB.tarefas.push(t);lastTk[d.id]=JSON.stringify(t)});refresh()})}
 function boot(){try{const s=JSON.parse(localStorage.getItem(KEY+'_s'));if(s&&DB.alunos[s.key]&&(s.tipo!=='prof'||DB.profs.includes(s.nome)))U=s}catch(e){}
   if(U)home();else renderLogin()}
@@ -965,7 +1033,8 @@ if(window.firebase){
   renderLogin();const bt=$('#enta');bt.disabled=true;bt.textContent='Conectando…';
   try{firebase.initializeApp(FBCFG);FS=firebase.firestore()}catch(e){FS=null}
   const to=new Promise((_,r)=>setTimeout(()=>r('tempo'),10000));
-  Promise.race([Promise.all([FS.collection('dnm').doc('config').get(),FS.collection('alunos').get(),FS.collection('tarefas').get()]),to]).then(([c,al,tk])=>{
+  Promise.race([Promise.all([FS.collection('dnm').doc('config').get(),FS.collection('alunos').get(),FS.collection('tarefas').get(),FS.collection('relatos').get().catch(()=>null)]),to]).then(([c,al,tk,rl])=>{
+    DB.relatos=[];lastRl={};if(rl)rl.forEach(d=>{DB.relatos.push(d.data());lastRl[d.id]=1});DB.relatos.sort((x,y)=>x.id-y.id);
     const cd=c.exists?c.data():{};DB.pin=cd.pin||null;DB.profs=cd.profs||[];DB.turmas=cd.turmas||[];lastCfg=cfgJ();
     DB.alunos={};al.forEach(d=>{DB.alunos[d.id]=fixA(d.data());lastA[d.id]=JSON.stringify(DB.alunos[d.id])});
     DB.tarefas=[];lastTk={};tk.forEach(d=>{const t=d.data();DB.tarefas.push(t);lastTk[d.id]=JSON.stringify(t)});

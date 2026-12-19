@@ -22,6 +22,16 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Relatos dos alunos para os professores
+    match /relatos/{id} {
+      allow read: if true;
+      allow delete: if true;
+      allow update: if false;
+      allow create: if request.resource.data.txt is string && request.resource.data.txt.size() <= 300
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 20
+        && request.resource.data.tipo is string && request.resource.data.tipo.size() <= 40;
+    }
+
     // Tarefas de casa criadas pelos professores
     match /tarefas/{id} {
       allow read: if true;
