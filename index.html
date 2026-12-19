@@ -65,8 +65,13 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .sav{font-size:24px;background:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
 .stit{font-size:13px;font-weight:800;background:var(--ink);color:var(--gold);border-radius:8px;padding:6px 8px;min-height:44px;display:grid;place-items:center}
 .bank{border-left:8px solid var(--g)}
-.bibcard,.bitem{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;cursor:pointer;font:inherit;color:inherit}
-.bibcard{background:#e8f0ff;border-left:8px solid #1e66f5}.bibcard>span:nth-child(2){flex:1}
+.bitem{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;cursor:pointer;font:inherit;color:inherit}
+.bibcard{display:flex;gap:8px;align-items:center;width:100%;border:0;border-radius:14px;background:#e8f0ff;border-left:6px solid #1e66f5;padding:10px 14px;min-height:48px;font-size:17px;margin:8px 0 0;cursor:pointer}.bibcard b{flex:1;text-align:left}.bibcard span{font-size:14px}
+.mini3{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:12px 0 8px}
+.mt{background:#fff;border-radius:14px;padding:8px 10px;border-top:5px solid var(--b);box-shadow:0 2px 0 var(--line);min-height:62px}
+.mt b{display:block;font-size:15px}.mt span{display:block;font-size:13px;line-height:1.25;color:var(--mut)}
+.tip{margin:4px 0 0;font-size:14px;background:#fff7d6;border-radius:12px;padding:8px 12px}
+.tk{padding:10px 14px;margin:8px 0}
 .bic{font-size:38px;flex:none}
 .lhead{display:flex;justify-content:space-between;align-items:center}.lhead .btn{min-height:44px;padding:8px 12px;font-size:15px}
 .dots{display:flex;gap:6px;margin:12px 0 0}.dots i{flex:1;height:8px;border-radius:4px;background:#cfe0d6}.dots i.on{background:var(--g)}
@@ -367,7 +372,7 @@ const MEDALS=[
 MODS.slice(2).forEach(m=>MEDALS.push(['boss_'+m.id,m.boss.ic,'Venceu '+m.boss.nome,'Chefão do Módulo '+m.id.slice(1)]));
 MEDALS.push(['compra1','🛍️','Primeira Compra','Comprou na lojinha'],['colecao','🧺','Colecionador','Tem 5 itens da loja'],['banco1','🏦','Primeiro Investimento','Guardou no Banco do Poupa'],['juros100','📈','Primeiros Juros','Recebeu juros do Banco do Poupa']);
 MEDALS.push(['camp1','🥇','Campeão do Ciclo','1º lugar geral num ciclo'],['camp2','🥈','Vice do Ciclo','2º lugar geral num ciclo'],['camp3','🥉','Pódio do Ciclo','3º lugar geral num ciclo'],['desafio','🔥','Desafio Cumprido','Cumpriu um Desafio da semana']);
-MEDALS.push(['leitor','📚','Leitor do Banco Central','Leu sobre a Selic e o Banco Central']);
+MEDALS.push(['leitor','📚','Leitor da Biblioteca','Concluiu a primeira leitura'],['bibli','🎓','Biblioteca Completa','Leu todas as leituras da Biblioteca']);
 MEDALS.push(['todos','👑','Magnata Completo','Conquistou os 15 módulos']);
 const PAT=[[0,'Moedinha'],[300,'Poupador'],[1000,'Esperto'],[2500,'Investidor'],[5000,'Magnata na Moral']];
 const MIS=[
@@ -862,12 +867,14 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   const trophy=s=>!s||!s.done?'':(s.boss?'🥇':s.prata?'🥈':'🥉')+(s.bossAvail?' 👹':'');
   $('#homebody').innerHTML=`${instCard()}
   ${des.map(t=>{const ok=feito(t,a),al=alunos().filter(x=>x.turma===t.turma),fz=al.filter(x=>feito(t,x)).length;return`<div class="card desf"><b>🔥 Desafio da semana</b><div>${modIc(t.mod)} ${modNome(t.mod)}: chegar ao nível ${t.nivel}</div><div class="small">${ok?'✅ Você cumpriu! +50':'Vale +50 · até '+fdate(t.prazo)} · ${fz} de ${al.length} da turma já cumpriram</div></div>`}).join('')}
-  ${U.tipo==='aluno'?`<div class="card cyc"><b>🗓️ Ciclo ${cyc()+1}</b> <span class="small mut">${cIni(cyc())} a ${cFim(cyc())} · termina em ${cLeft()} ${cLeft()>1?'dias':'dia'}</span><div>Seus pontos no ciclo: <b>${cp}</b></div></div>`:''}
-  <div class="card cof"><span class="pig">${days>=7?'🏦':'🐷'}</span><div><b>Cofrinho que Rende</b><div class="mut small">${days?`${days} ${days>1?'dias seguidos':'dia'}. ${a.cof.last===today()?'Já rendeu hoje!':'Conclua um nível hoje para render.'}`:'Conclua um nível hoje e veja seu cofrinho render juros.'}</div></div></div>
-  <div class="card mis ${d.ok?'ok':''}"><b>🎯 Missão do dia</b><div>${m.txt}</div><div class="small mut">${d.ok?'✅ Cumprida! +50':'Vale +50 Moralzinhas'}</div></div>
-  ${tasks.length?`<div class="card"><b>📘 Tarefas da turma</b>${tasks.map(t=>{const ok=feito(t,a);return`<div class="task"><span>${LEIT[t.mod]?modNome(t.mod)+': ler e marcar como lido':modNome(t.mod)+': chegar ao nível '+t.nivel}</span><span class="small">${ok?'✅ Feita':'até '+fdate(t.prazo)}</span></div>`}).join('')}</div>`:''}
-  <div class="poupa"><span class="f">🐷</span><p><b>Poupa diz:</b> ${esc(pick(TIPS))}</p></div>
-  <button class="card bibcard" id="bibb"><span class="bic">📚</span><span><b>Biblioteca do Poupa</b><br><span class="small mut">Leituras rápidas: Selic e o Banco Central</span></span><span class="small">${Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length}/${Object.keys(LEIT).length} ✅</span></button>
+  <div class="mini3">
+    ${U.tipo==='aluno'?`<div class="mt" style="--b:#1e66f5"><b>🗓️ Ciclo ${cyc()+1}</b><span>${cp} pts · faltam ${cLeft()}d</span></div>`:''}
+    <div class="mt" style="--b:#ff8fab"><b>${days>=7?'🏦':'🐷'} Cofrinho</b><span>${days?days+(days>1?' dias seguidos':' dia'):'Jogue hoje!'}${a.cof.last===today()?' ✅':''}</span></div>
+    <div class="mt" style="--b:${d.ok?'var(--g)':'var(--gold)'}"><b>🎯 Missão</b><span>${d.ok?'✅ Cumprida!':esc(m.txt)}</span></div>
+  </div>
+  ${tasks.length?`<div class="card tk"><b>📘 Tarefas da turma</b>${tasks.map(t=>{const ok=feito(t,a);return`<div class="task"><span>${LEIT[t.mod]?modNome(t.mod)+': ler e marcar como lido':modNome(t.mod)+': chegar ao nível '+t.nivel}</span><span class="small">${ok?'✅ Feita':'até '+fdate(t.prazo)}</span></div>`}).join('')}</div>`:''}
+  <p class="tip">🐷 <b>Poupa:</b> ${esc(pick(TIPS))}</p>
+  <button class="bibcard" id="bibb">📚 <b>Biblioteca do Poupa</b><span>${Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length}/${Object.keys(LEIT).length} ✅</span></button>
   <h2 class="sec">Módulos</h2>
   <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span><span class="ic">${x.ic}</span><b>${x.nome}</b><span>${x.desc}</span><span class="small">${x.rec==='Todas as trilhas'?'':'Indicado: '+x.rec}</span><span class="tr">${trophy(s)}${s&&s.max&&!s.done?'Nível '+s.max+'/5':''}</span></button>`}).join('')}</div>
   ${ajustesHTML()}
@@ -1110,32 +1117,53 @@ document.addEventListener('click',e=>{if(!e.target.closest('#relb'))return;const
     DB.relatos.push({id:Date.now(),nick:a.nick,turma:a.turma,tipo:$('#rtp').value,txt:tx.slice(0,300),data:today()});save();toast('✅ Enviado ao professor. Obrigado!')}],['Cancelar',()=>{}]])});
 
 /* ===== Biblioteca do Poupa: leituras ===== */
-const LEIT={L_selic:{ic:'🏦',titulo:'Selic e o Banco Central',resumo:'O que faz o Banco Central do Brasil e por que a taxa Selic é tão importante.',
+const LEIT={
+L_bc:{ic:'🏛️',titulo:'Banco Central do Brasil',resumo:'O que é, para que serve e quem comanda o "banco dos bancos".',link:'https://www.bcb.gov.br',
  cap:[
- ['🏛️','O Banco Central do Brasil','O Banco Central do Brasil (BC) é uma instituição pública federal. Ele é conhecido como o "banco dos bancos": não abre conta para as pessoas, mas cuida dos bancos e do dinheiro do país.','As notas e moedas de Real são encomendadas pelo Banco Central e fabricadas pela Casa da Moeda.'],
- ['🛡️','Para que serve o Banco Central','A principal missão do Banco Central é manter o poder de compra da nossa moeda, ou seja, controlar a inflação para que os preços não subam demais. Ele também fiscaliza os bancos, para que o sistema financeiro seja seguro, e cuida dos meios de pagamento.','O Pix foi criado pelo Banco Central e começou a funcionar em 2020.'],
+ ['🏛️','O que é o Banco Central','O Banco Central do Brasil (BC) é uma autarquia federal criada pela Lei nº 4.595, de 31 de dezembro de 1964, com sede em Brasília. Ele é conhecido como o "banco dos bancos": não abre conta para as pessoas, mas cuida dos bancos e do dinheiro do país.','As notas e moedas de Real são encomendadas pelo Banco Central e fabricadas pela Casa da Moeda.'],
+ ['🎯','A missão do Banco Central','Pela lei, o objetivo principal do Banco Central é garantir a estabilidade de preços, ou seja, controlar a inflação para que o nosso dinheiro não perca valor. Ele também deve zelar pela segurança do sistema financeiro, suavizar os altos e baixos da economia e fomentar o pleno emprego.','Estabilidade de preços quer dizer que os preços não sobem rápido demais. Assim, o seu dinheiro compra quase a mesma coisa ao longo do tempo.'],
+ ['🧰','O que ele faz no dia a dia','O Banco Central fiscaliza os bancos e outras instituições financeiras, cuida da emissão do Real, administra as reservas internacionais do país (como os dólares guardados pelo Brasil), organiza os meios de pagamento e, por meio do Copom, define a taxa Selic.','O Pix foi criado pelo Banco Central e começou a funcionar em 2020.'],
+ ['👥','Quem comanda o Banco Central','O Banco Central é dirigido por uma Diretoria Colegiada: 1 presidente e 8 diretores. Eles não são eleitos pelo voto popular. O Presidente da República indica os nomes, o Senado Federal faz uma sabatina, que é uma entrevista pública, e vota. Se forem aprovados, eles são nomeados.','O presidente do Banco Central vai ao Senado duas vezes por ano para explicar as decisões tomadas.'],
+ ['⚖️','Autonomia e mandato','Desde 2021, com a Lei Complementar nº 179, o Banco Central tem autonomia: não está ligado a nenhum ministério. O presidente e os diretores têm mandato fixo de 4 anos, e podem ser reconduzidos uma vez. O mandato do presidente do BC começa no dia 1º de janeiro do 3º ano do mandato do Presidente da República, para que os dois não comecem juntos.','A ideia da autonomia é que as decisões sobre juros e inflação sejam técnicas e de longo prazo.'],
+ ['👤','Quem é o presidente','O presidente do Banco Central é o economista Gabriel Galípolo. Ele assumiu em 1º de janeiro de 2025, com mandato até 31 de dezembro de 2028. Foi indicado pelo Presidente da República e aprovado pelo Senado.','Antes dele, o presidente foi Roberto Campos Neto, de 2019 a 2024. Ele foi o primeiro a ter mandato fixo. (Informação de dezembro de 2026.)'],
+ ['🔗','Para saber mais','Quer saber mais sobre o Banco Central, o Real, o Pix e as decisões sobre juros? Visite o site oficial do Banco Central do Brasil.','']],
+ quiz:[['Como é escolhido o presidente do Banco Central?','Indicado pelo Presidente da República e aprovado pelo Senado',['Eleito pelo voto popular','Sorteado entre os bancos']],
+  ['Qual é o objetivo principal do Banco Central?','Garantir a estabilidade de preços',['Abrir conta para as pessoas','Vender produtos nas lojas']],
+  ['Quanto dura o mandato do presidente do Banco Central?','4 anos',['1 ano','Para sempre']]]},
+L_selic:{ic:'📊',titulo:'Taxa Selic, o que é?',resumo:'A taxa básica de juros e por que ela mexe com o dinheiro de todo mundo.',link:'https://www.bcb.gov.br',
+ cap:[
  ['📊','O que é a taxa Selic','Selic é a taxa básica de juros da economia brasileira. Ela serve de referência para os outros juros: do empréstimo, do cartão, do financiamento e dos investimentos.','O nome vem do Sistema Especial de Liquidação e de Custódia, onde são registradas as negociações com títulos do governo.'],
- ['👥','Quem decide a Selic','A Selic é definida pelo Copom, o Comitê de Política Monetária, formado pelo presidente e pelos diretores do Banco Central. Eles se reúnem a cada 45 dias, cerca de 8 vezes por ano, analisam a economia e decidem se a Selic sobe, desce ou fica igual.','A meta de inflação que o Banco Central busca é definida pelo Conselho Monetário Nacional (CMN).'],
+ ['⭐','Por que ela é tão importante','A Selic é a principal ferramenta do Banco Central para controlar a inflação. Quando ela muda, mudam também os juros que bancos e lojas cobram e os rendimentos de vários investimentos.','Quem decide a Selic é o Copom. Leia também "Copom" aqui na Biblioteca.'],
  ['🌡️','Selic sobe ou desce: o que acontece?','Selic alta: os juros dos empréstimos ficam mais caros, as pessoas e as empresas compram menos a prazo e os preços tendem a subir menos. É um freio na inflação. Selic baixa: o crédito fica mais barato, o consumo aumenta e a economia acelera. Mas, se exagerar, a inflação pode subir.','Pense na Selic como o termostato da economia: o Banco Central aumenta ou diminui para manter a temperatura dos preços sob controle.'],
  ['🧒','E na sua vida?','Quando a Selic sobe, comprar parcelado e pegar empréstimo fica mais caro, mas investimentos de renda fixa, como o Tesouro Selic, tendem a render mais. Quando ela cai, acontece o contrário: o crédito fica mais barato e esses investimentos rendem menos.','A poupança também depende da Selic: quando a Selic está baixa, o rendimento da poupança também diminui.'],
- ['🔗','Para saber mais','O valor da Selic muda ao longo do ano. Para ver a taxa atual, as decisões do Copom e muito mais sobre o nosso dinheiro, visite o site oficial do Banco Central do Brasil.','']],
- link:'https://www.bcb.gov.br',
- quiz:[['Quem define a taxa Selic?','O Copom, do Banco Central',['O banco onde você tem conta','A prefeitura da cidade']],
+ ['🔗','Para saber mais','O valor da Selic muda ao longo do ano. Para ver a taxa atual e o histórico das decisões, visite o site oficial do Banco Central do Brasil.','']],
+ quiz:[['O que é a taxa Selic?','A taxa básica de juros da economia',['Um imposto sobre compras','O preço do dólar']],
   ['Quando a Selic sobe, os juros dos empréstimos...','Ficam mais caros',['Ficam mais baratos','Deixam de existir']],
-  ['Qual é a principal missão do Banco Central?','Controlar a inflação e cuidar da nossa moeda',['Abrir conta para as pessoas','Vender produtos nas lojas']]]}};
+  ['Para que o Banco Central usa a Selic?','Para controlar a inflação',['Para fabricar moedas','Para abrir contas']]]},
+L_copom:{ic:'👥',titulo:'Copom',resumo:'O comitê do Banco Central que decide a taxa Selic.',link:'https://www.bcb.gov.br',
+ cap:[
+ ['👥','O que é o Copom','Copom é o Comitê de Política Monetária, um órgão do Banco Central criado em 20 de junho de 1996. É o grupo que define a taxa Selic, a taxa básica de juros da economia.','Bancos centrais de vários países têm comitês parecidos, como o dos Estados Unidos e o da Europa.'],
+ ['🧑‍💼','Quem participa','O Copom é formado pelo presidente e pelos 8 diretores do Banco Central. Todos os membros presentes votam, e os votos são divulgados.','Técnicos do Banco Central também participam, apresentando dados da economia, mas não votam.'],
+ ['📅','Como funciona a reunião','O Copom se reúne a cada 45 dias, cerca de 8 vezes por ano, em dois dias seguidos. No primeiro dia, técnicos apresentam a situação da economia do Brasil e do mundo. No segundo dia, os membros decidem se a Selic sobe, desce ou fica igual.','O calendário de reuniões de cada ano é divulgado com antecedência.'],
+ ['📋','Atribuições do Copom','O Copom define a meta da taxa Selic, que vale até a reunião seguinte. A decisão é divulgada em um comunicado no mesmo dia, e a ata da reunião, que explica os motivos, sai em até 4 dias úteis.','Depois da decisão, o Banco Central compra e vende títulos públicos todos os dias para manter os juros perto da meta.'],
+ ['⭐','Por que o Copom é importante','As decisões do Copom buscam manter a inflação, medida pelo IPCA, dentro da meta definida pelo Conselho Monetário Nacional (CMN). Elas mudam os juros de todo o país e afetam empréstimos, investimentos, empregos e preços.','Como as decisões e os motivos são públicos, pessoas e empresas conseguem se planejar melhor.'],
+ ['🔗','Para saber mais','No site oficial do Banco Central do Brasil você encontra o calendário das reuniões do Copom, os comunicados e as atas.','']],
+ quiz:[['O que o Copom decide?','A taxa Selic',['O preço da gasolina','O salário mínimo']],
+  ['Quem vota no Copom?','O presidente e os diretores do Banco Central',['Os deputados federais','Os gerentes de banco']],
+  ['De quanto em quanto tempo o Copom se reúne?','A cada 45 dias',['Todo dia','Uma vez a cada 10 anos']]]}};
 const modNome=id=>MODMAP[id]?MODMAP[id].nome:LEIT[id]?'📚 Leitura: '+LEIT[id].titulo:id;
 const modIc=id=>MODMAP[id]?MODMAP[id].ic:LEIT[id]?LEIT[id].ic:'';
 function biblioteca(){const a=me();a.lidos=a.lidos||{};
-  $('#leitbody').innerHTML=`<h2 class="sec" style="margin-top:4px">📚 Biblioteca do Poupa</h2><p class="mut">Leituras rápidas para entender o dinheiro do país. Não valem pontos, mas valem medalha!</p>
-  ${Object.entries(LEIT).map(([id,l])=>`<button class="card bitem" data-lt="${id}"><span class="bic">${l.ic}</span><span><b>${l.titulo}</b><br><span class="small mut">${l.resumo}</span><br><span class="small">${a.lidos[id]?'✅ Lido em '+fdate(a.lidos[id]):'📖 '+l.cap.length+' telas · cerca de 5 minutos'}</span></span></button>`).join('')}`;
+  $('#leitbody').innerHTML=`<div class="lhead"><button class="btn ghost" data-lb="inicio">← Início</button></div><h2 class="sec" style="margin-top:12px">📚 Biblioteca do Poupa</h2><p class="mut small">Leituras rápidas. Não valem pontos, mas valem medalha!</p>
+  ${Object.entries(LEIT).map(([id,l],n)=>`<button class="card bitem" data-lt="${id}"><span class="bic">${l.ic}</span><span><b>${n+1}) ${l.titulo}</b><br><span class="small mut">${l.resumo}</span><br><span class="small">${a.lidos[id]?'✅ Lido em '+fdate(a.lidos[id]):'📖 '+l.cap.length+' telas · cerca de 5 minutos'}</span></span></button>`).join('')}`;
   show('leit')}
 let LT_=null;
 function ler(id,i){LT_={id,i:i||0};const l=LEIT[id],c=l.cap[LT_.i],a=me(),n=l.cap.length,ult=LT_.i===n-1;a.lidos=a.lidos||{};
-  $('#leitbody').innerHTML=`<div class="lhead"><button class="btn ghost" data-lb="voltar">← Biblioteca</button><span class="small mut">${LT_.i+1} de ${n}</span></div>
+  $('#leitbody').innerHTML=`<div class="lhead"><button class="btn ghost" data-lb="voltar">← Biblioteca</button><button class="btn ghost" data-lb="inicio">🏠 Início</button><span class="small mut">${LT_.i+1} de ${n}</span></div>
   <div class="dots">${l.cap.map((_,k)=>`<i class="${k<=LT_.i?'on':''}"></i>`).join('')}</div>
   <div class="card lcard"><div class="lic">${c[0]}</div><h2>${c[1]}</h2>${CFG.voz&&TTS?'<button class="spk" data-lb="ouvir" aria-label="Ouvir">🔊</button>':''}<p class="ltxt">${esc(c[2])}</p>
   ${c[3]?`<div class="sabia"><b>💡 Você sabia?</b><br>${esc(c[3])}</div>`:''}
-  ${ult?`<a class="btn bclink" href="${l.link}" target="_blank" rel="noopener">🏦 Site do Banco Central do Brasil</a><p class="small mut" style="text-align:center">${l.link.replace('https://','')}</p>`:''}</div>
+  ${ult?`<a class="btn bclink" href="${l.link}" target="_blank" rel="noopener">🏛️ Site do Banco Central do Brasil</a><p class="small mut" style="text-align:center">${l.link.replace('https://','')}</p>`:''}</div>
   ${ult?(a.lidos[id]?`<div class="card lido">✅ <b>Leitura concluída</b> em ${fdate(a.lidos[id])}</div><button class="btn ghost" data-lb="quiz" style="width:100%">📝 Teste o que você leu</button>`
      :`<button class="btn lbtn" data-lb="lido"><span>✅</span> Marcar como lido</button><p class="small mut" style="text-align:center">Toque quando terminar a leitura. Seu professor vai ver.</p>`):''}
   <div class="row lnav">${LT_.i>0?'<button class="btn ghost" data-lb="ant">← Anterior</button>':'<span></span>'}${!ult?'<button class="btn gold" data-lb="prox">Próximo →</button>':''}</div>`;
@@ -1144,13 +1172,13 @@ function quizLeit(id,k,ac){k=k||0;ac=ac||0;const Q=LEIT[id].quiz;if(k>=Q.length)
   const q=Q[k],op=shuf([q[1],...q[2]]);
   modal(`<p class="small mut">Pergunta ${k+1} de ${Q.length}</p><h2>${esc(q[0])}</h2>`,op.map(o=>[o,()=>{const ok=o===q[1];toast(ok?'✔ Certo!':'✘ Resposta: '+q[1]);quizLeit(id,k+1,ac+(ok?1:0))}]))}
 $('#leitbody').addEventListener('click',e=>{const t=e.target.closest('[data-lt]');if(t)return ler(t.dataset.lt,0);
-  const b=e.target.closest('[data-lb]');if(!b||!LT_)return;const v=b.dataset.lb,l=LEIT[LT_.id],a=me();
+  const b=e.target.closest('[data-lb]');if(!b)return;if(b.dataset.lb==='inicio'){if(TTS)speechSynthesis.cancel();return home()}if(!LT_)return;const v=b.dataset.lb,l=LEIT[LT_.id],a=me();
   if(v==='voltar'){if(TTS)speechSynthesis.cancel();return biblioteca()}
   if(v==='prox')return ler(LT_.id,LT_.i+1);if(v==='ant')return ler(LT_.id,LT_.i-1);
   if(v==='ouvir'){const c=l.cap[LT_.i];return fala(c[1]+'. '+c[2]+(c[3]?' Você sabia? '+c[3]:''))}
   if(v==='quiz')return quizLeit(LT_.id);
-  if(v==='lido'){a.lidos[LT_.id]=today();medal(a,'leitor');tasksCheck(a,LT_.id,5);save();toast('✅ Leitura marcada como lida!');
-    modal(`<div class="big">📚</div><h2>Leitura concluída!</h2><p>Você ganhou a medalha <b>Leitor do Banco Central</b>. Seu professor já pode ver que você leu.</p>`,[['📝 Teste o que você leu',()=>quizLeit(LT_.id)],['Fechar',()=>ler(LT_.id,LT_.i)]])}});
+  if(v==='lido'){a.lidos[LT_.id]=today();medal(a,'leitor');if(Object.keys(LEIT).every(k=>a.lidos[k]))medal(a,'bibli');tasksCheck(a,LT_.id,5);save();toast('✅ Leitura marcada como lida!');
+    modal(`<div class="big">📚</div><h2>Leitura concluída!</h2><p>Seu professor já pode ver que você leu <b>${esc(l.titulo)}</b>.</p>`,[['📝 Teste o que você leu',()=>quizLeit(LT_.id)],['Fechar',()=>ler(LT_.id,LT_.i)]])}});
 
 /* ===== painel do professor e do adm ===== */
 let PT='turmas',RT=null;
