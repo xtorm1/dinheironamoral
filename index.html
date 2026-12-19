@@ -64,6 +64,8 @@ label{font-weight:800;display:block;margin:12px 0 6px}
 .sav{font-size:24px;background:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
 .stit{font-size:13px;font-weight:800;background:var(--ink);color:var(--gold);border-radius:8px;padding:6px 8px;min-height:44px;display:grid;place-items:center}
 .bank{border-left:8px solid var(--g)}
+.inst{display:flex;gap:10px;align-items:center;background:#fff7d6;border:2px solid var(--gold);margin-top:0}
+.inst span{flex:1}.inst .btn{flex:none}
 body.dal .flash.ok{background:#1d4ed8ee}body.dal .flash.no{background:#c2410cee}
 body.dal .warn{color:#c2410c}body.dal .choice .p{border-color:#1d4ed8;color:#1d4ed8}body.dal .choice .q{border-color:#c2410c;color:#9a3412}
 .spk{position:absolute;right:20px;margin-top:-6px;background:#eef6f1;border:0;border-radius:12px;width:44px;height:44px;font-size:22px}
@@ -106,6 +108,7 @@ body.dal .sw.on{background:#1d4ed8}
     <p>Educação financeira jogando com o Poupa</p>
   </div>
   <div class="scr" style="padding-bottom:24px">
+      <div id="linst"></div>
       <label for="nick">Seu apelido</label>
       <input id="nick" maxlength="20" autocomplete="off" placeholder="Só letras, sem espaço">
       <div id="pinbox" hidden><label for="admp" id="admpl">PIN</label>
@@ -656,7 +659,7 @@ function renderLogin(){
   $('#turma').innerHTML=turmaList().map(t=>`<option>${esc(t)}</option>`).join('');
   $('#tri').innerHTML=Object.entries(TRILHAS).map(([k,t])=>`<button data-k="${k}" class="${k===TRI?'on':''}"><i>${t.ic}</i><b>${t.nome}</b><span>${t.idade}</span></button>`).join('');
   $('#avs').innerHTML=AVS.map(a=>`<button data-a="${a}" class="${a===AV?'on':''}" aria-label="avatar">${a}</button>`).join('');
-  lmode();show('login')}
+  $('#linst').innerHTML=instCard();lmode();show('login')}
 $('#nick').addEventListener('input',lmode);
 $('#tri').addEventListener('click',e=>{const b=e.target.closest('button');if(b){TRI=b.dataset.k;document.querySelectorAll('#tri button').forEach(x=>x.classList.toggle('on',x===b))}});
 $('#avs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){AV=b.dataset.a;document.querySelectorAll('#avs button').forEach(x=>x.classList.toggle('on',x===b))}});
@@ -684,7 +687,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   const tasks=U.tipo==='aluno'?DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()&&!t.des):[];const des=U.tipo==='aluno'?DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()&&t.des):[];
   const cp=ptsC(a,cyc());
   const trophy=s=>!s||!s.done?'':(s.boss?'🥇':s.prata?'🥈':'🥉')+(s.bossAvail?' 👹':'');
-  $('#homebody').innerHTML=`
+  $('#homebody').innerHTML=`${instCard()}
   ${des.map(t=>{const ok=feito(t,a),al=alunos().filter(x=>x.turma===t.turma),fz=al.filter(x=>feito(t,x)).length;return`<div class="card desf"><b>🔥 Desafio da semana</b><div>${MODMAP[t.mod].ic} ${MODMAP[t.mod].nome}: chegar ao nível ${t.nivel}</div><div class="small">${ok?'✅ Você cumpriu! +50':'Vale +50 · até '+fdate(t.prazo)} · ${fz} de ${al.length} da turma já cumpriram</div></div>`}).join('')}
   ${U.tipo==='aluno'?`<div class="card cyc"><b>🗓️ Ciclo ${cyc()+1}</b> <span class="small mut">${cIni(cyc())} a ${cFim(cyc())} · termina em ${cLeft()} ${cLeft()>1?'dias':'dia'}</span><div>Seus pontos no ciclo: <b>${cp}</b></div></div>`:''}
   <div class="card cof"><span class="pig">${days>=7?'🏦':'🐷'}</span><div><b>Cofrinho que Rende</b><div class="mut small">${days?`${days} ${days>1?'dias seguidos':'dia'}. ${a.cof.last===today()?'Já rendeu hoje!':'Conclua um nível hoje para render.'}`:'Conclua um nível hoje e veja seu cofrinho render juros.'}</div></div></div>
@@ -693,7 +696,6 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   <div class="poupa"><span class="f">🐷</span><p><b>Poupa diz:</b> ${esc(pick(TIPS))}</p></div>
   <h2 class="sec">Módulos</h2>
   <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span><span class="ic">${x.ic}</span><b>${x.nome}</b><span>${x.desc}</span><span class="small">${x.rec==='Todas as trilhas'?'':'Indicado: '+x.rec}</span><span class="tr">${trophy(s)}${s&&s.max&&!s.done?'Nível '+s.max+'/5':''}</span></button>`}).join('')}</div>
-  ${podeInstalar()?'<button class="btn gold" id="instb" style="width:100%;margin-top:16px">📲 Instalar o app no celular</button>':''}
   ${ajustesHTML()}
   <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.</p>`;
   show('home')}
@@ -885,10 +887,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cfg]');if(
 /* ===== app instalável ===== */
 let DEFP=null;const STANDALONE=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFP=e;if(CUR==='home')home()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFP=e;if(CUR==='home')home();else if(CUR==='login')$('#linst').innerHTML=instCard()});
 addEventListener('appinstalled',()=>{DEFP=null;toast('📲 App instalado!')});
 const podeInstalar=()=>!STANDALONE()&&(DEFP||IOS)&&location.protocol==='https:'&&!/claude/.test(location.hostname);
-function instalar(){if(DEFP){DEFP.prompt();DEFP.userChoice.finally(()=>{DEFP=null;if(CUR==='home')home()})}
+const instCard=()=>podeInstalar()?'<div class="card inst"><span>📲 <b>Instale o app</b> e jogue com um toque, direto da tela do celular.</span><button class="btn gold" id="instb">Instalar</button></div>':'';
+function instalar(){if(DEFP){DEFP.prompt();DEFP.userChoice.finally(()=>{DEFP=null;if(CUR==='home')home();else if(CUR==='login')$('#linst').innerHTML=''})}
   else if(IOS)modal('<div class="big">📲</div><h2>Instalar no iPhone</h2><p>Toque em <b>Compartilhar</b> (o quadrado com a seta ⬆️) e depois em <b>Adicionar à Tela de Início</b>.</p>',[['Entendi',()=>{}]])}
 function convite(){let vis=false;try{vis=sessionStorage.getItem('dnm_conv')}catch(e){}if(vis||!podeInstalar())return;try{sessionStorage.setItem('dnm_conv','1')}catch(e){}
   modal('<div class="big">🐷</div><h2>Instale o app!</h2><p>Coloque o Dinheiro na Moral na tela do seu celular e abra com um toque, como um aplicativo.</p>',[['Instalar',instalar],['Agora não',()=>{}]])}
