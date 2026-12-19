@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Configuração geral: PIN do adm, professores e turmas
+    match /dnm/config {
+      allow read: if true;
+      allow write: if request.resource.data.keys().hasOnly(['pin', 'profs', 'turmas'])
+        && request.resource.data.profs is list && request.resource.data.profs.size() <= 200
+        && request.resource.data.turmas is list && request.resource.data.turmas.size() <= 300;
+    }
+
+    // Jogadores: pontos nunca diminuem e ninguém apaga registros
+    match /alunos/{id} {
+      allow read: if true;
+      allow create, update: if id.size() <= 30
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 20
+        && request.resource.data.total is int && request.resource.data.total >= 0
+        && request.resource.data.total <= 10000000
+        && request.resource.data.moral is int
+        && (resource == null || request.resource.data.total >= resource.data.total);
+      allow delete: if false;
+    }
+
+    // Tarefas de casa criadas pelos professores
+    match /tarefas/{id} {
+      allow read: if true;
+      allow delete: if true;
+      allow create, update: if request.resource.data.turma is string
+        && request.resource.data.mod is string
+        && request.resource.data.nivel is int;
+    }
+  }
+}

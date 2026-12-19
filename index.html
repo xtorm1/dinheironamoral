@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dinheiro na Moral</title>
+<meta name="claude:search" content="Jogo educativo de educação financeira para crianças, adolescentes e adultos, com trilhas por idade, módulos com cinco níveis e chefões. O jogador paga compras com moedas e notas do Real, decide entre querer e precisar e ganha moedas virtuais, medalhas e patentes. Tem ranking, missão do dia e painel do professor para turmas e tarefas. Visual colorido em verde e dourado, com um porquinho mascote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#0b6e4f;--gd:#074a35;--gold:#ffc531;--cor:#e63946;--ink:#13233a;--bg:#eaf6ef;--card:#fff;--mut:#34475c;--line:#c9dfd2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{background:var(--g);color:#fff;border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;font-size:17px}
+.btn.ghost{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.red{background:var(--cor)}
+.btn:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1e66f5;outline-offset:2px}
+input,select{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;border-radius:12px;width:100%;background:#fff;color:var(--ink);min-height:48px}
+label{font-weight:800;display:block;margin:12px 0 6px}
+#app{max-width:560px;margin:0 auto;min-height:100dvh;position:relative;background:var(--bg)}
+.scr{padding:16px 16px 100px}
+[hidden]{display:none!important}
+.card{background:var(--card);border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:0 2px 0 var(--line)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.foot{text-align:center;font-size:13px;color:var(--mut);margin:24px 0 8px}
+.badge{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ENTRADA -->
+<style>
+.hero{background:var(--g);color:#fff;padding:22px 16px 26px;text-align:center;border-radius:0 0 28px 28px}
+.hero svg{width:min(52vw,210px);height:auto;display:block;margin:0 auto 6px}
+.hero h1{font-size:44px;color:var(--gold)}
+.hero p{margin:6px 0 0;font-weight:700}
+.tabs{display:flex;gap:6px;background:#d3e9dc;border-radius:14px;padding:5px;margin:16px 0 4px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:10px;min-height:44px;font-weight:800;color:var(--gd)}
+.tabs button.on{background:#fff;box-shadow:0 2px 0 var(--line)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tit{font-size:13px;font-weight:800;color:var(--gold)}
+.fr{display:inline-grid;place-items:center;border-radius:50%;flex:none}
+.fr.on{background:var(--fr);padding:4px}
+.fr .av,.fr .lav{font-size:40px;background:#fff;border-radius:50%;width:58px;height:58px;display:grid;place-items:center}
+.fr .a{font-size:26px;background:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.sitem{background:#fff;border:3px solid transparent;border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 2px 0 var(--line);min-height:120px}
+.sitem.eq{border-color:var(--g);background:#dff3e8}
+.sitem b{font-size:13px;line-height:1.15}
+.sic{font-size:40px}
+.sav{font-size:24px;background:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+.stit{font-size:13px;font-weight:800;background:var(--ink);color:var(--gold);border-radius:8px;padding:6px 8px;min-height:44px;display:grid;place-items:center}
+.bank{border-left:8px solid var(--g)}
+.bank .btn{font-size:15px;padding:10px 8px}
+.tri button,.avs button{background:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 4px;min-height:48px}
+.tri button b{display:block;font-size:16px}
+.tri button span{font-size:13px;color:var(--mut)}
+.tri button i{font-style:normal;font-size:28px;display:block}
+.tri button.on,.avs button.on{border-color:var(--g);background:#dff3e8}
+.avs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.avs button{font-size:26px;padding:6px 0}
+.err{color:var(--cor);font-weight:800;min-height:24px;margin-top:8px}
+</style>
+<section id="login">
+  <div class="hero">
+    <svg viewBox="0 0 130 104" aria-label="Poupa, o porquinho mascote">
+      <circle cx="108" cy="20" r="14" fill="#ffc531" stroke="#c99300" stroke-width="3"/><text x="108" y="26.5" font-size="18" text-anchor="middle" font-weight="800" fill="#7a5600" font-family="Nunito">$</text>
+      <ellipse cx="60" cy="60" rx="45" ry="35" fill="#ff8fab"/>
+      <path d="M28 34 L35 12 L50 30Z" fill="#ff6f96"/><path d="M70 30 L85 12 L92 34Z" fill="#ff6f96"/>
+      <rect x="47" y="27" width="26" height="6" rx="3" fill="#b5174f"/>
+      <circle cx="43" cy="52" r="5.5" fill="#13233a"/><circle cx="77" cy="52" r="5.5" fill="#13233a"/>
+      <circle cx="45" cy="50" r="1.8" fill="#fff"/><circle cx="79" cy="50" r="1.8" fill="#fff"/>
+      <ellipse cx="60" cy="68" rx="15" ry="10" fill="#ff6f96"/><circle cx="55" cy="68" r="2.8" fill="#b5174f"/><circle cx="65" cy="68" r="2.8" fill="#b5174f"/>
+      <path d="M49 83 Q60 90 71 83" stroke="#13233a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="30" y="86" width="11" height="14" rx="5" fill="#ff6f96"/><rect x="79" y="86" width="11" height="14" rx="5" fill="#ff6f96"/>
+    </svg>
+    <h1>Dinheiro na Moral</h1>
+    <p>Educação financeira jogando com o Poupa</p>
+  </div>
+  <div class="scr" style="padding-bottom:24px">
+      <label for="nick">Seu apelido</label>
+      <input id="nick" maxlength="20" autocomplete="off" placeholder="Só letras, sem espaço">
+      <div id="pinbox" hidden><label for="admp" id="admpl">PIN</label>
+      <input id="admp" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+      <div id="stubox">
+      <label for="turma">Sua turma</label>
+      <select id="turma"></select>
+      <label>Sua trilha</label>
+      <div class="tri" id="tri"></div>
+      <label>Seu avatar</label>
+      <div class="avs" id="avs"></div>
+      </div>
+      <div class="err" id="erra"></div>
+      <button class="btn gold" id="enta" style="width:100%">Entrar e jogar</button>
+    <p class="foot">© 2026 S.R.Beltrame. Todos os direitos reservados.</p>
+  </div>
+</section>
+
+<!-- INÍCIO -->
+<style>
+.top{background:var(--g);color:#fff;padding:14px 16px 18px;border-radius:0 0 24px 24px;display:flex;gap:12px;align-items:center}
+.top .av{font-size:40px;background:#fff;border-radius:50%;width:58px;height:58px;display:grid;place-items:center;flex:none}
+.top h2{font-size:26px}
+.top .info{flex:1}
+.top .wal{text-align:right;flex:none}
+.top .wal b{display:block;font-size:24px;color:var(--gold);font-family:'Baloo 2'}
+.top .wal span{display:block;font-size:13px;line-height:1.2}
+.top .wal{max-width:110px}
+.pbar{height:10px;background:#ffffff40;border-radius:9px;margin-top:6px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--gold)}
+.cof{display:flex;gap:12px;align-items:center}
+.cof .pig{font-size:44px}
+.cof b{font-size:20px}
+.poupa{display:flex;gap:10px;align-items:flex-start}
+.poupa .f{font-size:34px;flex:none}
+.poupa p{margin:0;background:#fff7d6;border-radius:14px;padding:10px 12px;font-weight:700}
+.mis{border-left:8px solid var(--gold)}
+.mis.ok{border-left-color:var(--g)}
+.sec{font-size:24px;margin:22px 0 8px}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mod{background:#fff;border:0;border-radius:18px;padding:12px;text-align:left;min-height:130px;display:flex;flex-direction:column;gap:2px;box-shadow:0 3px 0 var(--line)}
+.mod .n{font-size:13px;font-weight:800;color:var(--mut)}
+.mod .ic{font-size:34px}
+.mod b{font-size:17px;line-height:1.15}
+.mod span{font-size:14px;color:var(--mut)}
+.mod .tr{margin-top:auto;font-size:18px}
+.mod.lock{background:#dbe7e0;box-shadow:none}
+.mod.lock b,.mod.lock .ic{opacity:.55}
+.task{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0}
+.task:first-of-type{border-top:0}
+</style>
+<section id="home" hidden>
+  <div class="top" id="topbar"></div>
+  <div class="scr" id="homebody"></div>
+</section>
+
+<!-- JOGO -->
+<style>
+#game{min-height:100dvh;display:flex;flex-direction:column;background:#0b6e4f}
+.hud{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff}
+.hud #quit{background:#ffffff26;border:0;color:#fff;width:44px;height:44px;border-radius:12px;font-size:20px;flex:none}
+.hud .ht{flex:1}
+.hud .ht b{display:block;font-size:17px}
+.hud .ht span{font-size:14px;opacity:.95}
+.hud .lv{font-size:18px;font-weight:800;flex:none}
+.lbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0 12px}
+.lbar i{height:8px;border-radius:5px;background:#ffffff40}
+.lbar i.on{background:var(--gold)}
+.tbar{height:10px;margin:8px 12px 0;background:#ffffff40;border-radius:6px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--cor);transition:width .1s linear}
+.gainl{color:var(--gold);font-weight:800;text-align:right;padding:4px 14px 0;font-size:15px}
+#qp{background:#fff;margin:8px 12px;border-radius:18px;padding:14px;text-align:center;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+#pa{flex:1;background:#f4fbf7;border-radius:24px 24px 0 0;padding:14px 12px 22px;position:relative}
+.tag{display:flex;gap:12px;align-items:center;justify-content:center}
+.tag .emo{font-size:52px}
+.tag b{display:block;font-size:22px;text-align:left}
+.tag .pr{display:block;font-family:'Baloo 2';font-size:36px;color:var(--gd);line-height:1}
+.ask{margin:0;font-size:18px;font-weight:800}
+.sumb{text-align:center;font-size:18px}
+.sumb b{font-family:'Baloo 2';font-size:28px;color:var(--gd)}
+.tray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:44px;margin:6px 0 10px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-weight:800;min-height:40px}
+.money{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}
+.note{width:112px;height:58px;position:relative;padding:0;overflow:hidden;border-radius:6px;border:2px solid #0004;background:linear-gradient(120deg,var(--c2) 0%,var(--c) 55%,var(--c2) 100%);box-shadow:0 3px 0 #0003}
+.note::before{content:'';position:absolute;inset:3px;border:1.5px solid #ffffffa0;border-radius:4px}
+.note::after{content:'';position:absolute;left:38%;top:8px;width:26px;height:26px;border-radius:50%;background:#ffffff55}
+.note .nv{position:absolute;left:7px;top:1px;font-family:'Baloo 2';font-size:25px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000a;line-height:1.2}
+.note .nv2{position:absolute;right:7px;top:3px;font-family:'Baloo 2';font-size:14px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000a}
+.note .na{position:absolute;right:4px;bottom:1px;font-size:27px;line-height:1}
+.note .nr{position:absolute;left:8px;bottom:5px;font-size:10px;letter-spacing:1px;color:#fff;font-weight:800;text-shadow:0 1px 1px #000a}
+.coin{width:62px;height:62px;border-radius:50%;border:3px solid #0003;box-shadow:inset 0 0 0 4px #ffffff40,0 3px 0 #0003;color:#3b2600;display:grid;place-content:center;padding:0;line-height:1}
+.coin b{font-family:'Baloo 2';font-size:22px}
+.coin small{font-size:8px;font-weight:800;letter-spacing:.3px}
+.coin.c5{background:#c98b4a}.coin.c10,.coin.c25{background:#e2b23e}.coin.c50{background:#c3c9d1;color:#1f2a36}.coin.c100{background:radial-gradient(circle,#e2b23e 55%,#c3c9d1 57%)}
+.acts{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.bigtxt{font-size:26px;font-weight:800;font-family:'Baloo 2';line-height:1.15}
+.choice{display:grid;gap:12px}
+.choice button{min-height:76px;border-radius:18px;border:3px solid var(--line);background:#fff;font-size:20px;font-weight:800;padding:10px}
+.choice .q{border-color:#7b5cd6;color:#4b2fa8}
+.choice .p{border-color:var(--g);color:var(--gd)}
+.flash{position:absolute;inset:0;display:grid;place-items:center;text-align:center;border-radius:24px 24px 0 0;padding:20px;color:#fff;font-weight:800;font-size:20px}
+.flash.ok{background:#0b6e4fee}.flash.no{background:#c1121fee}
+.flash big{font-size:64px;display:block;line-height:1}
+.bossbox{font-size:56px}
+.qh{font-size:44px;line-height:1.1}
+.qt{font-size:20px;font-weight:800;line-height:1.3}
+.choice.many button{min-height:60px;font-size:18px}
+</style>
+<section id="game" hidden>
+  <div class="hud" id="hud"></div>
+  <div class="lbar" id="lbar"></div>
+  <div class="tbar" id="tbar" hidden><i id="tfill"></i></div>
+  <div class="gainl" id="gainl"></div>
+  <div id="qp"></div>
+  <div id="pa"></div>
+</section>
+
+<!-- RANKING / MEDALHAS / PAINEL -->
+<style>
+.rk{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid var(--line)}
+.rk:first-child{border-top:0}
+.rk .p{width:34px;text-align:center;font-weight:800;font-size:18px}
+.rk .fr{margin:0 2px}
+.rk .nm{flex:1}
+.rk .nm small{display:block;color:var(--mut)}
+.rk .v{font-weight:800;color:var(--gd)}
+.rk.me{background:#fff7d6;border-radius:12px}
+.meds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.med{background:#fff;border-radius:16px;padding:10px 6px;text-align:center;box-shadow:0 2px 0 var(--line)}
+.med i{font-style:normal;font-size:34px;display:block}
+.med b{display:block;font-size:14px;line-height:1.15}
+.med span{font-size:12px;color:var(--mut)}
+.med.off{background:#dbe7e0;box-shadow:none}
+.med.off i{filter:grayscale(1);opacity:.4}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.li button{min-height:40px;padding:6px 12px;font-size:15px}
+.warn{color:var(--cor);font-weight:800}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:700}.stack td:empty{display:none}}
+</style>
+<section id="rank" hidden><div class="scr" id="rankbody"></div></section>
+<section id="medals" hidden><div class="scr" id="medbody"></div></section>
+<section id="loja" hidden><div class="scr" id="lojabody"></div></section>
+<section id="painel" hidden><div class="scr" id="painelbody"></div></section>
+
+<!-- NAV / MODAL / TOAST -->
+<style>
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:#fff;display:flex;border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;min-height:62px;font-size:13px;font-weight:800;color:var(--mut)}
+nav button i{font-style:normal;display:block;font-size:22px}
+nav button.on{color:var(--g)}
+#modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:20}
+.mbox{background:#fff;border-radius:22px;padding:20px;max-width:440px;width:100%;text-align:center}
+.mbox .big{font-size:60px}
+.mbox h2{font-size:30px;margin:4px 0 8px}
+.mbtns{display:grid;gap:10px;margin-top:16px}
+#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;z-index:30;transition:transform .25s;max-width:92vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+</style>
+<nav id="nav" hidden></nav>
+<div id="modal" hidden></div>
+<div id="toast" role="status"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+{
+/* ===== utilidades ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=c=>{const[i,d]=(Math.round(c)/100).toFixed(2).split('.');return'R$ '+i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+d};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ds(new Date());
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const daysSince=s=>s?Math.round((pd(today())-pd(s))/864e5):999;
+const fdate=s=>{const[y,m,d]=s.split('-');return d+'/'+m};
+const hash=s=>{let h=7;for(const c of s)h=(h*131+c.charCodeAt(0))%1000000007;return String(h)};
+
+/* ===== dados (versão de teste: neste aparelho) ===== */
+const KEY='dnm_teste_v1';let DB=null,MEM=null;
+function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=MEM}
+  if(!DB)DB={profs:[],turmas:[],tarefas:[],alunos:{},pin:null};Object.values(DB.alunos).forEach(a=>fixA(a))}
+function save(){MEM=DB;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}if(FS){clearTimeout(PT_);PT_=setTimeout(pushAll,600)}}
+let U=null;
+function saveSess(){try{localStorage.setItem(KEY+'_s',JSON.stringify(U))}catch(e){}}
+
+/* ===== conteúdo ===== */
+const TRILHAS={moedinha:{nome:'Moedinha',idade:'6 a 10 anos',mult:1,ic:'🪙'},cofrinho:{nome:'Cofrinho',idade:'11 a 14 anos',mult:1.5,ic:'🐷'},investidor:{nome:'Investidor',idade:'15+ e adultos',mult:2,ic:'📈'}};
+const AVS=['🧒🏽','👧🏿','👦🏾','👧🏻','🧑🏿','👩🏽','👨🏾','👩🏿','👦🏻','👧🏽','👦🏿','👩🏾‍🦱','👩🏿‍🦱','👨🏿‍🦱','👧🏾','🧕🏽','👸🏾','👸🏿','🦸🏿‍♀️','🦸🏽‍♂️','🧙🏾‍♀️','🧑🏿‍🚀','👩🏾‍🚀','👩🏿‍🎤','🧑🏽‍🎨','👩🏾‍🔬','🐷','🦊','🐼','🦁','🐯','🦉'];
+const MODS=[
+ {id:'m1',nome:'Conhecendo o Real',ic:'🪙',desc:'Moedas, notas e troco',rec:'Todas as trilhas',boss:{nome:'Trapaceiro do Troco',ic:'🦹'}},
+ {id:'m2',nome:'Querer x Precisar',ic:'🤔',desc:'Desejo ou necessidade?',rec:'Todas as trilhas',boss:{nome:'Seu Gastão',ic:'🤑'}},
+ {id:'m3',nome:'Troco Certo',ic:'🧾',desc:'Lanchonete',rec:'Todas as trilhas',boss:{nome:'Caixa Trapalhão',ic:'🤡'}},
+ {id:'m4',nome:'Os 3 Potes',ic:'🫙',desc:'Gastar, guardar, doar',rec:'Todas as trilhas',boss:{nome:'Pote Furado',ic:'🕳️'}},
+ {id:'m5',nome:'Meta no Cofrinho',ic:'🎯',desc:'Planejar e poupar',rec:'Todas as trilhas',boss:{nome:'Preguiça de Poupar',ic:'🦥'}},
+ {id:'m6',nome:'Compra Esperta',ic:'🛒',desc:'Comparar preços',rec:'Cofrinho e Investidor',boss:{nome:'Promoção Enganosa',ic:'🏷️'}},
+ {id:'m7',nome:'Pequeno Empreendedor',ic:'🍋',desc:'Custo, preço e lucro',rec:'Cofrinho e Investidor',boss:{nome:'Concorrente Esperto',ic:'🦊'}},
+ {id:'m8',nome:'Pix, Cartão e Golpes',ic:'🕵️',desc:'Segurança do dinheiro',rec:'Todas as trilhas',boss:{nome:'O Golpista',ic:'🎭'}},
+ {id:'m9',nome:'Juros: Herói ou Vilão',ic:'📊',desc:'À vista ou parcelado',rec:'Cofrinho e Investidor',boss:{nome:'Juro Monstro',ic:'👾'}},
+ {id:'m10',nome:'Dívidas e Crédito',ic:'💳',desc:'Fuga do rotativo',rec:'Investidor',boss:{nome:'Dona Dívida',ic:'🧟‍♀️'}},
+ {id:'m11',nome:'Inflação',ic:'🎈',desc:'Carrinho que encolhe',rec:'Cofrinho e Investidor',boss:{nome:'Inflacionário',ic:'👹'}},
+ {id:'m12',nome:'Investimentos',ic:'🌳',desc:'Risco e retorno',rec:'Cofrinho e Investidor',boss:{nome:'Lobo da Pirâmide',ic:'🐺'}},
+ {id:'m13',nome:'Impostos e Consumidor',ic:'📜',desc:'Direitos e deveres',rec:'Cofrinho e Investidor',boss:{nome:'Vendedor Malandro',ic:'😈'}},
+ {id:'m14',nome:'Vida Adulta',ic:'💼',desc:'Salário e contas da casa',rec:'Investidor',boss:{nome:'Boleto Voador',ic:'🦇'}},
+ {id:'m15',nome:'Mês na Moral',ic:'🎲',desc:'Simulador do mês',rec:'Investidor',boss:{nome:'Mês Sem Fim',ic:'🌪️'}}];
+MODS.forEach(m=>m.ok=1);
+const MODMAP=Object.fromEntries(MODS.map((m,i)=>[m.id,{...m,n:i+1}]));
+const TIPS=['Guardar um pouquinho toda semana vira muito com o tempo.','Antes de comprar, pergunte: eu quero ou eu preciso?','Conferir o troco é um direito seu. Sempre confira!','Comparar preços em lojas diferentes faz o dinheiro render.','Desejo pode esperar. Necessidade vem primeiro.','Dinheiro guardado para imprevistos se chama reserva de emergência.','Promoção só é boa se você já ia comprar.','Anotar seus gastos mostra para onde o dinheiro vai.','Pagar à vista às vezes dá desconto. Pergunte!','Uma meta clara ajuda a poupar: o quê, quanto e até quando.'];
+const MEDALS=[
+ ['primeira','🪙','Primeira Moeda','Primeiro acerto'],
+ ['nivel','⭐','Subiu de Nível','Concluiu um nível'],
+ ['perfeito','💎','Nível Perfeito','Nível sem nenhum erro'],
+ ['seq20','🔥','Sequência de 20','20 acertos seguidos'],
+ ['m1','🏪','Rei da Feirinha','Conquistou o Módulo 1'],
+ ['m2','🧠','Consumo Consciente','Conquistou o Módulo 2'],
+ ['boss_m1','🦹','Pegou o Trapaceiro','Venceu o chefão do Módulo 1'],
+ ['boss_m2','🤑','Venceu Seu Gastão','Venceu o chefão do Módulo 2'],
+ ['cof3','🐷','Cofrinho de 3 dias','Jogou 3 dias seguidos'],
+ ['cof7','🏦','Cofrinho de 7 dias','Jogou 7 dias seguidos'],
+ ['mil','💰','Mil Moralzinhas','Juntou 1.000 Moralzinhas'],
+ ['missao','🎯','Missão Cumprida','Cumpriu uma missão do dia'],
+ ['tarefa','📘','Dever Cumprido','Concluiu uma tarefa do professor']];
+[['m3','🧾','Mestre do Troco'],['m4','🫙','Guardião dos Potes'],['m5','🎯','Meta Batida'],['m6','🛒','Rei da Barganha'],['m7','🍋','Empreendedor Mirim'],['m8','🕵️','Caçador de Golpes'],['m9','📊','Domador de Juros'],['m10','💳','Zero Dívidas'],['m11','🎈','Anti-Inflação'],['m12','🌳','Investidor de Primeira'],['m13','📜','Consumidor Consciente'],['m14','💼','Adulto na Moral'],['m15','🎲','Mês na Moral']].forEach(([id,ic,n],i)=>MEDALS.push([id,ic,n,'Conquistou o Módulo '+(i+3)]));
+MODS.slice(2).forEach(m=>MEDALS.push(['boss_'+m.id,m.boss.ic,'Venceu '+m.boss.nome,'Chefão do Módulo '+m.id.slice(1)]));
+MEDALS.push(['compra1','🛍️','Primeira Compra','Comprou na lojinha'],['colecao','🧺','Colecionador','Tem 5 itens da loja'],['banco1','🏦','Primeiro Investimento','Guardou no Banco do Poupa'],['juros100','📈','Juros de 100','Ganhou 100 de juros no banco']);
+MEDALS.push(['todos','👑','Magnata Completo','Conquistou os 15 módulos']);
+const PAT=[[0,'Moedinha'],[300,'Poupador'],[1000,'Esperto'],[2500,'Investidor'],[5000,'Magnata na Moral']];
+const MIS=[
+ {txt:'Conclua 1 nível de qualquer módulo',t:d=>d.levels>=1},
+ {txt:'Conclua 3 níveis hoje',t:d=>d.levels>=3},
+ {txt:'Acerte 15 seguidas',t:d=>d.best>=15},
+ {txt:'Conclua um nível de Querer x Precisar',t:d=>d.m2>=1},
+ {txt:'Faça 30 acertos hoje',t:d=>d.ac>=30}];
+
+/* Módulo 1: feirinha */
+const ITENS=[['🍿','Pipoca'],['🍦','Picolé'],['🥖','Pão'],['📒','Caderno'],['✏️','Lápis'],['🧃','Suco'],['⚽','Bola'],['🥟','Pastel'],['🖊️','Caneta'],['🍌','Bananas'],['🧸','Ursinho'],['🎒','Mochila'],['🍕','Pizza'],['🎮','Jogo'],['👟','Tênis'],['📚','Livro'],['🧢','Boné'],['🍫','Chocolate'],['🥤','Refri'],['🎟️','Cinema']];
+const DEN=[5,10,25,50,100,200,500,1000,2000,5000,10000];
+/* notas ilustradas: cor e animal de cada nota do Real */
+const NC={200:['#1f6fa8','#9fd0f0','🐢'],500:['#6f3f9c','#d4b3ef','🦢'],1000:['#b8322a','#f4aaa0','🦜'],2000:['#c48f00','#ffe48c','🐒'],5000:['#8c5220','#ecc093','🐆'],10000:['#1b5799','#a3c8f0','🐟']};
+const M1B=[
+ {min:2,max:10,step:100,dens:[100,200,500,1000]},
+ {min:5,max:30,step:100,dens:[100,200,500,1000,2000]},
+ {min:2,max:20,step:50,dens:[50,100,200,500,1000,2000]},
+ {min:1,max:40,step:5,dens:[5,10,25,50,100,200,500,1000,2000]},
+ {min:10,max:150,step:5,dens:DEN}];
+function genM1(lv,tr){
+  let i=lv-1;if(tr!=='moedinha')i=Math.min(4,i+1);
+  const c={...M1B[i]};if(tr!=='moedinha'&&lv===5)c.max=300;
+  const troco=(tr==='investidor'&&lv>=3)||(tr==='cofrinho'&&lv===5);
+  const it=pick(ITENS);
+  let price=rnd(Math.ceil(c.min*100/c.step),Math.floor(c.max*100/c.step))*c.step;
+  if(troco){price=Math.min(price,9800);const notes=[200,500,1000,2000,5000,10000].filter(n=>n>price);
+    const paid=pick(notes.slice(0,2));return{t:'m1',it,price,paid,target:paid-price,dens:c.dens,troco:1,key:it[1]+price}}
+  return{t:'m1',it,price,target:price,dens:c.dens,key:it[1]+price}}
+
+/* Módulo 2: querer x precisar */
+const M2A=[
+ [['🍚 Arroz e feijão','P'],['🎮 Videogame novo','Q'],['🦷 Escova de dente','P'],['🍭 Pirulito gigante','Q'],['💧 Água para beber','P'],['🧸 Mais um brinquedo','Q'],['🧼 Sabonete','P'],['🍔 Lanche no shopping','Q'],['📒 Caderno para a escola','P'],['🎈 Balão colorido','Q'],['🧥 Agasalho no frio','P'],['🃏 Figurinhas','Q'],['💊 Remédio que o médico receitou','P'],['🍬 Pacote de balas','Q']],
+ [['👟 Tênis de marca famosa','Q'],['🚌 Ônibus para ir à escola','P'],['📱 Capinha nova (a velha está boa)','Q'],['💡 Conta de luz','P'],['🍕 Pizza toda sexta','Q'],['🥛 Leite do café da manhã','P'],['🎧 Fone sem fio (o seu funciona)','Q'],['🏠 Aluguel da casa','P'],['🧴 Protetor solar no sol forte','P'],['🕶️ Óculos de sol da moda','Q'],['📺 TV maior (a sua funciona)','Q'],['🥦 Verduras da semana','P'],['🎂 Bolo de festa sem ter festa','Q'],['✂️ Material da tarefa escolar','P']],
+ [['👟 Tênis novo: o seu rasgou','P'],['👟 Tênis novo: o seu ainda serve','Q'],['📱 Celular novo: o seu funciona','Q'],['👓 Óculos: você não enxerga a lousa','P'],['🚲 Bicicleta: é seu transporte para o trabalho','P'],['🚲 Segunda bicicleta, só para passear','Q'],['🧥 Casaco: você já tem três','Q'],['💻 Notebook: a aula é on-line e você não tem outro','P'],['🍫 Chocolate: você acabou de almoçar','Q'],['🧊 Consertar a geladeira quebrada','P'],['🎮 Skin no jogo: o jogo funciona sem ela','Q'],['🦷 Dentista: dente doendo','P'],['📶 Internet para estudar em casa','P'],['🎟️ Show do cantor favorito','Q']]];
+const M2B=[
+ [['💊 Remédio da vovó','🍦 Sorvete'],['📒 Material escolar','🃏 Figurinhas'],['🍚 Comida do mês','🎮 Jogo novo'],['💡 Conta de luz','👟 Tênis da moda'],['🚌 Passe do ônibus','🍔 Lanche no shopping'],['🧥 Agasalho (está frio)','🕶️ Óculos de sol'],['🦷 Pasta de dente','🍭 Pirulito'],['💧 Conta de água','📺 Assinatura de streaming'],['🧼 Produtos de limpeza','🎈 Decoração de festa'],['🥛 Leite','🥤 Refrigerante'],['📚 Livro pedido na escola','🧸 Brinquedo novo'],['🩹 Curativo para o machucado','🎨 Adesivos']],
+ [['🏠 Aluguel','📱 Celular novo parcelado'],['💳 Fatura do cartão','✈️ Viagem de férias'],['🛟 Reserva de emergência','🎮 Console lançamento'],['🚗 Conserto do freio do carro','🔊 Som novo para o carro'],['🧾 Boleto que vence hoje','🛍️ Promoção relâmpago'],['🩺 Consulta médica marcada','💅 Salão de beleza'],['📶 Internet do trabalho','🎬 Cinema 3D'],['🍚 Feira da semana','🍣 Rodízio de japonês'],['🔌 Conta de luz atrasada','🎧 Fone novo'],['📘 Curso que te dá emprego','👕 Camiseta de time'],['💊 Remédio de uso contínuo','🍰 Doceria gourmet'],['🦺 Equipamento de segurança do trabalho','⌚ Relógio da moda']]];
+function genM2(lv){
+  if(lv<=3){const it=pick(M2A[lv-1]);return{t:'m2a',txt:it[0],ans:it[1],key:it[0]}}
+  const p=pick(M2B[lv-4]);const sw=Math.random()<.5;return{t:'m2b',a:sw?p[1]:p[0],b:sw?p[0]:p[1],ok:p[0],key:p[0]}}
+const GEN={m1:genM1,m2:genM2};
+
+/* ===== módulos 3 a 15: perguntas de escolha ===== */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+function mk(head,txt,right,wrongs,exp){const w=uniq(wrongs).filter(x=>x!==right).slice(0,3);
+  return{t:'mc',head,txt,opts:shuf([right,...w]),ok:right,exp:exp||('A resposta certa é '+right+'.'),key:txt+'|'+right}}
+function bin(head,txt,labels,right,exp){return{t:'mc',head,txt,opts:labels,ok:right,exp,key:txt+'|'+labels.join('|')}}
+function moneyQ(head,txt,c,exp,extra=[]){const st=c>=100000?5000:c>=20000?1000:c>=5000?500:c>=1000?100:c>=200?50:10;
+  const cand=shuf([c+st,c-st,c+2*st,c-2*st,Math.round(c*1.5/st)*st,Math.round(c/2/5)*5]);
+  const w=uniq([...extra,...cand].filter(v=>v>0&&v!==c));return mk(head,txt,brl(c),w.slice(0,3).map(brl),exp)}
+function numQ(head,txt,n,un,exp,extra=[]){const f=v=>v+' '+(v===1?un[0]:un[1]);
+  const w=uniq([...extra,...shuf([n+1,n-1,n+2,n*2,n-2])].filter(v=>v>0&&v!==n));return mk(head,txt,f(n),w.slice(0,3).map(f),exp)}
+function pctQ(head,txt,p,exp){const w=uniq(shuf([p+5,p-5,p*2,p+10,Math.round(p/2)]).filter(v=>v>0&&v!==p));return mk(head,txt,p+'%',w.slice(0,3).map(v=>v+'%'),exp)}
+const it2=()=>pick(ITENS);
+const nextNote=(v,n=2)=>pick([200,500,1000,2000,5000,10000,20000].filter(x=>x>v).slice(0,n));
+const SEM=['semana','semanas'],MES=['mês','meses'],COP=['copo','copos'],ITN=['item','itens'],ANO=['ano','anos'];
+
+/* M3 Troco certo */
+function genM3(lv){const a=it2();let p,pg;
+  if(lv===1){p=rnd(1,9)*100;pg=1000}
+  else if(lv===2){p=rnd(11,45)*100;pg=nextNote(p)}
+  else if(lv===3){p=rnd(3,79)*50;pg=nextNote(p)}
+  else if(lv===4){p=rnd(20,1900)*5;pg=nextNote(p)}
+  else{const b=it2(),p1=rnd(40,1500)*5,p2=rnd(40,1500)*5;p=p1+p2;pg=nextNote(p);
+    return moneyQ(a[0]+b[0],`${a[1]} ${brl(p1)} + ${b[1]} ${brl(p2)}. Pagou com ${brl(pg)}. Qual o troco?`,pg-p,`Some: ${brl(p)}. Troco: ${brl(pg)} − ${brl(p)} = ${brl(pg-p)}.`,[pg-p1,pg-p+100])}
+  return moneyQ(a[0],`${a[1]} custa ${brl(p)}. Pagou com ${brl(pg)}. Qual o troco?`,pg-p,`${brl(pg)} − ${brl(p)} = ${brl(pg-p)}.`,[pg-p+100,pg-p-10])}
+
+/* M4 Os 3 potes */
+function genM4(lv){const h='🫙';
+  if(lv===1){const m=rnd(1,20)*200;return moneyQ(h,`Mesada de ${brl(m)}. Guarde a metade. Quanto vai para o pote Guardar?`,m/2,`Metade de ${brl(m)} é ${brl(m)} ÷ 2 = ${brl(m/2)}.`,[m/4])}
+  if(lv===2){const m=rnd(1,20)*1000;return moneyQ(h,`Mesada de ${brl(m)}. Guarde 10%. Quanto vai para o pote Guardar?`,m/10,`10% é dividir por 10: ${brl(m)} ÷ 10 = ${brl(m/10)}.`,[m/5,m/2])}
+  if(lv===3){const m=rnd(1,20)*500;return moneyQ(h,`Mesada de ${brl(m)}. Guarde 20%. Quanto vai para o pote Guardar?`,m/5,`20% é o dobro de 10%: ${brl(m/10)} × 2 = ${brl(m/5)}.`,[m/10,m/2])}
+  if(lv===4){const m=rnd(2,20)*1000,[n,p]=pick([['a metade',50],['20%',20],['10%',10]]);
+    return moneyQ(h,`Mesada de ${brl(m)}. Você guardou ${n}. Quanto sobra para gastar?`,m*(100-p)/100,`Guardou ${brl(m*p/100)}. Sobra ${brl(m)} − ${brl(m*p/100)} = ${brl(m*(100-p)/100)}.`,[m*p/100])}
+  if(Math.random()<.5){const m=rnd(2,15)*1000,[n,p]=pick([['Gastar',50],['Guardar',30],['Doar',20]]);
+    return moneyQ(h,`Regra dos potes: 50% Gastar, 30% Guardar, 20% Doar. Com ${brl(m)}, quanto vai para ${n}?`,m*p/100,`${p}% de ${brl(m)} = ${brl(m*p/100)}.`)}
+  const m=rnd(2,10)*1000,p=pick([10,20,50]),k=rnd(2,6);
+  return moneyQ(h,`Mesada de ${brl(m)} por mês. Guardando ${p===50?'a metade':p+'%'} todo mês, quanto você junta em ${k} meses?`,m*p/100*k,`Por mês: ${brl(m*p/100)}. Em ${k} meses: ${brl(m*p/100*k)}.`,[m*p/100,m*k])}
+
+/* M5 Meta no cofrinho */
+const METAS=[['🚲','Uma bicicleta'],['🎮','Um videogame'],['👟','Um tênis'],['📱','Um celular'],['🎸','Um violão'],['⚽','Uma chuteira'],['🛹','Um skate'],['🎧','Um fone'],['📚','Uma coleção de livros'],['🏕️','Um acampamento']];
+function genM5(lv){const [h,o]=pick(METAS);
+  if(lv<=2){const w=lv===1?rnd(2,10)*100:rnd(5,25)*100,k=lv===1?rnd(2,8):rnd(4,12);
+    return numQ(h,`${o} custa ${brl(w*k)}. Guardando ${brl(w)} por semana, quantas semanas leva?`,k,SEM,`${brl(w*k)} ÷ ${brl(w)} = ${k}.`)}
+  if(lv===3){const w=rnd(5,20)*100,k=rnd(3,10),P=w*k-rnd(1,w/100-1)*100;
+    return numQ(h,`${o} custa ${brl(P)}. Guardando ${brl(w)} por semana, quantas semanas até conseguir?`,k,SEM,`Arredonde para cima: em ${k} semanas você junta ${brl(w*k)}.`,[k-1])}
+  if(lv===4){const w=rnd(5,20)*100,k=rnd(3,10),s=rnd(1,8)*500,P=s+w*k;
+    return numQ(h,`${o} custa ${brl(P)}. Você já tem ${brl(s)} e guarda ${brl(w)} por semana. Quantas semanas faltam?`,k,SEM,`Falta ${brl(P-s)}. ${brl(P-s)} ÷ ${brl(w)} = ${k}.`,[Math.ceil(P/w)])}
+  const n=rnd(4,12),v=rnd(50,400)*100;
+  return moneyQ(h,`Para ter ${brl(n*v)} em ${n} meses, quanto você precisa guardar por mês?`,v,`${brl(n*v)} ÷ ${n} = ${brl(v)}.`)}
+
+/* M6 Compra esperta */
+const LOJ=['Mercado Sol','Mercadinho Lua','Loja Estrela','Feira do Zé'];
+function genM6(lv){const a=it2();
+  if(lv===1){const x=rnd(8,40)*50,y=x+pick([-1,1])*rnd(1,6)*50,[l1,l2]=shuf(LOJ);const r=x<y?`${l1}: ${brl(x)}`:`${l2}: ${brl(y)}`;
+    return bin(a[0],`${a[1]}: qual loja tem o menor preço?`,[`${l1}: ${brl(x)}`,`${l2}: ${brl(y)}`],r,'O menor preço é o mais barato: '+r+'.')}
+  if(lv===2){let u1,u2;do{u1=rnd(10,60)*10;u2=rnd(10,60)*10}while(Math.abs(u1-u2)<30);const o1=`2 por ${brl(2*u1)}`,o2=`3 por ${brl(3*u2)}`;
+    return bin(a[0],`${a[1]}: qual pacote sai mais barato por unidade?`,[o1,o2],u1<u2?o1:o2,`Cada um: ${brl(u1)} no primeiro e ${brl(u2)} no segundo.`)}
+  if(lv===3){const p=rnd(2,20)*100;return moneyQ(a[0],`Promoção "leve 3, pague 2". ${a[1]} custa ${brl(p)}. Quanto você paga por 3?`,2*p,`Paga só 2: 2 × ${brl(p)} = ${brl(2*p)}.`,[3*p,p])}
+  if(lv===4){const k=rnd(4,30)*50,b=2*k+pick([-1,1])*rnd(1,4)*50,o1=`500 g por ${brl(k)}`,o2=`1 kg por ${brl(b)}`;
+    return bin('⚖️',`Arroz: qual compensa mais?`,[o1,o2],2*k<b?o1:o2,`500 g por ${brl(k)} dá ${brl(2*k)} o quilo.`)}
+  const p=rnd(4,40)*1000,d=pick([10,15,20,25,30,40]);
+  return moneyQ(a[0],`${a[1]} de ${brl(p)} com ${d}% de desconto. Quanto você paga?`,p*(100-d)/100,`Desconto: ${brl(p*d/100)}. Paga ${brl(p*(100-d)/100)}.`,[p*d/100,p-d*100])}
+
+/* M7 Pequeno empreendedor */
+function genM7(lv){const h='🍋';
+  if(lv===1){const n=rnd(2,10),p=rnd(1,5)*100;return moneyQ(h,`Vendeu ${n} copos de limonada a ${brl(p)} cada. Quanto recebeu?`,n*p,`${n} × ${brl(p)} = ${brl(n*p)}.`)}
+  if(lv===2){const n=rnd(5,15),p=rnd(2,5)*100,v=n*p,c=rnd(1,v/100-1)*100;return moneyQ(h,`Vendeu ${brl(v)} e gastou ${brl(c)} com limão e açúcar. Qual foi o lucro?`,v-c,`Lucro = venda − custo = ${brl(v-c)}.`,[v+c])}
+  if(lv===3){const n=rnd(4,12),u=rnd(2,20)*25;return moneyQ(h,`Gastou ${brl(n*u)} para fazer ${n} copos. Quanto custou cada copo?`,u,`${brl(n*u)} ÷ ${n} = ${brl(u)}.`)}
+  if(lv===4){const u=rnd(4,12)*25,l=rnd(2,8)*25;return moneyQ(h,`Cada copo custa ${brl(u)} para fazer. Você quer lucrar ${brl(l)} por copo. Qual o preço de venda?`,u+l,`${brl(u)} + ${brl(l)} = ${brl(u+l)}.`,[u,l])}
+  const C=rnd(10,60)*100,p=rnd(2,6)*50,n=Math.ceil(C/p);
+  return numQ(h,`Gastou ${brl(C)} com material e vende cada copo a ${brl(p)}. Quantos copos precisa vender para pagar o gasto?`,n,COP,`${brl(C)} ÷ ${brl(p)}, arredondando para cima = ${n}.`,[Math.floor(C/p)])}
+
+/* M8 Pix, cartão e golpes */
+const GOLPE=['Mensagem: "Troquei de número, me faz um Pix urgente"','Link: "Você ganhou um celular, pague só o frete"','Ligação pedindo a senha do seu banco','Site com preço muito abaixo dos outros que só aceita Pix','Alguém pede o código que chegou por SMS','E-mail: "Sua conta será bloqueada hoje, clique aqui"','Estranho no jogo oferece moedas grátis em troca da sua senha','Perfil de loja pede depósito antes de mostrar o produto','Boleto enviado por um número desconhecido','Pedem para você "devolver" um Pix que caiu por engano em outra conta'];
+const SEGURO=['Pagar lendo o QR Code no caixa da loja','Conferir o nome de quem recebe antes de confirmar o Pix','Usar uma senha diferente em cada aplicativo','Ligar você mesmo para o número oficial do banco','Comprar em site conhecido, com endereço certo','Ativar a verificação em duas etapas','Perguntar a um adulto antes de pagar algo estranho','Cobrir o teclado ao digitar a senha','Apagar mensagem que pede seus dados','Conferir o valor na maquininha antes de pagar'];
+const M8B=[['Ligam do "banco" pedindo para confirmar sua senha','Desligar e ligar no número oficial do banco','Falar a senha rapidinho','Passar só metade da senha'],
+['Amigo pede dinheiro por mensagem, de um número novo','Ligar para o número antigo e confirmar','Fazer o Pix na hora','Mandar o dinheiro em duas partes'],
+['Loja na rede social com tênis por 80% de desconto','Desconfiar e pesquisar a loja antes','Comprar antes que acabe','Pagar adiantado para garantir'],
+['Você perdeu seu cartão','Bloquear o cartão no app ou ligar para o banco','Esperar ele aparecer','Avisar só no mês que vem'],
+['Mensagem: "clique aqui para atualizar seus dados"','Não clicar e apagar','Clicar para ver o que é','Responder com seus dados'],
+['Pedem o código de 6 números que chegou por SMS','Nunca passar o código','Passar se a pessoa for educada','Passar só os 3 primeiros números'],
+['Vai criar uma senha nova','Misturar letras, números e símbolos','Usar sua data de nascimento','Usar 123456'],
+['A maquininha mostra um valor diferente do combinado','Não pagar e pedir para corrigir','Pagar e reclamar depois','Aproximar o cartão mesmo assim'],
+['Prêmio de um sorteio do qual você não participou','Ignorar: é golpe','Pagar a taxa para receber','Mandar seus dados'],
+['Oferta de emprego que exige pagar uma taxa antes','Desconfiar: emprego sério não cobra','Pagar para garantir a vaga','Mandar a senha do banco'],
+['Vai fazer um Pix para uma loja','Conferir o nome de quem recebe','Pagar sem olhar','Mandar foto da sua senha'],
+['Seu celular foi roubado','Avisar o banco e bloquear os apps','Esperar uma semana','Não fazer nada'],
+['O jogo on-line pede o cartão dos pais para comprar itens','Pedir permissão a um adulto','Pegar o cartão escondido','Passar os números para um amigo'],
+['Boleto com nome de empresa estranho','Conferir quem vai receber antes de pagar','Pagar porque está vencendo','Pagar duas vezes'],
+['Desconhecido pede sua conta para receber um dinheiro','Recusar: pode ser crime','Aceitar em troca de uma parte','Emprestar o cartão'],
+['Wi-Fi grátis no shopping','Não usar o app do banco nele','Fazer todas as compras nele','Salvar a senha nele'],
+['Site de compras com endereço estranho e cheio de erros','Não comprar','Comprar só se for barato','Pagar com Pix'],
+['"Funcionário do banco" quer buscar seu cartão em casa','É golpe: banco não busca cartão','Entregar o cartão','Entregar e dar a senha'],
+['Link de rastreio de uma encomenda que você não comprou','Ignorar e apagar','Clicar para ver','Pagar a taxa de entrega'],
+['Pedem para você ler um QR Code para "ganhar" dinheiro','Não ler: pode ser uma cobrança','Ler e confirmar rápido','Ler e digitar a senha'],
+['O app do banco pede atualização','Atualizar pela loja oficial de apps','Baixar por link de mensagem','Instalar um app enviado por desconhecido'],
+['Ganhou um cartão novo pelo correio','Guardar e cadastrar sua própria senha','Anotar a senha no cartão','Mostrar o cartão nas redes sociais']];
+function genM8(lv){
+  if(lv<=2){const g=Math.random()<.5,t=pick(g?GOLPE:SEGURO);return bin('🕵️',t,['🚨 Golpe','✅ Seguro'],g?'🚨 Golpe':'✅ Seguro',g?'É golpe! Nunca passe senha, código ou Pix com pressa.':'Atitude segura!')}
+  const q=pick(M8B);return mk('🕵️',q[0]+'. O que fazer?',q[1],q.slice(2),'O certo é: '+q[1]+'.')}
+
+/* M9 Juros */
+function genM9(lv){const h='📊';
+  if(lv===1){const n=rnd(2,6),p=rnd(5,50)*100;return moneyQ(h,`${n} parcelas de ${brl(p)}. Quanto você paga no total?`,n*p,`${n} × ${brl(p)} = ${brl(n*p)}.`)}
+  if(lv===2){const A=rnd(5,40)*1000,n=pick([3,4,5,6,10]),p=Math.ceil(A*1.2/n/100)*100;
+    return moneyQ(h,`À vista: ${brl(A)}. Parcelado: ${n} × ${brl(p)}. Quanto a mais você paga parcelando?`,n*p-A,`Parcelado dá ${brl(n*p)}. ${brl(n*p)} − ${brl(A)} = ${brl(n*p-A)}.`,[n*p])}
+  if(lv===3){const C=rnd(1,10)*10000,i=pick([1,2,5,10]),t=rnd(2,6);
+    return moneyQ(h,`${brl(C)} com juros simples de ${i}% ao mês, por ${t} meses. Quanto dá de juros?`,C*i*t/100,`${i}% de ${brl(C)} = ${brl(C*i/100)} por mês. × ${t} = ${brl(C*i*t/100)}.`,[C*i/100])}
+  if(lv===4){const C=rnd(1,10)*10000,i=pick([10,20]),f=C*(100+i)*(100+i)/10000;
+    return moneyQ(h,`${brl(C)} com juros compostos de ${i}% ao mês, por 2 meses. Qual o valor final?`,f,`1º mês: ${brl(C*(100+i)/100)}. 2º mês: ${brl(f)}.`,[C+2*C*i/100])}
+  const C=rnd(1,20)*10000,f=C*1331/1000;
+  return moneyQ(h,`${brl(C)} com juros compostos de 10% ao mês, por 3 meses. Qual o valor final?`,f,`× 1,1 três vezes = ${brl(f)}. Juro sobre juro!`,[C*13/10])}
+
+/* M10 Dívidas e crédito */
+const M10C=['Pagar a fatura inteira evita juros','Cartão de crédito é um empréstimo que você paga depois','Antes de parcelar, veja o valor total','Anotar as dívidas ajuda a pagá-las','Pagar as contas em dia mantém o nome limpo','Os juros do rotativo do cartão estão entre os mais altos','Negociar uma dívida pode baixar os juros','O limite do cartão não é dinheiro extra','Empréstimo tem que ser devolvido com juros','Dívida atrasada pode deixar o nome negativado'];
+const M10E=['Pagar só o mínimo da fatura acaba com a dívida','Limite alto quer dizer que você é rico','Fazer um empréstimo para pagar outro sempre resolve','Parcelar sempre sai mais barato','Se não pagar, a dívida some sozinha','Cartão de crédito é dinheiro de graça','Emprestar seu nome não tem risco','Atrasar um boleto não tem multa','Quanto mais cartões, melhor','Os juros do cartão são pequenos'];
+const M10B=[['Fatura de R$ 300 e você tem R$ 300','Pagar tudo','Pagar o mínimo','Não pagar este mês'],
+['Duas dívidas: uma com juros de 2% e outra de 12% ao mês','Pagar primeiro a de 12%','Pagar primeiro a de 2%','Não pagar nenhuma'],
+['Sobrou dinheiro no mês e você tem uma dívida cara','Adiantar a dívida','Gastar com lazer','Pegar outro empréstimo'],
+['Quer comprar algo, mas já está com dívidas','Esperar quitar as dívidas','Comprar no cartão','Pedir mais limite'],
+['O que é ter o "nome sujo"?','Ter o nome registrado por dívida atrasada','Ter o nome escrito errado','Não ter cartão'],
+['O que é o valor mínimo da fatura?','O menor valor para não atrasar; o resto vira dívida com juros','Um desconto do banco','O total das compras'],
+['Um amigo pede para usar seu cartão','Não emprestar','Emprestar sem limite','Dar a senha'],
+['O banco liga oferecendo empréstimo "fácil"','Pensar e comparar antes de aceitar','Aceitar na hora','Pegar o máximo possível'],
+['Você não consegue pagar uma dívida','Procurar quem cobra para negociar','Fingir que ela não existe','Fazer outra dívida maior'],
+['Com juros compostos, uma dívida não paga...','Cresce cada vez mais rápido','Diminui sozinha','Fica sempre igual']];
+function genM10(lv){const h='💳';
+  if(lv<=2){const c=Math.random()<.5,t=pick(c?M10C:M10E);return bin(h,t,['✅ Certo','❌ Errado'],c?'✅ Certo':'❌ Errado',c?'Está certo!':'Está errado: '+t.toLowerCase()+' não é verdade.')}
+  if(lv===3){const q=pick(M10B);return mk(h,q[0]+'. O que é melhor?',q[1],q.slice(2),'O melhor é: '+q[1]+'.')}
+  if(lv===4){const F=rnd(10,50)*2000,j=pick([10,12,15]),r=F*85/100,n=r*(100+j)/100;
+    return moneyQ(h,`Fatura de ${brl(F)}. Você pagou só 15% (o mínimo). O resto teve ${j}% de juros. Quanto passa a dever?`,n,`Resto: ${brl(r)}. Com ${j}% de juros: ${brl(n)}.`,[r,F])}
+  const D=rnd(5,20)*10000,i=pick([5,10]),f=D*(100+i)*(100+i)/10000;
+  return moneyQ(h,`Dívida de ${brl(D)} com juros compostos de ${i}% ao mês. Sem pagar por 2 meses, vira quanto?`,f,`Juro sobre juro: ${brl(D)} → ${brl(D*(100+i)/100)} → ${brl(f)}.`,[D+2*D*i/100])}
+
+/* M11 Inflação */
+function genM11(lv){const a=it2();
+  if(lv===1){const p=rnd(1,20)*100,d=rnd(1,8)*10;return moneyQ(a[0],`${a[1]} custava ${brl(p)}. Agora custa ${brl(p+d)}. Quanto subiu?`,d,`${brl(p+d)} − ${brl(p)} = ${brl(d)}.`)}
+  if(lv===2){const p=rnd(1,20)*1000,c=pick([10,20,25,50]);return pctQ(a[0],`${a[1]} custava ${brl(p)}. Agora custa ${brl(p*(100+c)/100)}. Subiu quantos por cento?`,c,`Subiu ${brl(p*c/100)}, que é ${c}% de ${brl(p)}.`)}
+  if(lv===3){const p=rnd(1,20)*1000,c=pick([5,10,20]);return moneyQ(a[0],`Com inflação de ${c}%, ${a[1].toLowerCase()} de ${brl(p)} passa a custar quanto?`,p*(100+c)/100,`${brl(p)} + ${c}% = ${brl(p*(100+c)/100)}.`,[p+c*100])}
+  if(lv===4){const p=pick([200,400,500,1000]),c=pick([20,25,50]),np=p*(100+c)/100,M=np*rnd(3,12)+rnd(0,np/10-1)*10,n=Math.floor(M/np);
+    return numQ('🛒',`Você tem ${brl(M)}. Cada item custava ${brl(p)} e subiu ${c}%. Quantos itens compra agora?`,n,ITN,`Novo preço: ${brl(np)}. ${brl(M)} ÷ ${brl(np)} = ${n} (sem sobra para outro).`,[Math.floor(M/p)])}
+  const p=rnd(1,20)*10000,f=p*121/100;
+  return moneyQ('🎈',`Um produto de ${brl(p)} sobe 10% num ano e mais 10% no ano seguinte. Qual o preço final?`,f,`${brl(p)} → ${brl(p*11/10)} → ${brl(f)}. Não é só 20%!`,[p*12/10])}
+
+/* M12 Investimentos */
+const M12C=['Investir é colocar o dinheiro para render','Quanto antes começar a investir, mais rende','Investimento com mais risco pode ganhar ou perder mais','Dividir o dinheiro em vários investimentos diminui o risco','Juros compostos são juros sobre juros','A reserva de emergência deve ficar onde é fácil sacar','Promessa de lucro alto e garantido é sinal de golpe','Dinheiro parado no cofrinho perde valor com a inflação','Ações são pedacinhos de empresas','No Tesouro Direto você empresta dinheiro ao governo'];
+const M12E=['Todo investimento tem lucro garantido','Só rico pode investir','Dinheiro no cofrinho rende juros','Pirâmide financeira é um bom investimento','Risco alto sempre dá lucro alto','Investir é o mesmo que gastar','Precisa de muito dinheiro para começar a investir','O preço das ações nunca cai','Quem investe nunca perde dinheiro','Colocar tudo numa coisa só é mais seguro'];
+function genM12(lv){const h='🌳';
+  if(lv<=2){const c=Math.random()<.5,t=pick(c?M12C:M12E);return bin(h,t,['✅ Certo','❌ Errado'],c?'✅ Certo':'❌ Errado',c?'Está certo!':'Está errado!')}
+  if(lv===3){const C=rnd(1,20)*10000,i=pick([0.5,1]);return moneyQ(h,`${brl(C)} rendendo ${String(i).replace('.',',')}% ao mês. Quanto rende em 1 mês?`,C*i/100,`${String(i).replace('.',',')}% de ${brl(C)} = ${brl(C*i/100)}.`)}
+  if(lv===4){const C=rnd(1,20)*10000,f=C*121/100;return moneyQ(h,`${brl(C)} rendendo 10% ao ano, com juros compostos, por 2 anos. Quanto fica?`,f,`${brl(C)} → ${brl(C*11/10)} → ${brl(f)}.`,[C*12/10])}
+  const r=pick([2,3,4,6,8,9,12,18,24,36]);return numQ(h,`Um investimento rende ${r}% ao ano. Pela regra do 72, em quantos anos o dinheiro dobra?`,72/r,ANO,`Divida 72 pela taxa: 72 ÷ ${r} = ${72/r}.`)}
+
+/* M13 Impostos e consumidor */
+const M13C=['Você tem direito à nota fiscal','Comprou pela internet: tem 7 dias para desistir','Se a etiqueta e o caixa mostram preços diferentes, vale o menor','Produto com defeito pode ser trocado ou consertado','O imposto já vem dentro do preço que você paga','Propaganda enganosa é proibida','Os impostos pagam escolas, hospitais e estradas','Você pode reclamar no Procon','Cobrança indevida que você pagou deve ser devolvida','O troco tem que ser dado certo, sem bala no lugar'];
+const M13E=['A loja pode obrigar você a comprar outro produto junto','Criança não paga imposto quando compra um doce','Nota fiscal não serve para nada','A loja pode cobrar mais caro do que a etiqueta','Produto com defeito nunca pode ser trocado','Comprou na loja física: sempre pode devolver em 7 dias','Só empresa paga imposto','Propaganda pode mentir à vontade','A garantia só vale se a loja quiser','Imposto é só para quem tem salário'];
+const M13B=[['Prazo para reclamar de defeito em produto que dura pouco, como comida','30 dias','1 ano','2 horas'],
+['Prazo para reclamar de defeito em produto durável, como celular','90 dias','7 dias','5 anos'],
+['Prazo para desistir de uma compra feita pela internet','7 dias','30 dias','Não pode desistir'],
+['Etiqueta: R$ 10. O caixa cobra R$ 12. Quanto você paga?','R$ 10','R$ 12','R$ 11'],
+['Para que servem os impostos?','Pagar serviços públicos','Dar lucro às lojas','Para nada'],
+['Onde reclamar quando a loja não resolve?','No Procon','Com o vizinho','Em lugar nenhum'],
+['A loja diz: "só vendo o refri se levar o salgado"','É venda casada, e é proibida','É normal','É uma promoção'],
+['O que pedir sempre que comprar?','A nota fiscal','Uma bala','Um desconto obrigatório'],
+['Cobraram duas vezes a mesma compra no cartão','Pedir a devolução do valor','Deixar para lá','Comprar de novo'],
+['Comprou na loja física e só não gostou da cor','A loja não é obrigada a trocar','A loja tem que devolver o dinheiro','Pode trocar em até 1 ano'],
+['O imposto que aparece na nota fiscal é','Parte do preço que vai para o governo','Um desconto','Uma gorjeta'],
+['Um anúncio promete algo que o produto não faz','É propaganda enganosa','É normal','É culpa sua']];
+function genM13(lv){const h='📜';
+  if(lv<=2){const c=Math.random()<.5,t=pick(c?M13C:M13E);return bin(h,t,['✅ Certo','❌ Errado'],c?'✅ Certo':'❌ Errado',c?'Está certo!':'Está errado!')}
+  if(lv<=4){const q=pick(M13B);return mk(h,q[0]+'?',q[1],q.slice(2),'O certo é: '+q[1]+'.')}
+  const a=it2(),p=rnd(1,20)*1000,i=pick([10,20,30,40]);
+  return moneyQ(a[0],`${a[1]} de ${brl(p)} tem cerca de ${i}% de imposto no preço (valor de exemplo). Quanto é de imposto?`,p*i/100,`${i}% de ${brl(p)} = ${brl(p*i/100)}.`)}
+
+/* M14 Vida adulta */
+function genM14(lv){const h='💼';
+  if(lv===1){const S=rnd(15,40)*10000,A=rnd(5,12)*10000;return moneyQ(h,`Salário de ${brl(S)}. Aluguel de ${brl(A)}. Quanto sobra?`,S-A,`${brl(S)} − ${brl(A)} = ${brl(S-A)}.`)}
+  if(lv===2){const A=rnd(5,10)*10000,C=rnd(3,8)*10000,L=rnd(8,25)*1000,S=A+C+L+rnd(2,15)*10000;
+    return moneyQ(h,`Salário de ${brl(S)}. Contas: aluguel ${brl(A)}, mercado ${brl(C)} e luz ${brl(L)}. Quanto sobra?`,S-A-C-L,`Contas: ${brl(A+C+L)}. Sobra ${brl(S-A-C-L)}.`,[S-A-C])}
+  if(lv===3){const G=rnd(10,40)*10000,m=pick([3,6]);return moneyQ('🛟',`Seus gastos são de ${brl(G)} por mês. Quanto deve ter na reserva de emergência para ${m} meses?`,G*m,`${m} × ${brl(G)} = ${brl(G*m)}.`)}
+  if(lv===4){const S=rnd(15,60)*10000,p=pick([10,20,30]);return moneyQ(h,`Salário de ${brl(S)}. Quer guardar ${p}% todo mês. Quanto é?`,S*p/100,`${p}% de ${brl(S)} = ${brl(S*p/100)}.`)}
+  const s=rnd(1,8)*5000,M=rnd(2,10)*100000,n=Math.ceil(M/s);
+  return numQ('🎯',`Depois das contas, sobram ${brl(s)} por mês. Em quantos meses junta ${brl(M)}?`,n,MES,`${brl(M)} ÷ ${brl(s)}, arredondando para cima = ${n}.`)}
+
+/* M15 Mês na moral */
+const M15B=[['Você recebeu o salário','Pagar as contas e guardar uma parte','Gastar tudo no fim de semana','Emprestar tudo'],
+['O pneu da bike furou: R$ 30','Pagar com a reserva de emergência','Pegar um empréstimo','Parcelar em 10 vezes'],
+['Promoção de uma roupa de que você não precisa','Deixar passar','Comprar duas','Comprar no cheque especial'],
+['Ganhou R$ 100 de presente','Guardar uma parte e usar o resto com calma','Gastar tudo hoje','Esconder e esquecer'],
+['A conta de luz veio alta','Economizar energia no próximo mês','Não pagar','Deixar tudo ligado'],
+['Os amigos chamam para um passeio caro','Propor um passeio mais barato','Ir e pagar no cartão sem ter dinheiro','Usar o dinheiro da conta de luz'],
+['A geladeira quebrou','Ver o conserto antes de comprar outra','Comprar a mais cara','Ficar sem e jogar a comida fora'],
+['Sobraram R$ 50 no fim do mês','Colocar na reserva ou investir','Gastar com bobagem','Fingir que não sobrou'],
+['Lançou um celular novo e o seu funciona','Continuar com o seu','Comprar parcelado em 24 vezes','Pegar um empréstimo'],
+['Hora do mercado do mês','Fazer lista e comparar preços','Ir com fome e sem lista','Comprar tudo da marca mais cara'],
+['Aniversário da sua mãe','Presente dentro do orçamento','Presente caro no cheque especial','Usar o dinheiro do aluguel'],
+['Você ganhou um bônus no trabalho','Quitar dívidas ou guardar','Gastar tudo em uma noite','Fazer uma dívida nova'],
+['O vendedor oferece um seguro que você não entendeu','Pedir explicação e pensar antes','Assinar na hora','Assinar dois'],
+['A fatura do cartão chegou','Pagar o valor total','Pagar só o mínimo','Esquecer de pagar'],
+['Quer fazer um curso para crescer no trabalho','Planejar e guardar para pagar','Desistir sem pensar','Usar o dinheiro do mercado'],
+['Você tem assinaturas que quase não usa','Cancelar as que não usa','Assinar mais uma','Manter todas'],
+['Você pede delivery todo dia','Cozinhar mais em casa','Pedir duas vezes por dia','Pedir parcelado no cartão'],
+['Imprevisto: remédio de R$ 40','Usar a reserva de emergência','Usar o dinheiro da conta de água','Não comprar'],
+['Chegou o fim do mês e acabou o dinheiro','Revisar os gastos e fazer um orçamento','Usar o cheque especial todo mês','Ignorar o problema'],
+['Viu uma propaganda: "fique rico rápido"','Desconfiar: pode ser golpe','Colocar todo o seu dinheiro','Chamar todos os amigos']];
+function genM15(lv){const h='🎲';
+  if(lv<=3){const q=pick(M15B);return mk(h,q[0]+'. Qual a melhor escolha?',q[1],q.slice(2),'Melhor escolha: '+q[1]+'.')}
+  if(lv===4){const A=rnd(5,10)*10000,M=rnd(3,8)*10000,T=rnd(10,30)*1000,I=rnd(2,30)*1000,S=A+M+T+I+rnd(1,10)*10000;
+    return moneyQ(h,`Salário: ${brl(S)}. Aluguel ${brl(A)}, mercado ${brl(M)}, transporte ${brl(T)} e um imprevisto de ${brl(I)}. Quanto sobra no mês?`,S-A-M-T-I,`Gastos: ${brl(A+M+T+I)}. Sobra ${brl(S-A-M-T-I)}.`,[S-A-M-T])}
+  const s=rnd(2,10)*5000,G=rnd(10,30)*10000,n=Math.ceil(3*G/s);
+  return numQ('🛟',`Sobram ${brl(s)} por mês. Você quer uma reserva de 3 meses de gastos de ${brl(G)}. Quantos meses leva?`,n,MES,`Meta: 3 × ${brl(G)} = ${brl(3*G)}. ÷ ${brl(s)}, para cima = ${n}.`,[Math.ceil(G/s)])}
+
+Object.assign(GEN,{m3:genM3,m4:genM4,m5:genM5,m6:genM6,m7:genM7,m8:genM8,m9:genM9,m10:genM10,m11:genM11,m12:genM12,m13:genM13,m14:genM14,m15:genM15});
+
+/* ===== aluno ===== */
+const me=()=>U?DB.alunos[U.key]:null;
+const mult=()=>TRILHAS[me().trilha].mult;
+const modS=(a,id)=>a.mods[id]||(a.mods[id]={max:0,done:false,bossAvail:false,boss:false,prata:false});
+const pat=v=>{let p=PAT[0],nx=null;for(let i=0;i<PAT.length;i++){if(v>=PAT[i][0]){p=PAT[i];nx=PAT[i+1]||null}}return{p,nx}};
+function dly(a){if(!a.daily||a.daily.d!==today())a.daily={d:today(),levels:0,best:0,m2:0,ac:0,ok:false};return a.daily}
+function missao(){let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))%9973;return MIS[h%MIS.length]}
+function gain(a,p){a.moral+=p;a.total+=p;if(a.total>=1000)medal(a,'mil')}
+function fixA(a){if(a.total==null)a.total=a.moral;a.inv=a.inv||[];a.eq=a.eq||{};a.banco=a.banco||{s:0,last:today(),j:0};a.tf=a.tf||[];return a}
+function medal(a,id){if(a.medals.includes(id))return;a.medals.push(id);const m=MEDALS.find(x=>x[0]===id);if(m)toast(`🏅 Nova medalha: ${m[2]}`)}
+function checkMission(a){const d=dly(a);if(!d.ok&&missao().t(d)){d.ok=true;gain(a,50);medal(a,'missao');toast('🎯 Missão do dia cumprida! +50')}}
+function water(a){const t=today();if(a.cof.last===t)return;a.cof.days=a.cof.last===yest()?a.cof.days+1:1;a.cof.last=t;
+  const b=Math.min(100,a.cof.days*5);gain(a,b);toast(`🐷 Seu cofrinho rendeu +${b} (${a.cof.days} ${a.cof.days>1?'dias seguidos':'dia'})`);
+  if(a.cof.days>=3)medal(a,'cof3');if(a.cof.days>=7)medal(a,'cof7')}
+const feito=(t,x)=>(x.tf&&x.tf.includes(t.id))||(t.feitos||[]).includes(x.nick);
+function tasksCheck(a,mid,lv){if(a.staff)return;DB.tarefas.filter(t=>t.turma===a.turma&&t.mod===mid&&lv>=t.nivel&&today()<=t.prazo&&!feito(t,a)).forEach(t=>{a.tf=a.tf||[];a.tf.push(t.id);gain(a,20);medal(a,'tarefa');toast('📘 Tarefa concluída! +20')})}
+const turmaList=()=>['CONVIDADO',...DB.turmas.map(t=>t.nome).sort((x,y)=>x.localeCompare(y,'pt'))];
+const alunos=()=>Object.values(DB.alunos).filter(x=>!x.staff);
+function novo(nick,turma,trilha,av,staff){return{nick,turma,trilha,av,staff:!!staff,moral:0,total:0,inv:[],eq:{},banco:{s:0,last:today(),j:0},ac:0,er:0,partidas:0,ult:today(),mods:{},medals:[],cof:{last:null,days:0},daily:null}}
+
+/* ===== toast e modal ===== */
+const TQ=[];let tBusy=false;
+function toast(m){TQ.push(m);if(!tBusy)nt()}
+function nt(){const m=TQ.shift();const t=$('#toast');if(!m){tBusy=false;return}tBusy=true;t.textContent=m;t.classList.add('on');setTimeout(()=>{t.classList.remove('on');setTimeout(nt,300)},2300)}
+function modal(html,btns){const m=$('#modal');m.innerHTML=`<div class="mbox">${html}<div class="mbtns">${btns.map((b,i)=>`<button class="btn${i?' ghost':' gold'}" data-i="${i}">${b[0]}</button>`).join('')}</div></div>`;m.hidden=false;
+  m.onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;m.hidden=true;btns[+b.dataset.i][1]()};m.querySelector('button')?.focus()}
+const tipHTML=()=>`<div class="poupa" style="text-align:left;margin-top:10px"><span class="f">🐷</span><p>${esc(pick(TIPS))}</p></div>`;
+
+/* ===== telas ===== */
+let CUR='login';
+function show(id){CUR=id;for(const s of ['login','home','game','rank','medals','loja','painel'])$('#'+s).hidden=s!==id;
+  const nv=$('#nav');nv.hidden=id==='login'||id==='game';if(!nv.hidden)renderNav();window.scrollTo(0,0)}
+function renderNav(){const it=[['home','🏠','Início'],['rank','🏆','Ranking'],['medals','🏅','Medalhas'],['loja','🛍️','Loja']];if(U.tipo!=='aluno')it.push(['painel','🧑‍🏫','Painel']);it.push(['sair','🚪','Sair']);
+  $('#nav').innerHTML=it.map(x=>`<button data-go="${x[0]}" class="${CUR===x[0]?'on':''}"><i>${x[1]}</i>${x[2]}</button>`).join('')}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;
+  if(g==='sair')return modal('<h2>Sair?</h2><p>Seu progresso fica guardado.</p>',[['Sair',logout],['Ficar',()=>{}]]);
+  ({home,rank:ranking,medals:medalhas,loja,painel})[g]()});
+
+/* ===== entrada (um só campo, como no MathSoni) ===== */
+let TRI='moedinha',AV=AVS[0];
+const profOf=k=>DB.profs.find(p=>p.toUpperCase()===k);
+function lmode(){const k=$('#nick').value.trim().toUpperCase();const adm=k==='SONI',pr=!adm&&profOf(k);
+  $('#pinbox').hidden=!adm;$('#stubox').hidden=adm||!!pr;
+  $('#admpl').textContent=DB.pin?'PIN':'Primeiro acesso: crie um PIN de 4 a 6 números';
+  $('#enta').textContent=adm||pr?'Entrar':'Entrar e jogar'}
+function renderLogin(){
+  $('#turma').innerHTML=turmaList().map(t=>`<option>${esc(t)}</option>`).join('');
+  $('#tri').innerHTML=Object.entries(TRILHAS).map(([k,t])=>`<button data-k="${k}" class="${k===TRI?'on':''}"><i>${t.ic}</i><b>${t.nome}</b><span>${t.idade}</span></button>`).join('');
+  $('#avs').innerHTML=AVS.map(a=>`<button data-a="${a}" class="${a===AV?'on':''}" aria-label="avatar">${a}</button>`).join('');
+  lmode();show('login')}
+$('#nick').addEventListener('input',lmode);
+$('#tri').addEventListener('click',e=>{const b=e.target.closest('button');if(b){TRI=b.dataset.k;document.querySelectorAll('#tri button').forEach(x=>x.classList.toggle('on',x===b))}});
+$('#avs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){AV=b.dataset.a;document.querySelectorAll('#avs button').forEach(x=>x.classList.toggle('on',x===b))}});
+$('#enta').addEventListener('click',()=>{
+  const n=$('#nick').value.trim();const er=$('#erra');const k=n.toUpperCase();
+  if(k==='SONI'){const p=$('#admp').value.trim();
+    if(!/^\d{4,6}$/.test(p))return er.textContent='O PIN tem de 4 a 6 números.';
+    if(!DB.pin){DB.pin=hash(p);toast('🔐 PIN criado. Guarde bem!')}else if(DB.pin!==hash(p))return er.textContent='PIN incorreto.';
+    er.textContent='';$('#admp').value='';const sk='P:SONI';if(!DB.alunos[sk])DB.alunos[sk]=novo('SONI','—','investidor','👑',true);
+    U={tipo:'adm',key:sk,nome:'SONI'};save();saveSess();return home()}
+  const pr=profOf(k);
+  if(pr){er.textContent='';const sk='P:'+k;if(!DB.alunos[sk])DB.alunos[sk]=novo(pr,'—','investidor','🧑🏽‍🏫',true);
+    U={tipo:'prof',key:sk,nome:pr};save();saveSess();return home()}
+  if(!/^[A-Za-zÀ-ÿ]{3,15}$/.test(n))return er.textContent='Use de 3 a 15 letras, sem números, espaços ou símbolos.';
+  er.textContent='';const t=$('#turma').value;
+  if(DB.alunos[k]){Object.assign(DB.alunos[k],{turma:t,trilha:TRI,av:AV})}else DB.alunos[k]=novo(n,t,TRI,AV);
+  DB.alunos[k].ult=today();U={tipo:'aluno',key:k};save();saveSess();home()});
+function logout(){if(FS)pushAll();U=null;try{localStorage.removeItem(KEY+'_s')}catch(e){}renderLogin()}
+
+/* ===== início ===== */
+function home(){G=null;const a=me();a.ult=today();save();
+  bancoRende(a);const {p,nx}=pat(a.total);const prog=nx?Math.round((a.total-p[0])/(nx[0]-p[0])*100):100;const tr=TRILHAS[a.trilha];
+  $('#topbar').innerHTML=`${avHTML(a,'av')}<div class="info"><h2>${esc(a.nick)}</h2>${a.eq.tit?`<div class="tit">${esc(titOf(a))}</div>`:''}<div class="small">${U.tipo==='aluno'?'Turma '+esc(a.turma)+' · ':''}${tr.ic} ${tr.nome}${U.tipo==='prof'?' · Professor(a)':U.tipo==='adm'?' · Administrador':''}</div><div class="small">🎖️ ${p[1]}${nx?` → ${nx[1]}`:''}</div><div class="pbar"><i style="width:${prog}%"></i></div></div><div class="wal"><b>${a.moral}</b><span class="small">Moralzinhas</span><span>🏆 ${a.total} pontos</span></div>`;
+  const d=dly(a),m=missao();const cofOn=a.cof.last===today()||a.cof.last===yest();const days=cofOn?a.cof.days:0;
+  const tasks=U.tipo==='aluno'?DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()):[];
+  const trophy=s=>!s||!s.done?'':(s.boss?'🥇':s.prata?'🥈':'🥉')+(s.bossAvail?' 👹':'');
+  $('#homebody').innerHTML=`
+  <div class="card cof"><span class="pig">${days>=7?'🏦':'🐷'}</span><div><b>Cofrinho que Rende</b><div class="mut small">${days?`${days} ${days>1?'dias seguidos':'dia'}. ${a.cof.last===today()?'Já rendeu hoje!':'Conclua um nível hoje para render.'}`:'Conclua um nível hoje e veja seu cofrinho render juros.'}</div></div></div>
+  <div class="card mis ${d.ok?'ok':''}"><b>🎯 Missão do dia</b><div>${m.txt}</div><div class="small mut">${d.ok?'✅ Cumprida! +50':'Vale +50 Moralzinhas'}</div></div>
+  ${tasks.length?`<div class="card"><b>📘 Tarefas da turma</b>${tasks.map(t=>{const ok=feito(t,a);return`<div class="task"><span>${MODMAP[t.mod].nome}: chegar ao nível ${t.nivel}</span><span class="small">${ok?'✅ Feita':'até '+fdate(t.prazo)}</span></div>`}).join('')}</div>`:''}
+  <div class="poupa"><span class="f">🐷</span><p><b>Poupa diz:</b> ${esc(pick(TIPS))}</p></div>
+  <h2 class="sec">Módulos</h2>
+  <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span><span class="ic">${x.ic}</span><b>${x.nome}</b><span>${x.desc}</span><span class="small">${x.rec==='Todas as trilhas'?'':'Indicado: '+x.rec}</span><span class="tr">${trophy(s)}${s&&s.max&&!s.done?'Nível '+s.max+'/5':''}</span></button>`}).join('')}</div>
+  <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.</p>`;
+  show('home')}
+$('#homebody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
+  if(!x.ok)return toast('🚧 Esse módulo chega nas próximas etapas!');
+  const s=modS(me(),x.id);
+  if(s.bossAvail)return modal(`<div class="big">${x.boss.ic}</div><h2>${x.nome}</h2><p>O chefão <b>${x.boss.nome}</b> está te esperando. 5 desafios, 15 segundos cada.</p>`,[['Enfrentar chefão',()=>startGame(x.id,true)],['Jogar o módulo',()=>startGame(x.id,false)],['Voltar',()=>{}]]);
+  startGame(x.id,false)});
+
+/* ===== motor do jogo ===== */
+let G=null;
+function startGame(mid,boss){G={mid,boss,lvl:1,q:0,lives:3,seq:0,ac:0,er:0,lvlErr:0,ganho:0,used:new Set(),lock:false,tm:null};show('game');nextQ()}
+const adj=p=>modS(me(),G.mid).done?Math.ceil(p*.1):p;
+function hud(){const x=MODMAP[G.mid];
+  $('#hud').innerHTML=`<button id="quit" aria-label="Sair da partida">✕</button><div class="ht"><b>${x.ic} ${x.nome}</b><span>${G.boss?'Chefão: '+x.boss.nome+' · '+(G.q+1)+'/5':'Nível '+G.lvl+' · pergunta '+(G.q+1)+'/10'}</span></div><div class="lv">${G.boss?'⏱️':'❤️ '+G.lives}</div>`;
+  $('#lbar').innerHTML=[1,2,3,4,5].map(i=>`<i class="${(G.boss||i<=G.lvl)?'on':''}"></i>`).join('');
+  $('#gainl').textContent='+'+G.ganho+' Moralzinhas';$('#tbar').hidden=!G.boss}
+function nextQ(){
+  if(!G.boss&&G.q>=10)return levelDone();
+  if(G.boss&&G.q>=5)return bossEnd(true);
+  const lv=G.boss?rnd(4,5):G.lvl;let q,n=0;
+  do{q=GEN[G.mid](lv,me().trilha);n++}while(G.used.has(q.key)&&n<60);G.used.add(q.key);G.cur=q;hud();
+  if(G.boss)$('#qp').insertAdjacentHTML('beforeend','');
+  RENDER[q.t](q);
+  if(G.boss){$('#qp').insertAdjacentHTML('afterbegin',`<div class="bossbox">${MODMAP[G.mid].boss.ic}</div>`);timer(15)}}
+function timer(s){clearInterval(G.tm);const end=Date.now()+s*1000;const f=$('#tfill');f.style.width='100%';
+  G.tm=setInterval(()=>{const l=end-Date.now();f.style.width=Math.max(0,l/(s*10))+'%';if(l<=0){clearInterval(G.tm);answer(false,'Tempo esgotado!')}},100)}
+function answer(ok,exp){
+  if(!G||G.lock)return;G.lock=true;clearInterval(G.tm);const a=me(),d=dly(a);
+  if(ok){G.ac++;G.seq++;a.ac++;d.ac++;d.best=Math.max(d.best,G.seq);
+    if(!G.boss){const p=adj(Math.round(10*mult()));gain(a,p);G.ganho+=p}
+    medal(a,'primeira');if(G.seq>=20)medal(a,'seq20');
+    if(!G.boss&&G.seq%20===0){G.lives++;toast('❤️ +1 vida! 20 acertos seguidos')}}
+  else{G.er++;G.lvlErr++;G.seq=0;a.er++;if(!G.boss)G.lives--}
+  hud();
+  checkMission(a);save();
+  const pa=$('#pa');pa.insertAdjacentHTML('beforeend',`<div class="flash ${ok?'ok':'no'}"><div><big>${ok?'✔':'✘'}</big>${ok?pick(['Na moral!','Mandou bem!','Isso aí!','Certinho!']):esc(exp||'Não foi dessa vez.')}</div></div>`);
+  setTimeout(()=>{if(!G)return;G.lock=false;
+    if(G.boss){if(!ok)return bossEnd(false);G.q++;return nextQ()}
+    if(G.lives<=0)return gameOver();G.q++;nextQ()},ok?750:1900)}
+function levelDone(){const a=me(),s=modS(a,G.mid),d=dly(a),x=MODMAP[G.mid],lv=G.lvl;
+  const b=adj(Math.round(30*mult()));gain(a,b);G.ganho+=b;d.levels++;if(G.mid==='m2')d.m2++;
+  medal(a,'nivel');if(G.lvlErr===0)medal(a,'perfeito');s.max=Math.max(s.max,lv);
+  water(a);tasksCheck(a,G.mid,lv);checkMission(a);
+  if(lv===5){const bb=s.done?Math.ceil(100*mult()*.1):Math.round(100*mult());const rep=s.done;gain(a,bb);G.ganho+=bb;
+    s.done=true;s.bossAvail=true;if(G.er<=3)s.prata=true;medal(a,G.mid);if(MODS.every(x=>a.mods[x.id]&&a.mods[x.id].done))medal(a,'todos');a.partidas++;save();
+    modal(`<div class="big">🏆</div><h2>Módulo conquistado!</h2><p>Você ganhou <b>${G.ganho}</b> Moralzinhas nesta partida.${rep?'<br><span class="small mut">Módulo já conquistado antes: valeu 10% dos pontos.</span>':''}</p><p><b>${x.boss.ic} ${x.boss.nome}</b> te desafia: 5 perguntas, 15 segundos cada. Errou, perdeu.</p>`,[['Enfrentar chefão',()=>startGame(G.mid,true)],['Agora não',home]])}
+  else{save();modal(`<div class="big">⭐</div><h2>Nível ${lv} concluído!</h2><p>+${b} de bônus. Total na partida: <b>${G.ganho}</b></p>${tipHTML()}`,[['Próximo nível',()=>{G.lvl++;G.q=0;G.lvlErr=0;nextQ()}]])}}
+function gameOver(){const a=me();a.partidas++;save();const mid=G.mid;
+  modal(`<div class="big">💔</div><h2>Fim de jogo</h2><p>Você chegou ao nível ${G.lvl} e ganhou <b>${G.ganho}</b> Moralzinhas.</p>${tipHTML()}`,[['Jogar de novo',()=>startGame(mid,false)],['Início',home]])}
+function bossEnd(win){const a=me(),s=modS(a,G.mid),x=MODMAP[G.mid];s.bossAvail=false;clearInterval(G.tm);
+  if(win){const p=Math.round(200*mult());gain(a,p);s.boss=true;medal(a,'boss_'+G.mid);save();
+    modal(`<div class="big">🥇</div><h2>Chefão derrotado!</h2><p>Você venceu <b>${x.boss.nome}</b> e ganhou <b>+${p}</b> Moralzinhas e o troféu de ouro.</p>`,[['Início',home]])}
+  else{save();modal(`<div class="big">${x.boss.ic}</div><h2>O chefão venceu</h2><p>Conquiste o módulo de novo para ter outra chance contra <b>${x.boss.nome}</b>.</p>`,[['Início',home]])}}
+document.addEventListener('click',e=>{if(e.target.id!=='quit'||!G)return;
+  modal('<h2>Sair da partida?</h2><p>Você mantém as Moralzinhas que já ganhou.</p>',[['Sair',()=>{clearInterval(G.tm);if(G.boss)modS(me(),G.mid).bossAvail=false;save();home()}],['Continuar',()=>{}]])});
+
+/* ===== telas das perguntas ===== */
+const moneyBtn=v=>{if(v>=200){const c=NC[v];return`<button class="note" data-v="${v}" style="--c:${c[0]};--c2:${c[1]}" aria-label="Nota de ${v/100} reais"><span class="nv">${v/100}</span><span class="na">${c[2]}</span><span class="nr">REAIS</span><span class="nv2">${v/100}</span></button>`}
+  return`<button class="coin c${v}" data-v="${v}" aria-label="${v===100?'Moeda de 1 real':'Moeda de '+v+' centavos'}"><b>${v===100?1:v}</b><small>${v===100?'REAL':'CENTAVOS'}</small></button>`};
+function rM1(q){G.pay=[];
+  $('#qp').innerHTML=`<div class="tag"><span class="emo">${q.it[0]}</span><div><b>${q.it[1]}</b><span class="pr">${brl(q.price)}</span></div></div><p class="ask">${q.troco?`O cliente pagou com <b>${brl(q.paid)}</b>. Monte o troco!`:'Pague o valor exato!'}</p>`;
+  $('#pa').innerHTML=`<div class="sumb">${q.troco?'Troco':'Você juntou'}: <b id="sum">R$ 0,00</b></div><div class="tray" id="tray"></div><div class="money">${q.dens.slice().reverse().map(moneyBtn).join('')}</div><div class="acts"><button class="btn ghost" id="clr">Limpar</button><button class="btn gold" id="payb">${q.troco?'Dar troco':'Pagar'}</button></div>`}
+function upPay(){const tot=G.pay.reduce((s,v)=>s+v,0);$('#sum').textContent=brl(tot);const c={};G.pay.forEach(v=>c[v]=(c[v]||0)+1);
+  $('#tray').innerHTML=Object.keys(c).sort((x,y)=>y-x).map(v=>`<button class="chip" data-rm="${v}">${brl(+v)} ×${c[v]} ✕</button>`).join('')}
+$('#pa').addEventListener('click',e=>{if(!G||G.lock)return;const q=G.cur;if(!q)return;
+  if(q.t==='m1'){const m=e.target.closest('[data-v]'),r=e.target.closest('[data-rm]');
+    if(m){G.pay.push(+m.dataset.v);upPay()}
+    else if(r){const i=G.pay.indexOf(+r.dataset.rm);if(i>=0)G.pay.splice(i,1);upPay()}
+    else if(e.target.id==='clr'){G.pay=[];upPay()}
+    else if(e.target.id==='payb'){const tot=G.pay.reduce((s,v)=>s+v,0);
+      answer(tot===q.target,tot<q.target?`Faltou ${brl(q.target-tot)}. O certo era ${brl(q.target)}.`:`Passou ${brl(tot-q.target)}. O certo era ${brl(q.target)}.`)}}
+  else if(q.t==='m2a'){const b=e.target.closest('[data-c]');if(b)answer(b.dataset.c===q.ans,q.ans==='P'?'É uma necessidade: faz falta para viver bem.':'É um desejo: é legal ter, mas dá para esperar.')}
+  else if(q.t==='mc'){const b=e.target.closest('[data-c]');if(b)answer(q.opts[+b.dataset.c]===q.ok,q.exp)}
+  else if(q.t==='m2b'){const b=e.target.closest('[data-c]');if(b)answer(b.dataset.c===q.ok,'Primeiro vem: '+q.ok)}});
+function rM2a(q){$('#qp').innerHTML=`<div class="bigtxt">${esc(q.txt)}</div><p class="ask">Quero ou preciso?</p>`;
+  $('#pa').innerHTML=`<div class="choice"><button class="q" data-c="Q">💭 Quero<br><span class="small">é um desejo</span></button><button class="p" data-c="P">✅ Preciso<br><span class="small">é uma necessidade</span></button></div>`}
+function rM2b(q){$('#qp').innerHTML=`<p class="ask">O dinheiro só dá para um. O que vem primeiro?</p>`;
+  $('#pa').innerHTML=`<div class="choice"><button data-c="${esc(q.a)}">${esc(q.a)}</button><button data-c="${esc(q.b)}">${esc(q.b)}</button></div>`}
+function rMC(q){$('#qp').innerHTML=`<div class="qh">${q.head}</div><div class="qt">${esc(q.txt)}</div>`;
+  $('#pa').innerHTML=`<div class="choice${q.opts.length===2?'':' many'}">${q.opts.map((o,i)=>`<button data-c="${i}">${esc(o)}</button>`).join('')}</div>`}
+const RENDER={m1:rM1,m2a:rM2a,m2b:rM2b,mc:rMC};
+
+/* ===== ranking ===== */
+let RKT='geral';
+function ranking(){const a=me();const staff=U.tipo!=='aluno';
+  const opts=staff?['geral',...turmaList()]:['geral','turma'];if(!opts.includes(RKT))RKT='geral';
+  let L=alunos();const ft=RKT==='turma'?a.turma:RKT;if(RKT!=='geral')L=L.filter(x=>x.turma===ft);
+  L.sort((x,y)=>y.total-x.total);
+  $('#rankbody').innerHTML=`<h2 class="sec" style="margin-top:4px">🏆 Ranking</h2>
+  ${staff?`<select id="rksel">${opts.map(o=>`<option value="${esc(o)}" ${o===RKT?'selected':''}>${o==='geral'?'Geral (todas as turmas)':'Turma '+esc(o)}</option>`).join('')}</select>`:`<div class="tabs" id="rktabs"><button data-r="geral" class="${RKT==='geral'?'on':''}">Geral</button><button data-r="turma" class="${RKT==='turma'?'on':''}">Minha turma</button></div>`}
+  <div class="card">${L.length?L.slice(0,50).map((x,i)=>`<div class="rk ${x===a?'me':''}"><span class="p">${['🥇','🥈','🥉'][i]||i+1}</span>${avHTML(x,'a')}<span class="nm"><b>${esc(x.nick)}</b><small>${x.eq&&x.eq.tit?esc(titOf(x))+' · ':''}${esc(x.turma)} · ${pat(x.total).p[1]}</small></span><span class="v">${x.total}</span></div>`).join(''):'<p class="mut">Ninguém pontuou ainda. Seja o primeiro!</p>'}</div>
+  <p class="foot">${FS?'🟢 Ranking online: todos os jogadores':'Versão de teste: ranking deste aparelho'}</p>`;
+  show('rank')}
+$('#rankbody').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){RKT=b.dataset.r;ranking()}});
+$('#rankbody').addEventListener('change',e=>{if(e.target.id==='rksel'){RKT=e.target.value;ranking()}});
+
+/* ===== medalhas ===== */
+function medalhas(){const a=me();const {p,nx}=pat(a.total);
+  const tro=MODS.filter(x=>x.ok).map(x=>{const s=a.mods[x.id]||{};return`<div class="li"><span>${x.ic} ${x.nome}</span><span>${s.boss?'🥇 Ouro':s.prata&&s.done?'🥈 Prata':s.done?'🥉 Bronze':s.max?'Nível '+s.max+'/5':'—'}</span></div>`}).join('');
+  $('#medbody').innerHTML=`<h2 class="sec" style="margin-top:4px">🎖️ Patente: ${p[1]}</h2>
+  <div class="card"><div>${a.total} pontos${nx?` · faltam ${nx[0]-a.total} para <b>${nx[1]}</b>`:' · patente máxima!'}</div><div class="small mut" style="margin-top:6px">${PAT.map(x=>x[1]).join(' → ')}</div></div>
+  <h2 class="sec">Troféus</h2><div class="card">${tro}<p class="small mut">🥉 conquistou o módulo · 🥈 com até 3 erros · 🥇 venceu o chefão</p></div>
+  <h2 class="sec">Medalhas (${a.medals.length}/${MEDALS.length})</h2>
+  <div class="meds">${MEDALS.map(m=>`<div class="med ${a.medals.includes(m[0])?'':'off'}"><i>${m[1]}</i><b>${m[2]}</b><span>${m[3]}</span></div>`).join('')}</div>
+  <div class="card small mut" style="margin-top:16px">Acertos: ${a.ac} · Erros: ${a.er} · Partidas: ${a.partidas}</div>`;
+  show('medals')}
+
+/* ===== lojinha e Banco do Poupa ===== */
+const SHOP=[
+ ['av_onca','av','🐆','Onça-pintada',150],['av_arara','av','🦜','Arara',150],['av_mico','av','🐒','Mico-leão',150],['av_tart','av','🐢','Tartaruga',150],
+ ['av_unic','av','🦄','Unicórnio',200],['av_robo','av','🤖','Robô',250],['av_et','av','👽','ET',250],['av_dino','av','🦖','Dinossauro',300],
+ ['av_polvo','av','🐙','Polvo',300],['av_sereia','av','🧜🏾‍♀️','Sereia',400],['av_ninja','av','🥷🏿','Ninja',400],['av_gênio','av','🧞‍♂️','Gênio',500],
+ ['av_heroina','av','🦸🏿‍♀️','Super-heroína',500],['av_maga','av','🧙🏿‍♀️','Maga',600],['av_dragao','av','🐲','Dragão',800],['av_rainha','av','👸🏿','Rainha',1000],
+ ['m_bronze','mold','#cd7f32','Moldura bronze',100],['m_prata','mold','#aeb6bf','Moldura prata',300],['m_ouro','mold','#f5c518','Moldura ouro',600],
+ ['m_esmer','mold','#10b981','Moldura esmeralda',800],['m_arco','mold','conic-gradient(#e63946,#f4a261,#ffd60a,#2a9d8f,#457b9d,#7b2cbf,#e63946)','Moldura arco-íris',1200],['m_fogo','mold','conic-gradient(#ff4500,#ffb300,#ff4500,#ffb300,#ff4500)','Moldura de fogo',1500],
+ ['t_poup','tit','Poupador Nato','Título: Poupador Nato',100],['t_troco','tit','Rei do Troco','Título: Rei do Troco',200],['t_golpe','tit','Caçador de Golpes','Título: Caçador de Golpes',300],
+ ['t_juros','tit','Mestre dos Juros','Título: Mestre dos Juros',500],['t_magn','tit','Magnata Mirim','Título: Magnata Mirim',800],['t_lenda','tit','Lenda na Moral','Título: Lenda na Moral',1000]];
+const SHOPM=Object.fromEntries(SHOP.map(x=>[x[0],x]));
+const titOf=a=>a.eq&&SHOPM[a.eq.tit]?SHOPM[a.eq.tit][2]:'';
+function avHTML(a,cls){const m=a.eq&&SHOPM[a.eq.mold];return`<span class="fr${m?' on':''}" style="${m?'--fr:'+m[2]:''}"><span class="${cls}">${a.av}</span></span>`}
+function bancoRende(a){const b=a.banco;if(!b||!b.s){if(b)b.last=today();return}const d=Math.min(30,daysSince(b.last));if(d<=0)return;
+  const novo=Math.floor(b.s*Math.pow(1.01,d)),j=novo-b.s;b.last=today();if(j>0){b.s=novo;b.j+=j;toast(`🏦 Banco do Poupa: seu dinheiro rendeu +${j}`);if(b.j>=100)medal(a,'juros100')}save()}
+let LJ='av';
+function loja(){const a=me();bancoRende(a);const b=a.banco;
+  const cats=[['av','Avatares'],['mold','Molduras'],['tit','Títulos']];
+  const items=SHOP.filter(x=>x[1]===LJ);
+  const eqd=x=>x[1]==='av'?a.av===x[2]:a.eq[x[1]]===x[0];
+  $('#lojabody').innerHTML=`<h2 class="sec" style="margin-top:4px">🛍️ Lojinha do Poupa</h2>
+  <div class="card row" style="justify-content:space-between"><div>${avHTML(a,'lav')}</div><div style="text-align:right"><b style="font-size:26px;font-family:'Baloo 2'">${a.moral}</b><div class="small mut">Moralzinhas para gastar</div></div></div>
+  <div class="card bank"><b>🏦 Banco do Poupa</b><div class="small">Guarde Moralzinhas aqui e elas rendem <b>1% ao dia</b>, com juros compostos.</div>
+   <div class="row" style="margin:10px 0"><div><span class="mut small">Guardado</span><br><b style="font-size:24px;font-family:'Baloo 2'">${b.s}</b></div><div><span class="mut small">Juros ganhos</span><br><b style="font-size:24px;font-family:'Baloo 2'">${b.j}</b></div></div>
+   <div class="row"><button class="btn" data-b="50">Guardar 50</button><button class="btn" data-b="all">Guardar tudo</button><button class="btn ghost" data-b="out">Sacar tudo</button></div>
+   <p class="small mut" style="margin:8px 0 0">Os juros contam só depois de um dia inteiro guardado. Só a sua sequência de até 30 dias rende de uma vez.</p></div>
+  <div class="tabs" id="ljtabs">${cats.map(c=>`<button data-l="${c[0]}" class="${c[0]===LJ?'on':''}">${c[1]}</button>`).join('')}</div>
+  <div class="shop">${items.map(x=>{const own=a.inv.includes(x[0]),on=eqd(x);
+    const look=x[1]==='av'?`<span class="sic">${x[2]}</span>`:x[1]==='mold'?`<span class="fr on" style="--fr:${x[2]}"><span class="sav">${a.av}</span></span>`:`<span class="stit">${esc(x[2])}</span>`;
+    return`<button class="sitem${on?' eq':''}" data-s="${x[0]}">${look}<b>${esc(x[1]==='tit'?x[2]:x[3])}</b><span class="small">${on?'✅ Usando':own?'Toque para usar':'🪙 '+x[4]}</span></button>`}).join('')}</div>
+  ${LJ!=='av'?`<button class="btn ghost" data-s="none_${LJ}" style="width:100%;margin-top:12px">Tirar ${LJ==='mold'?'moldura':'título'}</button>`:''}
+  <p class="foot">Pense antes de comprar: é um desejo ou uma necessidade? 😉</p>`;
+  show('loja')}
+$('#lojabody').addEventListener('click',e=>{const a=me();
+  const t=e.target.closest('[data-l]');if(t){LJ=t.dataset.l;return loja()}
+  const bb=e.target.closest('[data-b]');if(bb){const b=a.banco,v=bb.dataset.b;
+    if(v==='out'){if(!b.s)return toast('Não há nada guardado.');a.moral+=b.s;toast(`Sacou ${b.s} Moralzinhas`);b.s=0}
+    else{const q=v==='all'?a.moral:Math.min(50,a.moral);if(q<=0)return toast('Você não tem Moralzinhas para guardar.');
+      if(!b.s)b.last=today();a.moral-=q;b.s+=q;medal(a,'banco1');toast(`Guardou ${q} no Banco do Poupa`)}
+    save();return loja()}
+  const s=e.target.closest('[data-s]');if(!s)return;const id=s.dataset.s;
+  if(id.startsWith('none_')){delete a.eq[id.slice(5)];save();return loja()}
+  const x=SHOPM[id];
+  const use=()=>{if(x[1]==='av')a.av=x[2];else a.eq[x[1]]=x[0];save();loja()};
+  if(a.inv.includes(id))return use();
+  if(a.moral<x[4])return modal(`<div class="big">🐷</div><h2>Faltam ${x[4]-a.moral}</h2><p>Você tem ${a.moral} Moralzinhas e ${esc(x[3])} custa ${x[4]}.</p><p class="small mut">Que tal continuar jogando e guardar até lá? Isso é ter uma meta!</p>`,[['Entendi',()=>{}]]);
+  modal(`<div class="big">${x[1]==='av'?x[2]:'🛍️'}</div><h2>Comprar?</h2><p><b>${esc(x[3])}</b> por <b>${x[4]}</b> Moralzinhas.</p><p>Você tem ${a.moral} e vai ficar com <b>${a.moral-x[4]}</b>.</p><p class="small mut">É um desejo ou uma necessidade? Seus pontos do ranking não diminuem.</p>`,
+    [['Comprar',()=>{a.moral-=x[4];a.inv.push(id);medal(a,'compra1');if(a.inv.length>=5)medal(a,'colecao');toast('🛍️ Comprado!');use()}],['Agora não',()=>{}]])});
+
+/* ===== painel do professor e do adm ===== */
+let PT='turmas',RT=null;
+function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professores']]:[]).concat([['turmas','Turmas'],['tarefas','Tarefas'],['rel','Relatórios']]);
+  if(!tabs.some(t=>t[0]===PT))PT=tabs[0][0];let h='';
+  if(PT==='profs'){h=`<div class="card"><label for="np">Cadastrar professor</label><div class="row"><input id="np" maxlength="20" placeholder="Ex.: AnaP"><button class="btn" data-a="addp" style="flex:none">Cadastrar</button></div>
+    <div style="margin-top:10px">${DB.profs.length?DB.profs.map((p,i)=>`<div class="li"><span>👩‍🏫 ${esc(p)}</span><button class="btn ghost" data-a="delp" data-i="${i}">Remover</button></div>`).join(''):'<p class="mut">Nenhum professor cadastrado.</p>'}</div></div>`}
+  if(PT==='turmas'){h=`<div class="card"><label for="nt">Criar turma</label><div class="row"><input id="nt" maxlength="20" placeholder="Ex.: 6A"><button class="btn" data-a="addt" style="flex:none">Criar</button></div>
+    <div style="margin-top:10px"><div class="li"><span>CONVIDADO <span class="small mut">(fixa)</span></span><span class="small">${alunos().filter(x=>x.turma==='CONVIDADO').length} alunos</span></div>${DB.turmas.slice().sort((x,y)=>x.nome.localeCompare(y.nome,'pt')).map(t=>`<div class="li"><span>${esc(t.nome)} <span class="small mut">· ${esc(t.prof)} · ${alunos().filter(x=>x.turma===t.nome).length} alunos</span></span>${adm||t.prof===U.nome?`<button class="btn ghost" data-a="delt" data-n="${esc(t.nome)}">Excluir</button>`:''}</div>`).join('')}</div></div>`}
+  if(PT==='tarefas'){const ok=MODS.filter(x=>x.ok);h=`<div class="card"><b>Nova tarefa de casa</b>
+    <label for="tt">Turma</label><select id="tt">${turmaList().map(t=>`<option>${esc(t)}</option>`).join('')}</select>
+    <label for="tm">Módulo</label><select id="tm">${ok.map(x=>`<option value="${x.id}">${x.nome}</option>`).join('')}</select>
+    <div class="row"><div><label for="tn">Chegar ao nível</label><select id="tn">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></div><div><label for="tp">Prazo</label><input id="tp" type="date" value="${(()=>{const d=new Date();d.setDate(d.getDate()+7);return ds(d)})()}"></div></div>
+    <button class="btn" data-a="addk" style="width:100%;margin-top:12px">Criar tarefa</button></div>
+    <div class="card"><b>Tarefas criadas</b>${DB.tarefas.length?DB.tarefas.slice().reverse().map(t=>{const al=alunos().filter(x=>x.turma===t.turma),tot=al.length,fz=al.filter(x=>feito(t,x)).length;return`<div class="li"><span>${esc(t.turma)} · ${MODMAP[t.mod].nome} · nível ${t.nivel}<br><span class="small mut">até ${fdate(t.prazo)} · ${fz}/${tot} concluíram · por ${esc(t.autor)}</span></span>${adm||t.autor===U.nome?`<button class="btn ghost" data-a="delk" data-id="${t.id}">Excluir</button>`:''}</div>`}).join(''):'<p class="mut">Nenhuma tarefa ainda.</p>'}</div>`}
+  if(PT==='rel'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>y.total-x.total);
+    const tk=DB.tarefas.filter(t=>t.turma===RT);
+    h=`<label for="rt">Turma</label><select id="rt">${ts.map(t=>`<option ${t===RT?'selected':''}>${esc(t)}</option>`).join('')}</select>
+    <div class="card scroll"><table class="stack"><thead><tr><th>Aluno</th><th>Pontos</th><th>Módulos</th><th>Chefões</th><th>Acertos</th><th>Último acesso</th><th>Tarefas</th></tr></thead><tbody>
+    ${L.length?L.map(x=>{const sd=daysSince(x.ult);const tot=x.ac+x.er;const mm=id=>{const s=x.mods[id];return !s?'—':s.boss?'🥇':s.done?(s.prata?'🥈':'🥉'):'Nível '+s.max};
+      return`<tr><td><b>${x.av} ${esc(x.nick)}</b><br><span class="small mut">${TRILHAS[x.trilha].nome}</span></td><td>${x.total}</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].done).length}/15</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].boss).length}</td><td>${tot?Math.round(x.ac/tot*100)+'% de '+tot:'—'}</td><td class="${sd>=5?'warn':''}">${sd===0?'Hoje':sd+' dias'}${sd>=5?' ⚠️':''}</td><td>${tk.filter(t=>feito(t,x)).length}/${tk.length}</td></tr>`}).join(''):'<tr><td colspan="7" class="mut">Nenhum aluno nesta turma ainda.</td></tr>'}
+    </tbody></table></div><p class="small mut">⚠️ marca quem está há 5 dias ou mais sem jogar.</p>`}
+  $('#painelbody').innerHTML=`<h2 class="sec" style="margin-top:4px">🧑‍🏫 Painel ${adm?'do administrador':'do professor'}</h2>
+    <div class="tabs" id="ptabs">${tabs.map(t=>`<button data-p="${t[0]}" class="${t[0]===PT?'on':''}">${t[1]}</button>`).join('')}</div>${h}
+    <p class="foot">${FS?'🟢 Dados online':'Versão de teste: dados deste aparelho'}</p>`;
+  document.querySelectorAll('#painelbody .stack tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>{const h=r.closest('table').tHead.rows[0].cells[i];if(h&&c.colSpan===1)c.dataset.l=h.textContent}));
+  show('painel')}
+$('#painelbody').addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t){PT=t.dataset.p;return painel()}
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='addp'){const n=$('#np').value.trim();if(!/^[A-Za-zÀ-ÿ]{2,20}$/.test(n))return toast('Use só letras, sem espaço.');
+    if(n.toUpperCase()==='SONI'||DB.profs.some(p=>p.toUpperCase()===n.toUpperCase()))return toast('Esse nome já existe.');DB.profs.push(n);save();toast('Professor cadastrado');painel()}
+  if(a==='delp'){const n=DB.profs[+b.dataset.i];modal(`<h2>Remover ${esc(n)}?</h2><p>Ele não conseguirá mais entrar como professor.</p>`,[['Remover',()=>{DB.profs.splice(+b.dataset.i,1);save();painel()}],['Cancelar',()=>{}]])}
+  if(a==='addt'){const n=$('#nt').value.trim().toUpperCase();if(!/^[A-Z0-9À-Ý ºª-]{1,20}$/.test(n))return toast('Nome de turma inválido.');
+    if(turmaList().includes(n))return toast('Essa turma já existe.');DB.turmas.push({nome:n,prof:U.nome});save();toast('Turma criada');painel()}
+  if(a==='delt'){const n=b.dataset.n;modal(`<h2>Excluir a turma ${esc(n)}?</h2><p>Os alunos dela passam para CONVIDADO.</p>`,[['Excluir',()=>{DB.turmas=DB.turmas.filter(t=>t.nome!==n);alunos().forEach(x=>{if(x.turma===n){x.turma='CONVIDADO';pushAluno(x)}});DB.tarefas=DB.tarefas.filter(t=>t.turma!==n);save();painel()}],['Cancelar',()=>{}]])}
+  if(a==='addk'){const p=$('#tp').value;if(!p||p<today())return toast('Escolha um prazo a partir de hoje.');
+    DB.tarefas.push({id:Date.now(),turma:$('#tt').value,mod:$('#tm').value,nivel:+$('#tn').value,prazo:p,autor:U.nome,feitos:[]});save();toast('Tarefa criada');painel()}
+  if(a==='delk'){DB.tarefas=DB.tarefas.filter(t=>t.id!==+b.dataset.id);save();painel()}});
+$('#painelbody').addEventListener('change',e=>{if(e.target.id==='rt'){RT=e.target.value;painel()}});
+
+/* ===== início do app ===== */
+/* ===== versão online (Firebase) ===== */
+const FBCFG={apiKey:"AIzaSyAyCox7CarDamBXdvwxryzBIUZboN13teQ",authDomain:"dinheiro-na-moral.firebaseapp.com",projectId:"dinheiro-na-moral",storageBucket:"dinheiro-na-moral.firebasestorage.app",messagingSenderId:"201025393364",appId:"1:201025393364:web:fd2577541a1b80db61a141"};
+var FS=null,PT_=null;let lastCfg='',lastTk={},lastA={},RF_=null;
+const cfgJ=()=>JSON.stringify({pin:DB.pin,profs:DB.profs,turmas:DB.turmas});
+function pushAluno(x){if(!FS)return;const k=Object.keys(DB.alunos).find(k=>DB.alunos[k]===x);if(!k)return;const j=JSON.stringify(x);if(lastA[k]===j)return;lastA[k]=j;FS.collection('alunos').doc(k).set(JSON.parse(j)).catch(()=>toast('⚠️ Sem conexão: tentaremos de novo'))}
+function pushAll(){if(!FS)return;
+  const c=cfgJ();if(c!==lastCfg){lastCfg=c;FS.collection('dnm').doc('config').set(JSON.parse(c))}
+  DB.tarefas.forEach(t=>{const j=JSON.stringify(t);if(lastTk[t.id]!==j){lastTk[t.id]=j;FS.collection('tarefas').doc(String(t.id)).set(t)}});
+  Object.keys(lastTk).forEach(id=>{if(!DB.tarefas.some(t=>String(t.id)===id)){delete lastTk[id];FS.collection('tarefas').doc(id).delete()}});
+  if(U&&me())pushAluno(me())}
+function refresh(){clearTimeout(RF_);RF_=setTimeout(()=>{if(!$('#modal').hidden)return;const f=document.activeElement;if(f&&/INPUT|SELECT/.test(f.tagName))return;
+  if(CUR==='rank')ranking();else if(CUR==='painel')painel();else if(CUR==='login')renderLogin()},400)}
+function listen(){
+  FS.collection('alunos').onSnapshot(q=>{q.docChanges().forEach(ch=>{const id=ch.doc.id;if(U&&id===U.key)return;
+    if(ch.type==='removed')delete DB.alunos[id];else{DB.alunos[id]=fixA(ch.doc.data());lastA[id]=JSON.stringify(DB.alunos[id])}});refresh()});
+  FS.collection('dnm').doc('config').onSnapshot(d=>{if(!d.exists||d.metadata.hasPendingWrites)return;const c=d.data();DB.pin=c.pin||null;DB.profs=c.profs||[];DB.turmas=c.turmas||[];lastCfg=cfgJ();refresh()});
+  FS.collection('tarefas').onSnapshot(q=>{if(q.metadata.hasPendingWrites)return;DB.tarefas=[];lastTk={};q.forEach(d=>{const t=d.data();DB.tarefas.push(t);lastTk[d.id]=JSON.stringify(t)});refresh()})}
+function boot(){try{const s=JSON.parse(localStorage.getItem(KEY+'_s'));if(s&&DB.alunos[s.key]&&(s.tipo!=='prof'||DB.profs.includes(s.nome)))U=s}catch(e){}
+  if(U)home();else renderLogin()}
+load();
+if(window.firebase){
+  renderLogin();const bt=$('#enta');bt.disabled=true;bt.textContent='Conectando…';
+  try{firebase.initializeApp(FBCFG);FS=firebase.firestore()}catch(e){FS=null}
+  const to=new Promise((_,r)=>setTimeout(()=>r('tempo'),10000));
+  Promise.race([Promise.all([FS.collection('dnm').doc('config').get(),FS.collection('alunos').get(),FS.collection('tarefas').get()]),to]).then(([c,al,tk])=>{
+    const cd=c.exists?c.data():{};DB.pin=cd.pin||null;DB.profs=cd.profs||[];DB.turmas=cd.turmas||[];lastCfg=cfgJ();
+    DB.alunos={};al.forEach(d=>{DB.alunos[d.id]=fixA(d.data());lastA[d.id]=JSON.stringify(DB.alunos[d.id])});
+    DB.tarefas=[];lastTk={};tk.forEach(d=>{const t=d.data();DB.tarefas.push(t);lastTk[d.id]=JSON.stringify(t)});
+    MEM=DB;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}
+    listen();bt.disabled=false;boot()
+  }).catch(()=>{FS=null;bt.disabled=false;toast('⚠️ Sem conexão com o servidor. Jogando neste aparelho.');boot()})
+}else boot();
+}
+</script>
+</body>
+</html>
