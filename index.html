@@ -873,7 +873,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
     <div class="mt" style="--b:${d.ok?'var(--g)':'var(--gold)'}"><b>🎯 Missão</b><span>${d.ok?'✅ Cumprida!':esc(m.txt)}</span></div>
   </div>
   ${tasks.length?`<div class="card tk"><b>📘 Tarefas da turma</b>${tasks.map(t=>{const ok=feito(t,a);return`<div class="task"><span>${LEIT[t.mod]?modNome(t.mod)+': ler e marcar como lido':modNome(t.mod)+': chegar ao nível '+t.nivel}</span><span class="small">${ok?'✅ Feita':'até '+fdate(t.prazo)}</span></div>`}).join('')}</div>`:''}
-  <p class="tip">🐷 <b>Poupa:</b> ${esc(pick(TIPS))}</p>
+  <p class="tip">🐷 <b>Dica na Moral:</b> ${esc(pick(TIPS))}</p>
   <button class="bibcard" id="bibb">📚 <b>Biblioteca do Poupa</b><span>${Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length}/${Object.keys(LEIT).length} ✅</span></button>
   <h2 class="sec">Módulos</h2>
   <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span><span class="ic">${x.ic}</span><b>${x.nome}</b><span>${x.desc}</span><span class="small">${x.rec==='Todas as trilhas'?'':'Indicado: '+x.rec}</span><span class="tr">${trophy(s)}${s&&s.max&&!s.done?'Nível '+s.max+'/5':''}</span></button>`}).join('')}</div>
