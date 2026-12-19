@@ -211,9 +211,16 @@ body.dal .sw.on{background:#1d4ed8}
 .choice button{min-height:76px;border-radius:18px;border:3px solid var(--line);background:#fff;font-size:20px;font-weight:800;padding:10px}
 .choice .q{border-color:#7b5cd6;color:#4b2fa8}
 .choice .p{border-color:var(--g);color:var(--gd)}
+.choice .d{border-color:#b7791f;color:#8a5a00}
 .flash{position:absolute;inset:0;display:grid;place-items:center;text-align:center;border-radius:24px 24px 0 0;padding:20px;color:#fff;font-weight:800;font-size:20px}
 .flash.ok{background:#0b6e4fee}.flash.no{background:#c1121fee}
 .flash big{font-size:64px;display:block;line-height:1}
+.flash .why{font-size:17px;font-weight:700;margin:10px 0 0;max-width:420px}
+.flash .okb{display:block;margin:18px auto 0;min-width:160px}
+.flash{align-content:center;overflow:auto}
+.typ{display:flex;gap:8px;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.typ input{max-width:200px;font-size:28px;text-align:center;font-family:'Baloo 2',Nunito;font-weight:800}
+.choice.three button{min-height:64px}
 .bossbox{font-size:56px}
 .qh{font-size:44px;line-height:1.1}
 .qt{font-size:20px;font-weight:800;line-height:1.3}
@@ -376,14 +383,15 @@ function genM1(lv,tr){
 
 /* Módulo 2: querer x precisar */
 const M2A=[
- [['🍚 Arroz e feijão','P'],['🎮 Videogame novo','Q'],['🦷 Escova de dente','P'],['🍭 Pirulito gigante','Q'],['💧 Água para beber','P'],['🧸 Mais um brinquedo','Q'],['🧼 Sabonete','P'],['🍔 Lanche no shopping','Q'],['📒 Caderno para a escola','P'],['🎈 Balão colorido','Q'],['🧥 Agasalho no frio','P'],['🃏 Figurinhas','Q'],['💊 Remédio que o médico receitou','P'],['🍬 Pacote de balas','Q']],
- [['👟 Tênis de marca famosa','Q'],['🚌 Ônibus para ir à escola','P'],['📱 Capinha nova (a velha está boa)','Q'],['💡 Conta de luz','P'],['🍕 Pizza toda sexta','Q'],['🥛 Leite do café da manhã','P'],['🎧 Fone sem fio (o seu funciona)','Q'],['🏠 Aluguel da casa','P'],['🧴 Protetor solar no sol forte','P'],['🕶️ Óculos de sol da moda','Q'],['📺 TV maior (a sua funciona)','Q'],['🥦 Verduras da semana','P'],['🎂 Bolo de festa sem ter festa','Q'],['✂️ Material da tarefa escolar','P']],
- [['👟 Tênis novo: o seu rasgou','P'],['👟 Tênis novo: o seu ainda serve','Q'],['📱 Celular novo: o seu funciona','Q'],['👓 Óculos: você não enxerga a lousa','P'],['🚲 Bicicleta: é seu transporte para o trabalho','P'],['🚲 Segunda bicicleta, só para passear','Q'],['🧥 Casaco: você já tem três','Q'],['💻 Notebook: a aula é on-line e você não tem outro','P'],['🍫 Chocolate: você acabou de almoçar','Q'],['🧊 Consertar a geladeira quebrada','P'],['🎮 Skin no jogo: o jogo funciona sem ela','Q'],['🦷 Dentista: dente doendo','P'],['📶 Internet para estudar em casa','P'],['🎟️ Show do cantor favorito','Q']]];
+ [['🍚 Arroz e feijão','P','Comida é necessidade: sem ela não dá para viver.'],['🎮 Videogame novo','Q','É diversão: legal ter, mas dá para viver sem.'],['🦷 Escova de dente','P','Cuidar dos dentes é saúde: necessidade.'],['🍭 Pirulito gigante','Q','Doce é gostoso, mas é desejo.'],['💧 Água para beber','P','Água é a necessidade mais básica de todas.'],['🧸 Mais um brinquedo','Q','Você já tem brinquedos: mais um é desejo.'],['🧼 Sabonete','P','Higiene é saúde: necessidade.'],['🍔 Lanche no shopping','Q','Dá para comer em casa: é desejo.'],['📒 Caderno para a escola','P','Sem caderno fica difícil estudar: necessidade.'],['🎈 Balão colorido','Q','É enfeite: desejo.'],['🧥 Agasalho no frio','P','Proteger do frio é cuidar da saúde: necessidade.'],['🃏 Figurinhas','Q','Colecionar é divertido, mas é desejo.'],['💊 Remédio que o médico receitou','P','Remédio receitado é saúde: necessidade.'],['🍬 Pacote de balas','Q','Bala é guloseima: desejo.']],
+ [['👟 Tênis de marca famosa','Q','Ter tênis é necessidade, mas a marca famosa é desejo.'],['🚌 Ônibus para ir à escola','P','Chegar à escola é necessidade.'],['📱 Capinha nova (a velha está boa)','Q','A velha ainda serve: trocar é desejo.'],['💡 Conta de luz','P','Energia em casa é necessidade básica.'],['🍕 Pizza toda sexta','Q','Comer é necessidade; pizza toda semana é desejo.'],['🥛 Leite do café da manhã','P','Alimento do dia a dia: necessidade.'],['🎧 Fone sem fio (o seu funciona)','Q','O seu funciona: trocar é desejo.'],['🏠 Aluguel da casa','P','Ter onde morar é necessidade.'],['🧴 Protetor solar no sol forte','P','Proteger a pele é saúde: necessidade.'],['🕶️ Óculos de sol da moda','Q','O que é "da moda" é desejo.'],['📺 TV maior (a sua funciona)','Q','A sua funciona: maior é desejo.'],['🥦 Verduras da semana','P','Comer de forma saudável é necessidade.'],['🎂 Bolo de festa sem ter festa','Q','Sem festa, o bolo é desejo.'],['✂️ Material da tarefa escolar','P','Sem o material não dá para fazer a tarefa: necessidade.']],
+ [['👟 Tênis novo: o seu rasgou','P','Sem tênis você não vai à escola: virou necessidade.'],['👟 Tênis novo: o seu ainda serve','Q','O seu ainda serve: o novo é desejo.'],['📱 Celular novo: o seu funciona','Q','O seu funciona: o novo é desejo.'],['👓 Óculos: você não enxerga a lousa','P','Enxergar bem é saúde e estudo: necessidade.'],['🚲 Bicicleta: é seu transporte para o trabalho','P','Sem ela você não chega ao trabalho: necessidade.'],['🚲 Segunda bicicleta, só para passear','Q','Você já tem uma: a segunda é desejo.'],['🧥 Casaco: você já tem três','Q','Três já protegem do frio: o quarto é desejo.'],['💻 Notebook: a aula é on-line e você não tem outro','P','Sem ele você não estuda: necessidade.'],['🍫 Chocolate: você acabou de almoçar','Q','Você já comeu: o chocolate é desejo.'],['🧊 Consertar a geladeira quebrada','P','Guardar a comida é necessidade.'],['🎮 Skin no jogo: o jogo funciona sem ela','Q','O jogo funciona sem ela: desejo.'],['🦷 Dentista: dente doendo','P','Dor é sinal para cuidar da saúde: necessidade.'],['📶 Internet: você estuda on-line','P','Se é para estudar, vira necessidade.'],['🎟️ Show do cantor favorito','Q','É lazer: desejo.'],
+  ['📱 Um celular','D','Depende! Para trabalhar ou estudar, é necessidade. Para trocar por um mais bonito, é desejo.'],['📶 Internet em casa','D','Depende! Para estudar e trabalhar, é necessidade. Só para jogos e vídeos, é desejo.'],['🚗 Um carro','D','Depende! Sem ônibus perto e para trabalhar, é necessidade. Só para passear, é desejo.'],['👕 Roupa nova','D','Depende! Se a sua não serve mais, é necessidade. Se é só porque está na moda, é desejo.'],['🍔 Comer fora de casa','D','Depende! Longe de casa na hora do almoço, é necessidade. Se é só vontade, é desejo.'],['💻 Um computador','D','Depende! Para estudar ou trabalhar, é necessidade. Só para jogar, é desejo.']]];
 const M2B=[
  [['💊 Remédio da vovó','🍦 Sorvete'],['📒 Material escolar','🃏 Figurinhas'],['🍚 Comida do mês','🎮 Jogo novo'],['💡 Conta de luz','👟 Tênis da moda'],['🚌 Passe do ônibus','🍔 Lanche no shopping'],['🧥 Agasalho (está frio)','🕶️ Óculos de sol'],['🦷 Pasta de dente','🍭 Pirulito'],['💧 Conta de água','📺 Assinatura de streaming'],['🧼 Produtos de limpeza','🎈 Decoração de festa'],['🥛 Leite','🥤 Refrigerante'],['📚 Livro pedido na escola','🧸 Brinquedo novo'],['🩹 Curativo para o machucado','🎨 Adesivos']],
  [['🏠 Aluguel','📱 Celular novo parcelado'],['💳 Fatura do cartão','✈️ Viagem de férias'],['🛟 Reserva de emergência','🎮 Console lançamento'],['🚗 Conserto do freio do carro','🔊 Som novo para o carro'],['🧾 Boleto que vence hoje','🛍️ Promoção relâmpago'],['🩺 Consulta médica marcada','💅 Salão de beleza'],['📶 Internet do trabalho','🎬 Cinema 3D'],['🍚 Feira da semana','🍣 Rodízio de japonês'],['🔌 Conta de luz atrasada','🎧 Fone novo'],['📘 Curso que te dá emprego','👕 Camiseta de time'],['💊 Remédio de uso contínuo','🍰 Doceria gourmet'],['🦺 Equipamento de segurança do trabalho','⌚ Relógio da moda']]];
 function genM2(lv){
-  if(lv<=3){const it=pick(M2A[lv-1]);return{t:'m2a',txt:it[0],ans:it[1],key:it[0]}}
+  if(lv<=3){const it=pick(M2A[lv-1]);return{t:'m2a',txt:it[0],ans:it[1],exp:it[2],dep:lv===3,key:it[0]}}
   const p=pick(M2B[lv-4]);const sw=Math.random()<.5;return{t:'m2b',a:sw?p[1]:p[0],b:sw?p[0]:p[1],ok:p[0],key:p[0]}}
 const GEN={m1:genM1,m2:genM2};
 
@@ -395,9 +403,9 @@ function mk(head,txt,right,wrongs,exp){const w=uniq(wrongs).filter(x=>x!==right)
 function bin(head,txt,labels,right,exp){return{t:'mc',head,txt,opts:labels,ok:right,exp,key:txt+'|'+labels.join('|')}}
 function moneyQ(head,txt,c,exp,extra=[]){const st=c>=100000?5000:c>=20000?1000:c>=5000?500:c>=1000?100:c>=200?50:10;
   const cand=shuf([c+st,c-st,c+2*st,c-2*st,Math.round(c*1.5/st)*st,Math.round(c/2/5)*5]);
-  const w=uniq([...extra,...cand].filter(v=>v>0&&v!==c));return mk(head,txt,brl(c),w.slice(0,3).map(brl),exp)}
+  const w=uniq([...extra,...cand].filter(v=>v>0&&v!==c));return{...mk(head,txt,brl(c),w.slice(0,3).map(brl),exp),val:c,vt:'money'}}
 function numQ(head,txt,n,un,exp,extra=[]){const f=v=>v+' '+(v===1?un[0]:un[1]);
-  const w=uniq([...extra,...shuf([n+1,n-1,n+2,n*2,n-2])].filter(v=>v>0&&v!==n));return mk(head,txt,f(n),w.slice(0,3).map(f),exp)}
+  const w=uniq([...extra,...shuf([n+1,n-1,n+2,n*2,n-2])].filter(v=>v>0&&v!==n));return{...mk(head,txt,f(n),w.slice(0,3).map(f),exp),val:n,vt:'num',un}}
 function pctQ(head,txt,p,exp){const w=uniq(shuf([p+5,p-5,p*2,p+10,Math.round(p/2)]).filter(v=>v>0&&v!==p));return mk(head,txt,p+'%',w.slice(0,3).map(v=>v+'%'),exp)}
 const it2=()=>pick(ITENS);
 const nextNote=(v,n=2)=>pick([200,500,1000,2000,5000,10000,20000].filter(x=>x>v).slice(0,n));
@@ -409,7 +417,7 @@ function genM3(lv){const a=it2();let p,pg;
   else if(lv===2){p=rnd(11,45)*100;pg=nextNote(p)}
   else if(lv===3){p=rnd(3,79)*50;pg=nextNote(p)}
   else if(lv===4){p=rnd(20,1900)*5;pg=nextNote(p)}
-  else{const b=it2(),p1=rnd(40,1500)*5,p2=rnd(40,1500)*5;p=p1+p2;pg=nextNote(p);
+  else{let b;do{b=it2()}while(b===a);const p1=rnd(40,1500)*5,p2=rnd(40,1500)*5;p=p1+p2;pg=nextNote(p);
     return moneyQ(a[0]+b[0],`${a[1]} ${brl(p1)} + ${b[1]} ${brl(p2)}. Pagou com ${brl(pg)}. Qual o troco?`,pg-p,`Some: ${brl(p)}. Troco: ${brl(pg)} − ${brl(p)} = ${brl(pg-p)}.`,[pg-p1,pg-p+100])}
   return moneyQ(a[0],`${a[1]} custa ${brl(p)}. Pagou com ${brl(pg)}. Qual o troco?`,pg-p,`${brl(pg)} − ${brl(p)} = ${brl(pg-p)}.`,[pg-p+100,pg-p-10])}
 
@@ -758,58 +766,73 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
 $('#homebody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
   if(!x.ok)return toast('🚧 Esse módulo chega nas próximas etapas!');
   const s=modS(me(),x.id);
-  if(s.bossAvail)return modal(`<div class="big">${x.boss.ic}</div><h2>${x.nome}</h2><p>O chefão <b>${x.boss.nome}</b> está te esperando. 5 desafios, 15 segundos cada.</p>`,[['Enfrentar chefão',()=>startGame(x.id,true)],['Jogar o módulo',()=>startGame(x.id,false)],['Voltar',()=>{}]]);
-  startGame(x.id,false)});
+  modal(`<div class="big">${x.ic}</div><h2>${x.nome}</h2><p class="small mut">${x.desc}</p>${s.bossAvail?`<p>${x.boss.ic} O chefão <b>${x.boss.nome}</b> está te esperando: 5 desafios contra o relógio.</p>`:''}`,
+    [['▶️ Jogar (valendo pontos)',()=>startGame(x.id,false)],['🏋️ Treinar (sem vidas e sem pontos)',()=>modal(`<h2>🏋️ Treino</h2><p>Escolha o nível para treinar:</p>`,[1,2,3,4,5].map(n=>['Nível '+n,()=>startGame(x.id,false,{treino:true,lvl:n})]).concat([['Voltar',()=>{}]]))],
+     ...(s.bossAvail?[['👹 Enfrentar chefão',()=>startGame(x.id,true)]]:[]),['Voltar',()=>{}]])});
 
 /* ===== motor do jogo ===== */
 let G=null;
-function startGame(mid,boss){G={mid,boss,lvl:1,q:0,lives:3,seq:0,ac:0,er:0,lvlErr:0,ganho:0,used:new Set(),lock:false,tm:null};show('game');nextQ()}
+function startGame(mid,boss,op){op=op||{};G={mid,boss,treino:!!op.treino,lvl:op.lvl||1,q:0,lives:3,seq:0,ac:0,er:0,lvlErr:0,ganho:0,used:new Set(),lock:false,tm:null};show('game');nextQ()}
 const adj=p=>{const a=me();ensureCycle(a);return a.cic.done[G.mid]?Math.ceil(p*.1):p};
+/* nível do conteúdo conforme a trilha (módulos 3 a 15) */
+function effLv(mid,lv,tr){if(mid==='m1'||mid==='m2')return lv;const adv=MODMAP[mid].rec!=='Todas as trilhas';
+  if(tr==='moedinha')return(adv?[1,1,2,2,3]:[1,2,3,3,4])[lv-1];if(tr==='investidor')return[2,2,3,4,5][lv-1];return lv}
 function hud(){const x=MODMAP[G.mid];
-  $('#hud').innerHTML=`<button id="quit" aria-label="Sair da partida">✕</button><div class="ht"><b>${x.ic} ${x.nome}</b><span>${G.boss?'Chefão: '+x.boss.nome+' · '+(G.q+1)+'/5':'Nível '+G.lvl+' · pergunta '+(G.q+1)+'/10'}</span></div><div class="lv">${G.boss?'⏱️':'❤️ '+G.lives}</div>`;
+  $('#hud').innerHTML=`<button id="quit" aria-label="Sair da partida">✕</button><div class="ht"><b>${x.ic} ${x.nome}</b><span>${G.boss?'Chefão: '+x.boss.nome+' · '+(G.q+1)+'/5':(G.treino?'🏋️ Treino · ':'')+'Nível '+G.lvl+' · pergunta '+(G.q+1)+'/10'}</span></div><div class="lv">${G.boss?'⏱️':G.treino?'∞':'❤️ '+G.lives}</div>`;
   $('#lbar').innerHTML=[1,2,3,4,5].map(i=>`<i class="${(G.boss||i<=G.lvl)?'on':''}"></i>`).join('');
-  $('#gainl').textContent='+'+G.ganho+' Moralzinhas';$('#tbar').hidden=!G.boss}
+  $('#gainl').textContent=G.treino?'Treino: sem pontos e sem vidas':'+'+G.ganho+' Moralzinhas';$('#tbar').hidden=!G.boss}
 function nextQ(){
   if(!G.boss&&G.q>=10)return levelDone();
   if(G.boss&&G.q>=5)return bossEnd(true);
-  const lv=G.boss?rnd(4,5):G.lvl;let q,n=0;
-  do{q=GEN[G.mid](lv,me().trilha);n++}while(G.used.has(q.key)&&n<60);G.used.add(q.key);G.cur=q;hud();
-  if(G.boss)$('#qp').insertAdjacentHTML('beforeend','');
-  RENDER[q.t](q);
+  const tr=me().trilha,lv=effLv(G.mid,G.boss?rnd(4,5):G.lvl,tr);let q,n=0;
+  do{q=GEN[G.mid](lv,tr);n++}while(G.used.has(q.key)&&n<60);G.used.add(q.key);
+  if(q.val!=null&&lv>=4&&!G.boss)q={...q,t:'typ'};
+  G.cur=q;hud();RENDER[q.t](q);
   if(CFG.voz&&TTS)$('#qp').insertAdjacentHTML('afterbegin','<button class="spk" id="spk" aria-label="Ouvir de novo">🔊</button>');falaQ(q);
-  if(G.boss){$('#qp').insertAdjacentHTML('afterbegin',`<div class="bossbox">${MODMAP[G.mid].boss.ic}</div>`);timer(15)}}
-function timer(s){clearInterval(G.tm);const end=Date.now()+s*1000;const f=$('#tfill');f.style.width='100%';
+  if(G.boss){$('#qp').insertAdjacentHTML('afterbegin',`<div class="bossbox">${MODMAP[G.mid].boss.ic}</div>`);
+    const base={moedinha:25,cofrinho:20,investidor:15}[tr]||20,len=(q.txt||'').length+(q.opts||[]).join('').length;
+    timer(base+Math.max(0,Math.round((len-80)/25))+(CFG.voz?8:0))}}
+function timer(s){clearInterval(G.tm);G.tsec=s;const end=Date.now()+s*1000;const f=$('#tfill');f.style.width='100%';
   G.tm=setInterval(()=>{const l=end-Date.now();f.style.width=Math.max(0,l/(s*10))+'%';if(l<=0){clearInterval(G.tm);answer(false,'Tempo esgotado!')}},100)}
 function answer(ok,exp){
   if(!G||G.lock)return;G.lock=true;clearInterval(G.tm);const a=me(),d=dly(a);
-  if(ok){G.ac++;G.seq++;a.ac++;d.ac++;d.best=Math.max(d.best,G.seq);
-    if(!G.boss){const p=adj(Math.round(10*mult()));gain(a,p);G.ganho+=p}
-    medal(a,'primeira');if(G.seq>=20)medal(a,'seq20');
-    if(!G.boss&&G.seq%20===0){G.lives++;toast('❤️ +1 vida! 20 acertos seguidos')}}
-  else{G.er++;G.lvlErr++;G.seq=0;a.er++;if(!G.boss)G.lives--}
+  if(G.treino){if(ok){G.ac++;G.seq++}else{G.er++;G.seq=0}}
+  else{if(ok){G.ac++;G.seq++;a.ac++;d.ac++;d.best=Math.max(d.best,G.seq);
+      if(!G.boss){const p=adj(Math.round(10*mult()));gain(a,p);G.ganho+=p}
+      medal(a,'primeira');if(G.seq>=20)medal(a,'seq20');
+      if(!G.boss&&G.seq%20===0){G.lives++;toast('❤️ +1 vida! 20 acertos seguidos')}}
+    else{G.er++;G.lvlErr++;G.seq=0;a.er++;if(!G.boss)G.lives--}
+    checkMission(a);save()}
   hud();
-  checkMission(a);save();
-  fala(ok?'Acertou!':'Errou. '+(exp||''));
-  const pa=$('#pa');pa.insertAdjacentHTML('beforeend',`<div class="flash ${ok?'ok':'no'}"><div><big>${ok?'✔':'✘'}</big>${ok?pick(['Na moral!','Mandou bem!','Isso aí!','Certinho!']):esc(exp||'Não foi dessa vez.')}</div></div>`);
-  setTimeout(()=>{if(!G)return;G.lock=false;
-    if(G.boss){if(!ok)return bossEnd(false);G.q++;return nextQ()}
-    if(G.lives<=0)return gameOver();G.q++;nextQ()},ok?750:1900)}
-function levelDone(){const a=me(),s=modS(a,G.mid),d=dly(a),x=MODMAP[G.mid],lv=G.lvl;
+  const why=exp&&exp!=='Tempo esgotado!'?exp:'';
+  fala(ok?'Acertou! '+why:'Errou. '+(exp||''));
+  const pa=$('#pa');
+  if(ok){pa.insertAdjacentHTML('beforeend',`<div class="flash ok"><div><big>✔</big>${pick(['Na moral!','Mandou bem!','Isso aí!','Certinho!'])}${why?`<p class="why">${esc(why)}</p>`:''}</div></div>`);
+    setTimeout(goOn,why?(CFG.voz?3500:2200):800)}
+  else{pa.insertAdjacentHTML('beforeend',`<div class="flash no"><div><big>✘</big>${esc(exp||'Não foi dessa vez.')}<button class="btn gold okb" id="okb">Entendi</button></div></div>`);$('#okb').focus()}}
+function goOn(){if(!G||!G.lock)return;G.lock=false;const ok=G.lastOk!==false;
+  if(G.boss){if(G.wrong)return bossEnd(false);G.q++;return nextQ()}
+  if(!G.treino&&G.lives<=0)return gameOver();G.q++;nextQ()}
+document.addEventListener('click',e=>{if(e.target.id!=='okb'||!G)return;if(G.boss)G.wrong=true;goOn()});
+function levelDone(){const x=MODMAP[G.mid],lv=G.lvl;
+  if(G.treino){const tot=G.ac+G.er,nx=Math.min(5,lv+1);
+    return modal(`<div class="big">🏋️</div><h2>Treino do nível ${lv} concluído</h2><p>Você acertou <b>${G.ac}</b> de ${tot}.</p>${tipHTML()}`,[...(lv<5?[['Treinar o nível '+nx,()=>startGame(G.mid,false,{treino:true,lvl:nx})]]:[]),['Treinar de novo',()=>startGame(G.mid,false,{treino:true,lvl:lv})],['Sair',home]])}
+  const a=me(),s=modS(a,G.mid),d=dly(a);
   const b=adj(Math.round(30*mult()));gain(a,b);G.ganho+=b;d.levels++;if(G.mid==='m2')d.m2++;
   medal(a,'nivel');if(G.lvlErr===0)medal(a,'perfeito');s.max=Math.max(s.max,lv);
   water(a);tasksCheck(a,G.mid,lv);checkMission(a);
   if(lv===5){ensureCycle(a);const rep=!!a.cic.done[G.mid];const bb=rep?Math.ceil(100*mult()*.1):Math.round(100*mult());gain(a,bb);G.ganho+=bb;a.cic.done[G.mid]=true;
     s.done=true;s.bossAvail=true;if(G.er<=3)s.prata=true;medal(a,G.mid);if(MODS.every(x=>a.mods[x.id]&&a.mods[x.id].done))medal(a,'todos');a.partidas++;save();
-    modal(`<div class="big">🏆</div><h2>Módulo conquistado!</h2><p>Você ganhou <b>${G.ganho}</b> Moralzinhas nesta partida.${rep?'<br><span class="small mut">Módulo já conquistado neste ciclo: valeu 10% dos pontos.</span>':''}</p><p><b>${x.boss.ic} ${x.boss.nome}</b> te desafia: 5 perguntas, 15 segundos cada. Errou, perdeu.</p>`,[['Enfrentar chefão',()=>startGame(G.mid,true)],['Agora não',home]])}
+    modal(`<div class="big">🏆</div><h2>Módulo conquistado!</h2><p>Você ganhou <b>${G.ganho}</b> Moralzinhas nesta partida.${rep?'<br><span class="small mut">Módulo já conquistado neste ciclo: valeu 10% dos pontos.</span>':''}</p><p><b>${x.boss.ic} ${x.boss.nome}</b> te desafia: 5 perguntas contra o relógio. Errou, perdeu.</p>`,[['Enfrentar chefão',()=>startGame(G.mid,true)],['Agora não',home]])}
   else{save();modal(`<div class="big">⭐</div><h2>Nível ${lv} concluído!</h2><p>+${b} de bônus. Total na partida: <b>${G.ganho}</b></p>${tipHTML()}`,[['Próximo nível',()=>{G.lvl++;G.q=0;G.lvlErr=0;nextQ()}]])}}
 function gameOver(){const a=me();a.partidas++;save();const mid=G.mid;
-  modal(`<div class="big">💔</div><h2>Fim de jogo</h2><p>Você chegou ao nível ${G.lvl} e ganhou <b>${G.ganho}</b> Moralzinhas.</p>${tipHTML()}`,[['Jogar de novo',()=>startGame(mid,false)],['Início',home]])}
+  modal(`<div class="big">💔</div><h2>Fim de jogo</h2><p>Você chegou ao nível ${G.lvl} e ganhou <b>${G.ganho}</b> Moralzinhas.</p><p class="small mut">Dica: use o <b>Treino</b> para praticar sem perder vidas.</p>${tipHTML()}`,[['Jogar de novo',()=>startGame(mid,false)],['Treinar',()=>startGame(mid,false,{treino:true,lvl:Math.max(1,G.lvl)})],['Início',home]])}
 function bossEnd(win){const a=me(),s=modS(a,G.mid),x=MODMAP[G.mid];s.bossAvail=false;clearInterval(G.tm);
   if(win){const p=Math.round(200*mult());gain(a,p);s.boss=true;medal(a,'boss_'+G.mid);save();
     modal(`<div class="big">🥇</div><h2>Chefão derrotado!</h2><p>Você venceu <b>${x.boss.nome}</b> e ganhou <b>+${p}</b> Moralzinhas e o troféu de ouro.</p>`,[['Início',home]])}
   else{save();modal(`<div class="big">${x.boss.ic}</div><h2>O chefão venceu</h2><p>Conquiste o módulo de novo para ter outra chance contra <b>${x.boss.nome}</b>.</p>`,[['Início',home]])}}
 document.addEventListener('click',e=>{if(e.target.id==='spk'&&G&&G.cur)return falaQ(G.cur);if(e.target.id!=='quit'||!G)return;
-  modal('<h2>Sair da partida?</h2><p>Você mantém as Moralzinhas que já ganhou.</p>',[['Sair',()=>{clearInterval(G.tm);if(G.boss)modS(me(),G.mid).bossAvail=false;save();home()}],['Continuar',()=>{}]])});
+  modal(G.treino?'<h2>Sair do treino?</h2>':'<h2>Sair da partida?</h2><p>Você mantém as Moralzinhas que já ganhou.</p>',[['Sair',()=>{clearInterval(G.tm);if(G.boss)modS(me(),G.mid).bossAvail=false;save();home()}],['Continuar',()=>{}]])});
 
 /* ===== telas das perguntas ===== */
 const moneyBtn=v=>{if(v>=200){const c=NC[v];return`<button class="note" data-v="${v}" style="--c:${c[0]};--c2:${c[1]}" aria-label="Nota de ${v/100} reais"><span class="nv">${v/100}</span><span class="na">${c[2]}</span><span class="nr">REAIS</span><span class="nv2">${v/100}</span></button>`}
@@ -826,16 +849,26 @@ $('#pa').addEventListener('click',e=>{if(!G||G.lock)return;const q=G.cur;if(!q)r
     else if(e.target.id==='clr'){G.pay=[];upPay()}
     else if(e.target.id==='payb'){const tot=G.pay.reduce((s,v)=>s+v,0);
       answer(tot===q.target,tot<q.target?`Faltou ${brl(q.target-tot)}. O certo era ${brl(q.target)}.`:`Passou ${brl(tot-q.target)}. O certo era ${brl(q.target)}.`)}}
-  else if(q.t==='m2a'){const b=e.target.closest('[data-c]');if(b)answer(b.dataset.c===q.ans,q.ans==='P'?'É uma necessidade: faz falta para viver bem.':'É um desejo: é legal ter, mas dá para esperar.')}
+  else if(q.t==='m2a'){const b=e.target.closest('[data-c]');if(b)answer(b.dataset.c===q.ans,q.exp)}
   else if(q.t==='mc'){const b=e.target.closest('[data-c]');if(b)answer(q.opts[+b.dataset.c]===q.ok,q.exp)}
   else if(q.t==='m2b'){const b=e.target.closest('[data-c]');if(b)answer(b.dataset.c===q.ok,'Primeiro vem: '+q.ok)}});
-function rM2a(q){$('#qp').innerHTML=`<div class="bigtxt">${esc(q.txt)}</div><p class="ask">Quero ou preciso?</p>`;
-  $('#pa').innerHTML=`<div class="choice"><button class="q" data-c="Q">💭 Quero<br><span class="small">é um desejo</span></button><button class="p" data-c="P">✅ Preciso<br><span class="small">é uma necessidade</span></button></div>`}
+function rM2a(q){$('#qp').innerHTML=`<div class="bigtxt">${esc(q.txt)}</div><p class="ask">${q.dep?'Quero, preciso ou depende?':'Quero ou preciso?'}</p>`;
+  $('#pa').innerHTML=`<div class="choice${q.dep?' three':''}"><button class="q" data-c="Q">💭 Quero<br><span class="small">é um desejo</span></button><button class="p" data-c="P">✅ Preciso<br><span class="small">é uma necessidade</span></button>${q.dep?'<button class="d" data-c="D">🤷 Depende<br><span class="small">da situação</span></button>':''}</div>`}
 function rM2b(q){$('#qp').innerHTML=`<p class="ask">O dinheiro só dá para um. O que vem primeiro?</p>`;
   $('#pa').innerHTML=`<div class="choice"><button data-c="${esc(q.a)}">${esc(q.a)}</button><button data-c="${esc(q.b)}">${esc(q.b)}</button></div>`}
 function rMC(q){$('#qp').innerHTML=`<div class="qh">${q.head}</div><div class="qt">${esc(q.txt)}</div>`;
   $('#pa').innerHTML=`<div class="choice${q.opts.length===2?'':' many'}">${q.opts.map((o,i)=>`<button data-c="${i}">${esc(o)}</button>`).join('')}</div>`}
-const RENDER={m1:rM1,m2a:rM2a,m2b:rM2b,mc:rMC};
+function rTyp(q){$('#qp').innerHTML=`<div class="qh">${q.head}</div><div class="qt">${esc(q.txt)}</div>`;
+  $('#pa').innerHTML=`<p class="ask" style="text-align:center;margin:0 0 10px">Digite a resposta:</p><div class="typ">${q.vt==='money'?'<span>R$</span>':''}<input id="tin" inputmode="${q.vt==='money'?'decimal':'numeric'}" autocomplete="off" placeholder="${q.vt==='money'?'0,00':'0'}">${q.vt==='num'?`<span>${q.un[1]}</span>`:''}</div><button class="btn gold" id="tok" style="width:100%;margin-top:12px">Confirmar</button>`;
+  setTimeout(()=>{const i=$('#tin');if(i)i.focus()},50)}
+function parseVal(t,vt){t=String(t).replace(/R\$|\s/g,'');if(!t)return NaN;
+  if(vt==='num')return /^\d+$/.test(t)?+t:NaN;
+  if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if((t.match(/\./g)||[]).length>1||/\.\d{3}$/.test(t))t=t.replace(/\./g,'');
+  const v=Number(t);return isFinite(v)?Math.round(v*100):NaN}
+function typSubmit(){const q=G.cur,v=parseVal($('#tin').value,q.vt);if(isNaN(v))return toast(q.vt==='money'?'Digite um valor, como 12,50':'Digite um número');answer(v===q.val,q.exp)}
+document.addEventListener('click',e=>{if(e.target.id==='tok'&&G&&!G.lock&&G.cur&&G.cur.t==='typ')typSubmit()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='tin'&&G&&!G.lock)typSubmit()});
+const RENDER={m1:rM1,m2a:rM2a,m2b:rM2b,mc:rMC,typ:rTyp};
 
 /* ===== ranking ===== */
 let RKT='geral',RKM='ciclo';
@@ -930,8 +963,9 @@ const falaTxt=t=>String(t).replace(/R\$ ?([\d.]+),(\d\d)/g,(m,r,c)=>{r=r.replace
 function fala(t){if(!CFG.voz||!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(falaTxt(t));u.lang='pt-BR';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/pt[-_]BR/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 function falaQ(q){if(!CFG.voz)return;let t='';
   if(q.t==='m1')t=`${q.it[1]} custa ${brl(q.price)}. `+(q.troco?`O cliente pagou com ${brl(q.paid)}. Monte o troco.`:'Pague o valor exato.');
-  else if(q.t==='m2a')t=`${q.txt}. Quero ou preciso?`;
+  else if(q.t==='m2a')t=`${q.txt}. ${q.dep?'Quero, preciso ou depende?':'Quero ou preciso?'}`;
   else if(q.t==='m2b')t=`O dinheiro só dá para um. O que vem primeiro? ${q.a}, ou ${q.b}?`;
+  else if(q.t==='typ')t=`${q.txt}. Digite a resposta.`;
   else t=`${q.txt}. `+q.opts.map((o,i)=>`Opção ${i+1}: ${o}.`).join(' ');
   if(G&&G.boss)t='Chefão! '+t;fala(t)}
 function ajustesHTML(){return`<div class="card"><b>⚙️ Acessibilidade</b>
