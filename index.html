@@ -1297,7 +1297,7 @@ function presCap(){const b=bcInfo();
 const modNome=id=>MODMAP[id]?MODMAP[id].nome:LEIT[id]?'📚 Leitura: '+LEIT[id].titulo:id;
 const modIc=id=>MODMAP[id]?MODMAP[id].ic:LEIT[id]?LEIT[id].ic:'';
 function biblioteca(){const a=me();a.lidos=a.lidos||{};
-  $('#leitbody').innerHTML=`<div class="lhead"><button class="btn ghost" data-lb="inicio">← Início</button></div><h2 class="sec" style="margin-top:12px">📚 Biblioteca do Poupa</h2><p class="mut small">Leituras rápidas. Não valem pontos, mas valem medalha!</p>
+  $('#leitbody').innerHTML=`<div class="lhead"><button class="btn ghost" data-lb="inicio">← Início</button></div><h2 class="sec" style="margin-top:12px">📚 Biblioteca do Poupa</h2><p class="mut small">Leia para ganhar medalhas!</p>
   ${Object.entries(LEIT).map(([id,l],n)=>`<button class="card bitem" data-lt="${id}"><span class="bic">${l.ic}</span><span><b>${n+1}) ${l.titulo}</b><br><span class="small mut">${l.resumo}</span><br><span class="small">${a.lidos[id]?'✅ Lido em '+fdate(a.lidos[id]):'📖 '+l.cap.length+' telas · cerca de 5 minutos'}</span></span></button>`).join('')}`;
   show('leit')}
 let LT_=null;
