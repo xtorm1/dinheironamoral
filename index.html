@@ -221,6 +221,9 @@ body.dal .sw.on{background:#1d4ed8}
 .typ{display:flex;gap:8px;align-items:center;justify-content:center;font-size:24px;font-weight:800}
 .typ input{max-width:200px;font-size:28px;text-align:center;font-family:'Baloo 2',Nunito;font-weight:800}
 .choice.three button{min-height:64px}
+.simbar{background:#eef6f1;border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.5;margin-bottom:6px}
+.hab .eb{margin:8px 0 6px}
+.hab .small{margin-top:2px}
 .bossbox{font-size:56px}
 .qh{font-size:44px;line-height:1.1}
 .qt{font-size:20px;font-weight:800;line-height:1.3}
@@ -648,12 +651,105 @@ const M15B=[['Você recebeu o salário','Pagar as contas e guardar uma parte','G
 ['O aluguel vai subir no mês que vem','Rever o orçamento e cortar gastos','Não pagar','Gastar mais agora'],
 ['O fim do mês está chegando e sobrou pouco','Gastar só com o necessário','Sair para gastar o que sobrou','Pegar emprestado para passear'],
 ['Você quer começar a investir','Primeiro montar a reserva de emergência','Investir o dinheiro do aluguel','Colocar tudo em algo arriscado']];
+/* ===== Aprenda com o Poupa: mini-aula de cada módulo ===== */
+const APR={
+m1:['O Real (R$) é o dinheiro do Brasil. Tem moedas de 5, 10, 25 e 50 centavos e de 1 real, e notas de 2, 5, 10, 20, 50, 100 e 200 reais.','Para pagar R$ 7,50, você pode usar uma nota de 5 reais, duas moedas de 1 real e uma moeda de 50 centavos.','Comece pelas notas maiores e complete com as menores. Assim fica mais fácil chegar ao valor certo.'],
+m2:['Necessidade é o que precisamos para viver bem: comida, moradia, saúde e escola. Desejo é o que queremos, mas dá para esperar.','Comprar tênis porque o seu rasgou é necessidade. Comprar outro só porque está na moda é desejo.','Antes de comprar, pergunte: eu preciso ou eu quero? Às vezes, depende da situação.'],
+m3:['Troco é o dinheiro que volta quando você paga mais do que o preço.','O lanche custa R$ 12,50 e você paga com R$ 20,00. O troco é 20,00 menos 12,50, que dá R$ 7,50.','Faça a conta antes de pagar e sempre confira o troco.'],
+m4:['Dividir o dinheiro em potes ajuda a organizar: um pote para gastar, um para guardar e um para doar.','Mesada de R$ 50. Guardar a metade é R$ 25. Guardar 10% é R$ 5. Guardar 20% é R$ 10.','Para achar 10%, divida por 10. Para achar 20%, calcule 10% e dobre.'],
+m5:['Meta é um objetivo com valor e prazo: o quê, quanto e até quando.','Uma bicicleta de R$ 300. Guardando R$ 25 por semana, leva 300 dividido por 25, que dá 12 semanas.','Se a divisão não der exata, arredonde para cima: na última semana você completa a meta.'],
+m6:['Comprar bem é comparar antes: o preço em lojas diferentes e o preço de cada unidade.','2 sucos por R$ 6 dão R$ 3 cada. 3 sucos por R$ 8 dão menos de R$ 2,70 cada. O pacote de 3 sai mais barato por unidade.','Promoção só é boa se você já ia comprar aquilo.'],
+m7:['Quem vende precisa conhecer três números: o custo (o que gastou), o preço (o que cobra) e o lucro (o que sobra).','Gastou R$ 10 com limão e açúcar e vendeu R$ 25 de limonada. O lucro é 25 menos 10, que dá R$ 15.','Lucro é venda menos custo. Se o custo for maior que a venda, é prejuízo.'],
+m8:['O golpista usa pressa, medo ou prêmio para fazer você mandar dinheiro ou contar seus dados.','"Troquei de número, me faz um Pix urgente!" Antes de mandar, ligue para o número antigo da pessoa e confirme.','Nunca passe senha nem o código que chegou por SMS. O banco não pede isso.'],
+m9:['Juro é como um aluguel do dinheiro. Quem pega emprestado paga juros. Quem guarda pode receber juros.','R$ 100 com 10% de juros viram R$ 110 em um mês. Nos juros compostos, no mês seguinte os 10% são calculados sobre R$ 110.','Antes de parcelar, multiplique a parcela pelo número de vezes e compare com o preço à vista.'],
+m10:['Crédito é dinheiro emprestado: cartão de crédito, cheque especial e empréstimo. Ele precisa ser devolvido, quase sempre com juros.','Pagar só o mínimo da fatura faz o resto virar dívida, com juros altos no mês seguinte.','Pague primeiro a dívida com os juros mais altos e evite fazer uma dívida nova para pagar outra.'],
+m11:['Inflação é quando os preços sobem com o tempo. Com o mesmo dinheiro, você compra menos coisas.','O pão custava R$ 1,00 e passou a custar R$ 1,10. Subiu 10%.','Os aumentos se acumulam: 10% num ano e mais 10% no outro dão 21%, e não 20%.'],
+m12:['Investir é colocar o dinheiro para render. Investimentos com mais risco podem ganhar mais, mas também podem perder.','R$ 1.000 rendendo 1% ao mês rendem R$ 10 no primeiro mês.','Regra do 72: divida 72 pela taxa anual para saber em quantos anos o dinheiro dobra. E desconfie de lucro alto e garantido.'],
+m13:['O Código de Defesa do Consumidor protege quem compra. Os impostos, que já vêm dentro do preço, pagam escolas, hospitais e estradas.','Comprou pela internet e se arrependeu? Você tem 7 dias para desistir da compra.','Peça sempre a nota fiscal. Se a loja não resolver um problema, procure o Procon.'],
+m14:['Quem trabalha recebe um salário e paga as contas da casa: aluguel, mercado, luz, água e transporte.','Salário de R$ 2.000 e contas de R$ 1.700. Sobram R$ 300 no mês.','Monte uma reserva de emergência com 3 a 6 meses dos seus gastos.'],
+m15:['Agora é com você: você cuida do dinheiro de uma casa por um mês, com salário, contas, escolhas e imprevistos.','O pneu furou. Pagar com a reserva de emergência é melhor do que fazer uma dívida com juros.','No fim do mês, a meta é ter pago as contas, ficar sem dívidas e ainda guardar alguma coisa.']};
+const APRT=['O que é','Exemplo','Dica do Poupa'];
+function aula(mid,after,i){i=i||0;const x=MODMAP[mid],t=APR[mid][i];const a=me();if(a){a.apr=a.apr||{};a.apr[mid]=1;save()}
+  modal(`<div class="big">🐷</div><p class="small mut" style="margin:0">${x.ic} ${x.nome} · ${i+1}/3</p><h2>${APRT[i]}</h2><p style="font-size:19px;text-align:left">${esc(t)}</p>`,
+    i<2?[['Próximo',()=>aula(mid,after,i+1)],['Pular',after||(()=>{})]]:[[after?'Começar':'Fechar',after||(()=>{})]]);
+  fala(APRT[i]+'. '+t)}
+
+/* ===== BNCC e temas por nível ===== */
+const BNCC={
+m1:['EF01MA19','EF02MA20','EF03MA24'],m2:['Tema transversal: Educação Financeira (consumo consciente)'],m3:['EF02MA20','EF03MA24'],
+m4:['EF05MA06','EF06MA13'],m5:['Tema transversal: Educação Financeira (planejamento)'],m6:['EF06MA13','EF07MA02'],
+m7:['Tema transversal: Trabalho e Educação Financeira'],m8:['Tema transversal: Educação Financeira (segurança)'],m9:['EF09MA05','EM13MAT303'],
+m10:['EF09MA05','EM13MAT203'],m11:['EF07MA02','EF09MA05','EM13MAT104'],m12:['EF09MA05','EM13MAT303'],
+m13:['EF08MA04','Tema transversal: Educação Fiscal'],m14:['EF08MA04','EM13MAT203'],m15:['EM13MAT203','Tema transversal: Educação Financeira']};
+const LVT={
+m1:['Notas inteiras pequenas','Valores até R$ 30','Moedas de 50 centavos','Centavos','Valores maiores e troco'],
+m2:['Querer ou precisar (fácil)','Querer ou precisar (médio)','Depende do contexto','O que vem primeiro','Prioridades do adulto'],
+m3:['Troco de R$ 10','Troco com notas','Troco com 50 centavos','Troco com centavos','Troco de duas compras'],
+m4:['Metade','10%','20%','Quanto sobra para gastar','Regra 50-30-20 e acumulado'],
+m5:['Semanas até a meta','Semanas até a meta (maior)','Arredondar para cima','Meta com valor já guardado','Quanto guardar por mês'],
+m6:['Menor preço','Preço por unidade','Leve 3, pague 2','Preço por quilo','Desconto em %'],
+m7:['Quanto recebeu','Lucro','Custo por unidade','Preço de venda','Quantos vender para pagar o custo'],
+m8:['Golpe ou seguro','Golpe ou seguro','O que fazer','O que fazer','O que fazer'],
+m9:['Total parcelado','À vista x parcelado','Juros simples','Juros compostos (2 meses)','Juros compostos (3 meses)'],
+m10:['Conceitos de crédito','Conceitos de crédito','Escolhas com dívidas','Pagar só o mínimo','Dívida com juros compostos'],
+m11:['Quanto subiu','Aumento em %','Preço com inflação','Poder de compra','Inflação acumulada'],
+m12:['Conceitos','Conceitos','Rendimento mensal','Juros compostos','Regra do 72'],
+m13:['Direitos do consumidor','Direitos do consumidor','Prazos e impostos','Prazos e impostos','Imposto no preço'],
+m14:['Salário menos aluguel','Orçamento do mês','Reserva de emergência','Porcentagem do salário','Meses até a meta'],
+m15:['Escolhas do mês','Escolhas do mês','Escolhas do mês','Saldo do mês','Reserva de emergência']};
+function stat(a,ok){if(G.treino||!G.curLv)return;a.st=a.st||{};const S=a.st[G.mid]||(a.st[G.mid]={a:[0,0,0,0,0],e:[0,0,0,0,0]});S[ok?'a':'e'][G.curLv-1]++}
+function habHTML(turma){const L=alunos().filter(x=>x.turma===turma);
+  const rows=MODS.map(m=>{let A=0,E=0;const lv=[0,1,2,3,4].map(i=>{let a=0,e=0;L.forEach(x=>{const S=x.st&&x.st[m.id];if(S){a+=S.a[i];e+=S.e[i]}});A+=a;E+=e;return{a,e}});
+    const fracos=L.filter(x=>{const S=x.st&&x.st[m.id];if(!S)return false;const a=S.a.reduce((p,v)=>p+v,0),e=S.e.reduce((p,v)=>p+v,0);return a+e>=5&&a/(a+e)<.6}).map(x=>x.nick);
+    let pior=null;lv.forEach((v,i)=>{const t=v.a+v.e;if(t>=3){const p=v.a/t;if(!pior||p<pior.p)pior={p,i}}});
+    return{m,A,E,p:A+E?A/(A+E):null,pior,fracos}});
+  const com=rows.filter(r=>r.p!=null).sort((x,y)=>x.p-y.p),sem=rows.filter(r=>r.p==null);
+  return`<div class="card"><b>📊 Desempenho por habilidade · Turma ${esc(turma)}</b><p class="small mut" style="margin:4px 0 0">Do pior para o melhor resultado. Treinos não contam.</p></div>
+  ${com.length?com.map(r=>{const pc=Math.round(r.p*100);return`<div class="card hab"><div class="row" style="justify-content:space-between"><b>${r.m.ic} ${r.m.nome}</b><b class="${pc<60?'warn':''}">${pc}%</b></div>
+    <div class="eb"><i style="width:${pc}%;background:${pc<60?'#e63946':pc<80?'#f4a261':'var(--g)'}"></i></div>
+    <div class="small">${r.A+r.E} respostas${r.pior?` · Mais difícil: <b>${esc(LVT[r.m.id][r.pior.i])}</b> (${Math.round(r.pior.p*100)}% de acerto)`:''}</div>
+    ${r.fracos.length?`<div class="small warn">Precisam de reforço: ${r.fracos.map(esc).join(', ')}</div>`:''}
+    <div class="small mut">BNCC: ${BNCC[r.m.id].join(' · ')}</div></div>`}).join(''):'<div class="card"><p class="mut">Ainda não há respostas desta turma.</p></div>'}
+  ${sem.length?`<div class="card small mut">Ainda sem dados: ${sem.map(r=>r.m.nome).join(', ')}.</div>`:''}
+  <p class="small mut">As habilidades da BNCC são uma referência para o planejamento. Confira os textos completos no documento oficial da BNCC.</p>`}
+
+/* ===== Mês na Moral: simulador ===== */
+const EVT=[
+['Chegou a conta de luz: R$ 150.',[['Pagar em dia',-150,0,0],['Atrasar e pagar com multa depois',-165,0,0],['Não pagar',0,0,165]],'Conta paga em dia não tem multa nem juros.'],
+['O pneu da bike furou: R$ 40.',[['Pagar com a reserva de emergência',0,-40,0],['Parcelar no cartão com juros',0,0,48],['Ficar sem bike e gastar com ônibus',-80,0,0]],'Imprevisto é para isso que serve a reserva.'],
+['Promoção de um tênis de R$ 300 de que você não precisa.',[['Deixar passar',0,0,0],['Comprar à vista',-300,0,0],['Comprar parcelado com juros',0,0,330]],'Promoção só vale se você já ia comprar.'],
+['Sobraram R$ 200 este mês.',[['Guardar R$ 200 na reserva',-200,200,0],['Gastar em lanches',-200,0,0],['Emprestar sem combinar a volta',-200,0,0]],'Guardar hoje protege você amanhã.'],
+['Hora do mercado do mês.',[['Fazer lista e comparar preços: R$ 500',-500,0,0],['Ir com fome e sem lista: R$ 650',-650,0,0],['Comprar tudo de marca cara: R$ 750',-750,0,0]],'Lista e comparação economizam dinheiro.'],
+['Os amigos chamam para um passeio de R$ 120.',[['Propor um passeio de R$ 30',-30,0,0],['Ir e pagar no cartão sem ter o dinheiro',0,0,130],['Usar o dinheiro da conta de água',-120,0,0]],'Dá para se divertir gastando menos.'],
+['Remédio receitado de R$ 60.',[['Pagar com a reserva de emergência',0,-60,0],['Pegar um empréstimo',0,0,72],['Pagar no cheque especial',0,0,70]],'Saúde é necessidade, e a reserva cobre o imprevisto.'],
+['Você ganhou R$ 100 de presente.',[['Guardar metade e usar metade',50,50,0],['Gastar tudo hoje',0,0,0],['Fazer uma compra parcelada maior',0,0,200]],'Equilíbrio: aproveitar um pouco e guardar um pouco.'],
+['A fatura do cartão chegou: R$ 400.',[['Pagar o valor total',-400,0,0],['Pagar só o mínimo de R$ 60',-60,0,374],['Não pagar',0,0,480]],'Pagar o total evita os juros do rotativo.'],
+['Lançou um celular novo e o seu funciona.',[['Continuar com o seu',0,0,0],['Comprar em 24 vezes',0,0,2400],['Pegar um empréstimo para comprar',0,0,2600]],'Se o seu funciona, o novo é desejo.'],
+['Transporte do mês: R$ 180.',[['Comprar o passe do mês',-180,0,0],['Ir de aplicativo todo dia: R$ 600',-600,0,0],['Usar o cheque especial',0,0,200]],'O passe é o jeito mais barato de ir trabalhar.'],
+['Assinaturas que você quase não usa: R$ 90.',[['Cancelar as que não usa',0,0,0],['Manter todas',-90,0,0],['Assinar mais uma',-130,0,0]],'Gasto pequeno todo mês vira gasto grande no ano.'],
+['A geladeira quebrou: o conserto custa R$ 250 e uma nova, R$ 2.000.',[['Consertar usando a reserva',0,-250,0],['Comprar uma nova parcelada',0,0,2300],['Comprar uma nova no cheque especial',0,0,2400]],'Consertar costuma sair bem mais barato.'],
+['Você recebeu um bônus de R$ 300.',[['Guardar na reserva',0,300,0],['Gastar tudo numa noite',0,0,0],['Usar como entrada de uma compra parcelada',0,0,500]],'Dinheiro extra é uma chance de ficar mais seguro.'],
+['Delivery toda semana: R$ 200 no mês.',[['Cozinhar mais em casa: R$ 80',-80,0,0],['Manter o delivery',-200,0,0],['Pedir parcelado no cartão',0,0,220]],'Cozinhar em casa economiza muito.'],
+['Propaganda: "fique rico rápido, invista R$ 500".',[['Desconfiar e não investir',0,0,0],['Investir R$ 500',-500,0,0],['Pegar empréstimo para investir',0,0,600]],'Lucro rápido e garantido é sinal de golpe.'],
+['Chegou a conta de água: R$ 80.',[['Pagar em dia',-80,0,0],['Atrasar e pagar com multa',-88,0,0],['Não pagar',0,0,90]],'Em dia, sem multa.'],
+['Aniversário da sua mãe.',[['Presente de R$ 50, dentro do orçamento',-50,0,0],['Presente de R$ 300 no cartão',0,0,320],['Usar R$ 300 do dinheiro do mercado',-300,0,0]],'Carinho não precisa custar caro.'],
+['Um vendedor oferece um seguro que você não entendeu: R$ 70.',[['Pedir explicação e pensar antes',0,0,0],['Assinar na hora',-70,0,0],['Assinar dois',-140,0,0]],'Nunca assine o que você não entendeu.'],
+['Seu irmão pede R$ 200 emprestados.',[['Emprestar só o que não faz falta e combinar a volta',-50,0,0],['Emprestar o dinheiro do aluguel',-200,0,0],['Pegar empréstimo para emprestar',0,0,240]],'Ajudar, sim, mas sem se endividar.']];
+const newSim=lv=>({saldo:1300,res:lv>1?300:100,div:0});
+const simBar=()=>G&&G.sim?`<div class="simbar" id="simbar">💰 Saldo <b>${brl(G.sim.saldo*100)}</b> · 🛟 Reserva <b>${brl(G.sim.res*100)}</b> · 💳 Dívida <b>${brl(G.sim.div*100)}</b></div>`:'';
+function simApply(ef){if(!G||!G.sim||!ef)return;let[ds,dr,dd]=ef;if(dr<0&&G.sim.res+dr<0){ds+=G.sim.res+dr;dr=-G.sim.res}
+  G.sim.saldo+=ds;G.sim.res+=dr;G.sim.div+=dd;const b=$('#simbar');if(b)b.outerHTML=simBar()}
+function simFim(){const s=G.sim;let msg='';if(s.saldo<0){const j=Math.round(-s.saldo*1.1);s.div+=j;msg=`<br><span class="warn">O saldo ficou negativo e virou ${brl(j*100)} de dívida no cheque especial.</span>`;s.saldo=0}
+  const bom=s.div===0;return{bom,html:`<div class="card" style="text-align:left;margin-top:8px">💰 Saldo final: <b>${brl(s.saldo*100)}</b><br>🛟 Reserva: <b>${brl(s.res*100)}</b><br>💳 Dívidas: <b>${brl(s.div*100)}</b>${msg}<br>${bom?'✅ Mês fechado sem dívidas!':'⚠️ O mês terminou com dívidas. Reveja as escolhas!'}</div>`}}
 function genM15(lv){const h='🎲';
-  if(lv<=3){const q=pick(M15B);return mk(h,q[0]+'. Qual a melhor escolha?',q[1],q.slice(2),'Melhor escolha: '+q[1]+'.')}
-  if(lv===4){const A=rnd(5,10)*10000,M=rnd(3,8)*10000,T=rnd(10,30)*1000,I=rnd(2,30)*1000,S=A+M+T+I+rnd(1,10)*10000;
-    return moneyQ(h,`Salário: ${brl(S)}. Aluguel ${brl(A)}, mercado ${brl(M)}, transporte ${brl(T)} e um imprevisto de ${brl(I)}. Quanto sobra no mês?`,S-A-M-T-I,`Gastos: ${brl(A+M+T+I)}. Sobra ${brl(S-A-M-T-I)}.`,[S-A-M-T])}
-  const s=rnd(2,10)*5000,G=rnd(10,30)*10000,n=Math.ceil(3*G/s);
-  return numQ('🛟',`Sobram ${brl(s)} por mês. Você quer uma reserva de 3 meses de gastos de ${brl(G)}. Quantos meses leva?`,n,MES,`Meta: 3 × ${brl(G)} = ${brl(3*G)}. ÷ ${brl(s)}, para cima = ${n}.`,[Math.ceil(G/s)])}
+  if(lv>=4&&Math.random()<.4){
+    if(lv===4){const A=rnd(5,10)*10000,M=rnd(3,8)*10000,T=rnd(10,30)*1000,I=rnd(2,30)*1000,S=A+M+T+I+rnd(1,10)*10000;
+      return moneyQ(h,`Salário: ${brl(S)}. Aluguel ${brl(A)}, mercado ${brl(M)}, transporte ${brl(T)} e um imprevisto de ${brl(I)}. Quanto sobra no mês?`,S-A-M-T-I,`Gastos: ${brl(A+M+T+I)}. Sobra ${brl(S-A-M-T-I)}.`,[S-A-M-T])}
+    const s=rnd(2,10)*5000,G2=rnd(10,30)*10000,n=Math.ceil(3*G2/s);
+    return numQ('🛟',`Sobram ${brl(s)} por mês. Você quer uma reserva de 3 meses de gastos de ${brl(G2)}. Quantos meses leva?`,n,MES,`Meta: 3 × ${brl(G2)} = ${brl(3*G2)}. ÷ ${brl(s)}, para cima = ${n}.`,[Math.ceil(G2/s)])}
+  if(lv<=2&&Math.random()<.5){const q=pick(M15B);return mk(h,q[0]+'. Qual a melhor escolha?',q[1],q.slice(2),'Melhor escolha: '+q[1]+'.')}
+  const e=pick(EVT),eff={};e[1].forEach(o=>eff[o[0]]=o.slice(1));
+  return{t:'mc',head:h,txt:e[0]+' O que você faz?',opts:shuf(e[1].map(o=>o[0])),ok:e[1][0][0],eff,exp:'Melhor escolha: '+e[1][0][0]+'. '+e[2],key:'ev|'+e[0]}}
 
 Object.assign(GEN,{m3:genM3,m4:genM4,m5:genM5,m6:genM6,m7:genM7,m8:genM8,m9:genM9,m10:genM10,m11:genM11,m12:genM12,m13:genM13,m14:genM14,m15:genM15});
 
@@ -676,7 +772,7 @@ const ptsC=(x,k)=>x.cic&&x.cic.n===k?x.cic.pts:(x.hist&&x.hist[k])||0;
 function podio(L,k){return L.filter(x=>ptsC(x,k)>0).sort((x,y)=>ptsC(y,k)-ptsC(x,k)).slice(0,3)}
 function campMedals(a){if(a.staff)return;const c=cyc(),L=alunos();for(let k=c-1;k>=Math.max(0,c-6);k--){const i=podio(L,k).indexOf(a);if(i>=0)medal(a,'camp'+(i+1))}}
 function gain(a,p){ensureCycle(a);a.cic.pts+=p;a.moral+=p;a.total+=p;if(a.total>=1000)medal(a,'mil')}
-function fixA(a){if(a.total==null)a.total=a.moral;a.inv=a.inv||[];a.eq=a.eq||{};a.banco=a.banco||{s:0,last:today(),j:0};a.tf=a.tf||[];ensureCycle(a);return a}
+function fixA(a){if(a.total==null)a.total=a.moral;a.inv=a.inv||[];a.eq=a.eq||{};a.banco=a.banco||{s:0,last:today(),j:0};a.tf=a.tf||[];a.st=a.st||{};a.apr=a.apr||{};ensureCycle(a);return a}
 function medal(a,id){if(a.medals.includes(id))return;a.medals.push(id);const m=MEDALS.find(x=>x[0]===id);if(m)toast(`🏅 Nova medalha: ${m[2]}`)}
 function checkMission(a){const d=dly(a);if(!d.ok&&missao().t(d)){d.ok=true;gain(a,50);medal(a,'missao');toast('🎯 Missão do dia cumprida! +50')}}
 function water(a){const t=today();if(a.cof.last===t)return;a.cof.days=a.cof.last===yest()?a.cof.days+1:1;a.cof.last=t;
@@ -765,20 +861,23 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   show('home')}
 $('#homebody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
   if(!x.ok)return toast('🚧 Esse módulo chega nas próximas etapas!');
-  const s=modS(me(),x.id);
+  const s=modS(me(),x.id),a=me();const abre=()=>modulo(x,s);
+  if(!(a.apr&&a.apr[x.id]))return aula(x.id,abre);abre()});
+function modulo(x,s){
   modal(`<div class="big">${x.ic}</div><h2>${x.nome}</h2><p class="small mut">${x.desc}</p>${s.bossAvail?`<p>${x.boss.ic} O chefão <b>${x.boss.nome}</b> está te esperando: 5 desafios contra o relógio.</p>`:''}`,
     [['▶️ Jogar (valendo pontos)',()=>startGame(x.id,false)],['🏋️ Treinar (sem vidas e sem pontos)',()=>modal(`<h2>🏋️ Treino</h2><p>Escolha o nível para treinar:</p>`,[1,2,3,4,5].map(n=>['Nível '+n,()=>startGame(x.id,false,{treino:true,lvl:n})]).concat([['Voltar',()=>{}]]))],
-     ...(s.bossAvail?[['👹 Enfrentar chefão',()=>startGame(x.id,true)]]:[]),['Voltar',()=>{}]])});
+     ...(s.bossAvail?[['👹 Enfrentar chefão',()=>startGame(x.id,true)]]:[]),['📖 Aprender com o Poupa',()=>aula(x.id,()=>modulo(x,s))],['Voltar',()=>{}]]);
+  if(U.tipo!=='aluno')$('#modal .mbox h2').insertAdjacentHTML('afterend',`<p class="small mut">BNCC: ${BNCC[x.id].join(' · ')}</p>`)}
 
 /* ===== motor do jogo ===== */
 let G=null;
-function startGame(mid,boss,op){op=op||{};G={mid,boss,treino:!!op.treino,lvl:op.lvl||1,q:0,lives:3,seq:0,ac:0,er:0,lvlErr:0,ganho:0,used:new Set(),lock:false,tm:null};show('game');nextQ()}
+function startGame(mid,boss,op){op=op||{};G={mid,boss,treino:!!op.treino,lvl:op.lvl||1,q:0,lives:3,seq:0,ac:0,er:0,lvlErr:0,ganho:0,used:new Set(),lock:false,tm:null};if(mid==='m15')G.sim=newSim(G.lvl);show('game');nextQ()}
 const adj=p=>{const a=me();ensureCycle(a);return a.cic.done[G.mid]?Math.ceil(p*.1):p};
 /* nível do conteúdo conforme a trilha (módulos 3 a 15) */
 function effLv(mid,lv,tr){if(mid==='m1'||mid==='m2')return lv;const adv=MODMAP[mid].rec!=='Todas as trilhas';
   if(tr==='moedinha')return(adv?[1,1,2,2,3]:[1,2,3,3,4])[lv-1];if(tr==='investidor')return[2,2,3,4,5][lv-1];return lv}
 function hud(){const x=MODMAP[G.mid];
-  $('#hud').innerHTML=`<button id="quit" aria-label="Sair da partida">✕</button><div class="ht"><b>${x.ic} ${x.nome}</b><span>${G.boss?'Chefão: '+x.boss.nome+' · '+(G.q+1)+'/5':(G.treino?'🏋️ Treino · ':'')+'Nível '+G.lvl+' · pergunta '+(G.q+1)+'/10'}</span></div><div class="lv">${G.boss?'⏱️':G.treino?'∞':'❤️ '+G.lives}</div>`;
+  $('#hud').innerHTML=`<button id="quit" aria-label="Sair da partida">✕</button><div class="ht"><b>${x.ic} ${x.nome}</b><span>${G.boss?'Chefão: '+x.boss.nome+' · '+(G.q+1)+'/5':(G.treino?'🏋️ Treino · ':'')+(G.sim?'Mês ':'Nível ')+G.lvl+' · '+(G.sim?'escolha ':'pergunta ')+(G.q+1)+'/10'}</span></div><div class="lv">${G.boss?'⏱️':G.treino?'∞':'❤️ '+G.lives}</div>`;
   $('#lbar').innerHTML=[1,2,3,4,5].map(i=>`<i class="${(G.boss||i<=G.lvl)?'on':''}"></i>`).join('');
   $('#gainl').textContent=G.treino?'Treino: sem pontos e sem vidas':'+'+G.ganho+' Moralzinhas';$('#tbar').hidden=!G.boss}
 function nextQ(){
@@ -787,7 +886,7 @@ function nextQ(){
   const tr=me().trilha,lv=effLv(G.mid,G.boss?rnd(4,5):G.lvl,tr);let q,n=0;
   do{q=GEN[G.mid](lv,tr);n++}while(G.used.has(q.key)&&n<60);G.used.add(q.key);
   if(q.val!=null&&lv>=4&&!G.boss)q={...q,t:'typ'};
-  G.cur=q;hud();RENDER[q.t](q);
+  G.cur=q;G.curLv=lv;hud();RENDER[q.t](q);if(G.sim)$('#qp').insertAdjacentHTML('afterbegin',simBar());
   if(CFG.voz&&TTS)$('#qp').insertAdjacentHTML('afterbegin','<button class="spk" id="spk" aria-label="Ouvir de novo">🔊</button>');falaQ(q);
   if(G.boss){$('#qp').insertAdjacentHTML('afterbegin',`<div class="bossbox">${MODMAP[G.mid].boss.ic}</div>`);
     const base={moedinha:25,cofrinho:20,investidor:15}[tr]||20,len=(q.txt||'').length+(q.opts||[]).join('').length;
@@ -795,7 +894,7 @@ function nextQ(){
 function timer(s){clearInterval(G.tm);G.tsec=s;const end=Date.now()+s*1000;const f=$('#tfill');f.style.width='100%';
   G.tm=setInterval(()=>{const l=end-Date.now();f.style.width=Math.max(0,l/(s*10))+'%';if(l<=0){clearInterval(G.tm);answer(false,'Tempo esgotado!')}},100)}
 function answer(ok,exp){
-  if(!G||G.lock)return;G.lock=true;clearInterval(G.tm);const a=me(),d=dly(a);
+  if(!G||G.lock)return;G.lock=true;clearInterval(G.tm);const a=me(),d=dly(a);stat(a,ok);
   if(G.treino){if(ok){G.ac++;G.seq++}else{G.er++;G.seq=0}}
   else{if(ok){G.ac++;G.seq++;a.ac++;d.ac++;d.best=Math.max(d.best,G.seq);
       if(!G.boss){const p=adj(Math.round(10*mult()));gain(a,p);G.ganho+=p}
@@ -814,17 +913,17 @@ function goOn(){if(!G||!G.lock)return;G.lock=false;const ok=G.lastOk!==false;
   if(G.boss){if(G.wrong)return bossEnd(false);G.q++;return nextQ()}
   if(!G.treino&&G.lives<=0)return gameOver();G.q++;nextQ()}
 document.addEventListener('click',e=>{if(e.target.id!=='okb'||!G)return;if(G.boss)G.wrong=true;goOn()});
-function levelDone(){const x=MODMAP[G.mid],lv=G.lvl;
+function levelDone(){const x=MODMAP[G.mid],lv=G.lvl;const sf=G.sim?simFim():null;
   if(G.treino){const tot=G.ac+G.er,nx=Math.min(5,lv+1);
-    return modal(`<div class="big">🏋️</div><h2>Treino do nível ${lv} concluído</h2><p>Você acertou <b>${G.ac}</b> de ${tot}.</p>${tipHTML()}`,[...(lv<5?[['Treinar o nível '+nx,()=>startGame(G.mid,false,{treino:true,lvl:nx})]]:[]),['Treinar de novo',()=>startGame(G.mid,false,{treino:true,lvl:lv})],['Sair',home]])}
+    return modal(`<div class="big">🏋️</div><h2>Treino do nível ${lv} concluído</h2><p>Você acertou <b>${G.ac}</b> de ${tot}.</p>${sf?sf.html:tipHTML()}`,[...(lv<5?[['Treinar o nível '+nx,()=>startGame(G.mid,false,{treino:true,lvl:nx})]]:[]),['Treinar de novo',()=>startGame(G.mid,false,{treino:true,lvl:lv})],['Sair',home]])}
   const a=me(),s=modS(a,G.mid),d=dly(a);
-  const b=adj(Math.round(30*mult()));gain(a,b);G.ganho+=b;d.levels++;if(G.mid==='m2')d.m2++;
+  const b=adj(Math.round(30*mult()))+(sf&&sf.bom?adj(Math.round(20*mult())):0);gain(a,b);G.ganho+=b;d.levels++;if(G.mid==='m2')d.m2++;
   medal(a,'nivel');if(G.lvlErr===0)medal(a,'perfeito');s.max=Math.max(s.max,lv);
   water(a);tasksCheck(a,G.mid,lv);checkMission(a);
   if(lv===5){ensureCycle(a);const rep=!!a.cic.done[G.mid];const bb=rep?Math.ceil(100*mult()*.1):Math.round(100*mult());gain(a,bb);G.ganho+=bb;a.cic.done[G.mid]=true;
     s.done=true;s.bossAvail=true;if(G.er<=3)s.prata=true;medal(a,G.mid);if(MODS.every(x=>a.mods[x.id]&&a.mods[x.id].done))medal(a,'todos');a.partidas++;save();
-    modal(`<div class="big">🏆</div><h2>Módulo conquistado!</h2><p>Você ganhou <b>${G.ganho}</b> Moralzinhas nesta partida.${rep?'<br><span class="small mut">Módulo já conquistado neste ciclo: valeu 10% dos pontos.</span>':''}</p><p><b>${x.boss.ic} ${x.boss.nome}</b> te desafia: 5 perguntas contra o relógio. Errou, perdeu.</p>`,[['Enfrentar chefão',()=>startGame(G.mid,true)],['Agora não',home]])}
-  else{save();modal(`<div class="big">⭐</div><h2>Nível ${lv} concluído!</h2><p>+${b} de bônus. Total na partida: <b>${G.ganho}</b></p>${tipHTML()}`,[['Próximo nível',()=>{G.lvl++;G.q=0;G.lvlErr=0;nextQ()}]])}}
+    modal(`<div class="big">🏆</div><h2>Módulo conquistado!</h2>${sf?sf.html:''}<p>Você ganhou <b>${G.ganho}</b> Moralzinhas nesta partida.${rep?'<br><span class="small mut">Módulo já conquistado neste ciclo: valeu 10% dos pontos.</span>':''}</p><p><b>${x.boss.ic} ${x.boss.nome}</b> te desafia: 5 perguntas contra o relógio. Errou, perdeu.</p>`,[['Enfrentar chefão',()=>startGame(G.mid,true)],['Agora não',home]])}
+  else{save();modal(`<div class="big">⭐</div><h2>${G.sim?'Mês '+lv+' fechado!':'Nível '+lv+' concluído!'}</h2>${sf?sf.html:''}<p>+${b} de bônus${sf&&sf.bom?' (inclui +'+adj(Math.round(20*mult()))+' por fechar sem dívidas)':''}. Total na partida: <b>${G.ganho}</b></p>${sf?'':tipHTML()}`,[[G.sim?'Próximo mês':'Próximo nível',()=>{G.lvl++;G.q=0;G.lvlErr=0;if(G.sim){G.sim=newSim(G.lvl);G.used=new Set()}nextQ()}]])}}
 function gameOver(){const a=me();a.partidas++;save();const mid=G.mid;
   modal(`<div class="big">💔</div><h2>Fim de jogo</h2><p>Você chegou ao nível ${G.lvl} e ganhou <b>${G.ganho}</b> Moralzinhas.</p><p class="small mut">Dica: use o <b>Treino</b> para praticar sem perder vidas.</p>${tipHTML()}`,[['Jogar de novo',()=>startGame(mid,false)],['Treinar',()=>startGame(mid,false,{treino:true,lvl:Math.max(1,G.lvl)})],['Início',home]])}
 function bossEnd(win){const a=me(),s=modS(a,G.mid),x=MODMAP[G.mid];s.bossAvail=false;clearInterval(G.tm);
@@ -850,7 +949,7 @@ $('#pa').addEventListener('click',e=>{if(!G||G.lock)return;const q=G.cur;if(!q)r
     else if(e.target.id==='payb'){const tot=G.pay.reduce((s,v)=>s+v,0);
       answer(tot===q.target,tot<q.target?`Faltou ${brl(q.target-tot)}. O certo era ${brl(q.target)}.`:`Passou ${brl(tot-q.target)}. O certo era ${brl(q.target)}.`)}}
   else if(q.t==='m2a'){const b=e.target.closest('[data-c]');if(b)answer(b.dataset.c===q.ans,q.exp)}
-  else if(q.t==='mc'){const b=e.target.closest('[data-c]');if(b)answer(q.opts[+b.dataset.c]===q.ok,q.exp)}
+  else if(q.t==='mc'){const b=e.target.closest('[data-c]');if(b){const op=q.opts[+b.dataset.c];if(q.eff)simApply(q.eff[op]);answer(op===q.ok,q.exp)}}
   else if(q.t==='m2b'){const b=e.target.closest('[data-c]');if(b)answer(b.dataset.c===q.ok,'Primeiro vem: '+q.ok)}});
 function rM2a(q){$('#qp').innerHTML=`<div class="bigtxt">${esc(q.txt)}</div><p class="ask">${q.dep?'Quero, preciso ou depende?':'Quero ou preciso?'}</p>`;
   $('#pa').innerHTML=`<div class="choice${q.dep?' three':''}"><button class="q" data-c="Q">💭 Quero<br><span class="small">é um desejo</span></button><button class="p" data-c="P">✅ Preciso<br><span class="small">é uma necessidade</span></button>${q.dep?'<button class="d" data-c="D">🤷 Depende<br><span class="small">da situação</span></button>':''}</div>`}
@@ -997,7 +1096,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#relb'))return;const
 
 /* ===== painel do professor e do adm ===== */
 let PT='turmas',RT=null;
-function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professores']]:[]).concat([['turmas','Turmas'],['tarefas','Tarefas'],['rel','Relatórios'],['rls','Relatos'+(DB.relatos.length?' ('+DB.relatos.length+')':'')]]);
+function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professores']]:[]).concat([['turmas','Turmas'],['tarefas','Tarefas'],['rel','Relatórios'],['hab','Habilidades'],['rls','Relatos'+(DB.relatos.length?' ('+DB.relatos.length+')':'')]]);
   if(!tabs.some(t=>t[0]===PT))PT=tabs[0][0];let h='';
   if(PT==='profs'){h=`<div class="card"><label for="np">Cadastrar professor</label><div class="row"><input id="np" maxlength="20" placeholder="Ex.: AnaP"><button class="btn" data-a="addp" style="flex:none">Cadastrar</button></div>
     <div style="margin-top:10px">${DB.profs.length?DB.profs.map((p,i)=>`<div class="li"><span>👩‍🏫 ${esc(p)}</span><button class="btn ghost" data-a="delp" data-i="${i}">Remover</button></div>`).join(''):'<p class="mut">Nenhum professor cadastrado.</p>'}</div></div>`}
@@ -1010,6 +1109,7 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
     <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input id="tdes" type="checkbox" style="width:24px;min-height:24px"> É o Desafio da semana (vale +50, dura 7 dias)</label>
     <button class="btn" data-a="addk" style="width:100%;margin-top:12px">Criar</button></div>
     <div class="card"><b>Tarefas criadas</b>${DB.tarefas.length?DB.tarefas.slice().reverse().map(t=>{const al=alunos().filter(x=>x.turma===t.turma),tot=al.length,fz=al.filter(x=>feito(t,x)).length;return`<div class="li"><span>${t.des?'🔥 Desafio · ':''}${esc(t.turma)} · ${MODMAP[t.mod].nome} · nível ${t.nivel}<br><span class="small mut">até ${fdate(t.prazo)} · ${fz}/${tot} concluíram · por ${esc(t.autor)}</span></span>${adm||t.autor===U.nome?`<button class="btn ghost" data-a="delk" data-id="${t.id}">Excluir</button>`:''}</div>`}).join(''):'<p class="mut">Nenhuma tarefa ainda.</p>'}</div>`}
+  if(PT==='hab'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];h=`<label for="rt">Turma</label><select id="rt">${ts.map(t=>`<option ${t===RT?'selected':''}>${esc(t)}</option>`).join('')}</select>${habHTML(RT)}`}
   if(PT==='rls'){h=`<div class="card"><b>🚩 Relatos dos alunos</b>${DB.relatos.length?DB.relatos.slice().reverse().map(r=>`<div class="li"><span><b>${esc(r.tipo)}</b> · ${esc(r.nick)} (${esc(r.turma)}) · ${fdate(r.data)}<br>${esc(r.txt)}</span><button class="btn ghost" data-a="delr" data-id="${r.id}">Resolvido</button></div>`).join(''):'<p class="mut">Nenhum relato. 🎉</p>'}</div>`}
   if(PT==='rel'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>y.total-x.total);
     const tk=DB.tarefas.filter(t=>t.turma===RT);
