@@ -807,10 +807,10 @@ const SHOP=[
 const SHOPM=Object.fromEntries(SHOP.map(x=>[x[0],x]));
 const titOf=a=>a.eq&&SHOPM[a.eq.tit]?SHOPM[a.eq.tit][2]:'';
 function avHTML(a,cls){const m=a.eq&&SHOPM[a.eq.mold];return`<span class="fr${m?' on':''}" style="${m?'--fr:'+m[2]:''}"><span class="${cls}">${a.av}</span></span>`}
-function bancoRende(a){const b=a.banco;if(!b||!b.s){if(b)b.last=today();return}const m=Math.floor(daysSince(b.last)/30);if(m<=0)return;
-  const d=pd(b.last);d.setDate(d.getDate()+m*30);b.last=ds(d);
-  const novo=Math.floor(b.s*Math.pow(1.01,Math.min(m,12))),j=novo-b.s;if(j>0){b.s=novo;b.j+=j;toast(`🏦 Banco do Poupa: seu dinheiro rendeu +${j}`);medal(a,'juros100')}save()}
-const proxRende=b=>{if(!b.s)return'';const d=pd(b.last);d.setDate(d.getDate()+30);const f=Math.round((d-pd(today()))/864e5);return f>0?`Próximo rendimento em ${f} ${f>1?'dias':'dia'}.`:''}
+function bancoRende(a){const b=a.banco;if(!b||!b.s){if(b)b.last=today();return}const m=Math.floor(daysSince(b.last)/7);if(m<=0)return;
+  const d=pd(b.last);d.setDate(d.getDate()+m*7);b.last=ds(d);
+  const novo=Math.floor(b.s*Math.pow(1.01,Math.min(m,52))),j=novo-b.s;if(j>0){b.s=novo;b.j+=j;toast(`🏦 Banco do Poupa: seu dinheiro rendeu +${j}`);medal(a,'juros100')}save()}
+const proxRende=b=>{if(!b.s)return'';const d=pd(b.last);d.setDate(d.getDate()+7);const f=Math.round((d-pd(today()))/864e5);return f>0?`Próximo rendimento em ${f} ${f>1?'dias':'dia'}.`:''}
 let LJ='av';
 function loja(){const a=me();bancoRende(a);const b=a.banco;
   const cats=[['av','Avatares'],['mold','Molduras'],['tit','Títulos']];
@@ -818,10 +818,10 @@ function loja(){const a=me();bancoRende(a);const b=a.banco;
   const eqd=x=>x[1]==='av'?a.av===x[2]:a.eq[x[1]]===x[0];
   $('#lojabody').innerHTML=`<h2 class="sec" style="margin-top:4px">🛍️ Lojinha do Poupa</h2>
   <div class="card row" style="justify-content:space-between"><div>${avHTML(a,'lav')}</div><div style="text-align:right"><b style="font-size:26px;font-family:'Baloo 2'">${a.moral}</b><div class="small mut">Moralzinhas para gastar</div></div></div>
-  <div class="card bank"><b>🏦 Banco do Poupa</b><div class="small">Guarde Moralzinhas aqui e elas rendem <b>1% ao mês</b>, com juros compostos.</div>
+  <div class="card bank"><b>🏦 Banco do Poupa</b><div class="small">Guarde Moralzinhas aqui e elas rendem <b>1% por semana</b>, com juros compostos.</div>
    <div class="row" style="margin:10px 0"><div><span class="mut small">Guardado</span><br><b style="font-size:24px;font-family:'Baloo 2'">${b.s}</b></div><div><span class="mut small">Juros ganhos</span><br><b style="font-size:24px;font-family:'Baloo 2'">${b.j}</b></div></div>
    <div class="row"><button class="btn" data-b="50">Guardar 50</button><button class="btn" data-b="all">Guardar tudo</button><button class="btn ghost" data-b="out">Sacar tudo</button></div>
-   <p class="small mut" style="margin:8px 0 0">Os juros entram a cada 30 dias com o dinheiro guardado. ${proxRende(b)}</p></div>
+   <p class="small mut" style="margin:8px 0 0">Os juros entram a cada 7 dias com o dinheiro guardado. ${proxRende(b)}<br>No jogo o Poupa paga 1% por semana. Na vida real, os investimentos seguros rendem bem menos.</p></div>
   <div class="tabs" id="ljtabs">${cats.map(c=>`<button data-l="${c[0]}" class="${c[0]===LJ?'on':''}">${c[1]}</button>`).join('')}</div>
   <div class="shop">${items.map(x=>{const own=a.inv.includes(x[0]),on=eqd(x);
     const look=x[1]==='av'?`<span class="sic">${x[2]}</span>`:x[1]==='mold'?`<span class="fr on" style="--fr:${x[2]}"><span class="sav">${a.av}</span></span>`:`<span class="stit">${esc(x[2])}</span>`;
