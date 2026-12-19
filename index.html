@@ -753,7 +753,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span><span class="ic">${x.ic}</span><b>${x.nome}</b><span>${x.desc}</span><span class="small">${x.rec==='Todas as trilhas'?'':'Indicado: '+x.rec}</span><span class="tr">${trophy(s)}${s&&s.max&&!s.done?'Nível '+s.max+'/5':''}</span></button>`}).join('')}</div>
   ${ajustesHTML()}
   ${U.tipo==='aluno'?'<button class="btn ghost" id="relb" style="width:100%;margin-top:12px">🚩 Relatar um problema ao professor</button>':''}
-  <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.</p>`;
+  <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.<br><a href="privacidade.html" style="color:var(--g)">Política de privacidade</a></p>`;
   show('home')}
 $('#homebody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
   if(!x.ok)return toast('🚧 Esse módulo chega nas próximas etapas!');
