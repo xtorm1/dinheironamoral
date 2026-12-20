@@ -50,6 +50,7 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .bfinal{border:3px solid #e0a800;background:#fffbea}.bfinal.lock{opacity:.75;border-style:dashed}
 #leitbody .qfb{border-bottom:1px solid #e6ecf2;padding:8px 0;line-height:1.35}
 #modal .aviso{background:#fff4e5;border-left:5px solid #e8590c;border-radius:10px;padding:10px;text-align:left;font-size:15px;line-height:1.4;margin:8px 0}
+#modal .qft{height:8px;background:#ffe3e3;border-radius:6px;overflow:hidden;margin:-4px 0 10px}#modal .qft i{display:block;height:100%;width:100%;background:#e8590c;transition:width .1s linear}
 #modal .pbar{background:#e6ecf2;margin:4px 0 10px}
 .tkbox{border:2px solid #cfe3d6;border-radius:12px;padding:8px;max-height:46vh;overflow:auto;background:#fafdfb}
 .tkh{display:flex;justify-content:space-between;align-items:center;margin:6px 0 4px}.tkh .btn{flex:none;min-height:36px;padding:4px 10px;font-size:14px}
@@ -935,7 +936,7 @@ function effLv(mid,lv,tr){if(mid==='m1'||mid==='m2')return lv;const adv=MODMAP[m
 function hud(){const x=MODMAP[G.mid];
   $('#hud').innerHTML=`<button id="quit" aria-label="Sair da partida">✕</button><div class="ht"><b>${x.ic} ${x.nome}</b><span>${G.boss?'Chefão: '+x.boss.nome+' · '+(G.q+1)+'/5':(G.treino?'🏋️ Treino · ':'')+(G.sim?'Mês ':'Nível ')+G.lvl+' · '+(G.sim?'escolha ':'pergunta ')+(G.q+1)+'/10'}</span></div><div class="lv">${G.boss?'⏱️':G.treino?'∞':'❤️ '+G.lives}</div>`;
   $('#lbar').innerHTML=[1,2,3,4,5].map(i=>`<i class="${(G.boss||i<=G.lvl)?'on':''}"></i>`).join('');
-  $('#gainl').textContent=G.treino?'Treino: sem pontos e sem vidas':'+'+G.ganho+' Moralzinhas';$('#tbar').hidden=!G.boss}
+  $('#gainl').textContent=G.treino?'Treino: sem pontos e sem vidas':'+'+G.ganho+' Moralzinhas';$('#tbar').hidden=!!G.treino}
 function nextQ(){
   if(!G.boss&&G.q>=10)return levelDone();
   if(G.boss&&G.q>=5)return bossEnd(true);
@@ -944,10 +945,12 @@ function nextQ(){
   if(q.val!=null&&lv>=4&&!G.boss)q={...q,t:'typ'};
   G.cur=q;G.curLv=lv;hud();RENDER[q.t](q);if(G.sim)$('#qp').insertAdjacentHTML('afterbegin',simBar());
   if(CFG.voz&&TTS)$('#qp').insertAdjacentHTML('afterbegin','<button class="spk" id="spk" aria-label="Ouvir de novo">🔊</button>');falaQ(q);
-  if(G.boss){$('#qp').insertAdjacentHTML('afterbegin',`<div class="bossbox">${MODMAP[G.mid].boss.ic}</div>`);
-    const base={moedinha:25,cofrinho:20,investidor:15}[tr]||20,len=(q.txt||'').length+(q.opts||[]).join('').length;
-    timer(base+Math.max(0,Math.round((len-80)/25))+(CFG.voz?8:0))}}
-function timer(s){clearInterval(G.tm);G.tsec=s;const end=Date.now()+s*1000;const f=$('#tfill');f.style.width='100%';
+  if(G.boss)$('#qp').insertAdjacentHTML('afterbegin',`<div class="bossbox">${MODMAP[G.mid].boss.ic}</div>`);
+  if(!G.treino)timer(Q_SEG)}
+const Q_SEG=15; /* tempo padronizado por pergunta, em segundos, em todos os níveis e no chefão */
+function timerResume(sec){const tot=G.tsec||sec;clearInterval(G.tm);const end=Date.now()+sec*1000;G.tend=end;const f=$('#tfill');
+  G.tm=setInterval(()=>{const l=end-Date.now();f.style.width=Math.max(0,l/(tot*10))+'%';if(l<=0){clearInterval(G.tm);answer(false,'Tempo esgotado!')}},100)}
+function timer(s){clearInterval(G.tm);G.tsec=s;const end=Date.now()+s*1000;G.tend=end;const f=$('#tfill');f.style.width='100%';
   G.tm=setInterval(()=>{const l=end-Date.now();f.style.width=Math.max(0,l/(s*10))+'%';if(l<=0){clearInterval(G.tm);answer(false,'Tempo esgotado!')}},100)}
 function answer(ok,exp){
   if(!G||G.lock)return;G.lock=true;clearInterval(G.tm);const a=me(),d=dly(a);stat(a,ok);
@@ -987,7 +990,8 @@ function bossEnd(win){const a=me(),s=modS(a,G.mid),x=MODMAP[G.mid];s.bossAvail=f
     modal(`<div class="big">🥇</div><h2>Chefão derrotado!</h2><p>Você venceu <b>${x.boss.nome}</b> e ganhou <b>+${p}</b> Moralzinhas e o troféu de ouro.</p>`,[['Início',home]])}
   else{save();modal(`<div class="big">${x.boss.ic}</div><h2>O chefão venceu</h2><p>Conquiste o módulo de novo para ter outra chance contra <b>${x.boss.nome}</b>.</p>`,[['Início',home]])}}
 document.addEventListener('click',e=>{if(e.target.id==='spk'&&G&&G.cur)return falaQ(G.cur);if(e.target.id!=='quit'||!G)return;
-  modal(G.treino?'<h2>Sair do treino?</h2>':'<h2>Sair da partida?</h2><p>Você mantém as Moralzinhas que já ganhou.</p>',[['Sair',()=>{clearInterval(G.tm);if(G.boss)modS(me(),G.mid).bossAvail=false;save();home()}],['Continuar',()=>{}]])});
+  const rest=G.tend&&!G.lock?Math.max(1,(G.tend-Date.now())/1000):0;clearInterval(G.tm);
+  modal(G.treino?'<h2>Sair do treino?</h2>':'<h2>Sair da partida?</h2><p>Você mantém as Moralzinhas que já ganhou.</p>',[['Sair',()=>{clearInterval(G.tm);if(G.boss)modS(me(),G.mid).bossAvail=false;save();home()}],['Continuar',()=>{if(rest&&G&&!G.lock)timerResume(rest)}]])});
 
 /* ===== telas das perguntas ===== */
 const moneyBtn=v=>{if(v>=200){const c=NC[v];return`<button class="note" data-v="${v}" style="--c:${c[0]};--c2:${c[1]}" aria-label="Nota de ${v/100} reais"><span class="nv">${v/100}</span><span class="na">${c[2]}</span><span class="nr">REAIS</span><span class="nv2">${v/100}</span></button>`}
@@ -1592,7 +1596,7 @@ const QFV=[
 /* ids: M1..M40 e V1..V10 */
 const QFI=QFM.map((_,i)=>'M'+(i+1)).concat(QFV.map((_,i)=>'V'+(i+1)));
 const qfGet=id=>{const n=+id.slice(1)-1;if(id[0]==='M'){const q=QFM[n];return{t:q[0],p:q[1],ok:q[2],op:shuf([q[2],...q[3]])}}const q=QFV[n];return{t:q[0],p:q[1],ok:q[2]?'Verdadeiro':'Falso',op:['Verdadeiro','Falso'],vf:1}};
-const QF_N=25,QF_PTS=4,QF_TENT=3;
+const QF_N=25,QF_PTS=4,QF_TENT=3,QF_SEG=15;
 function qfSorteio(){const top=[...new Set(QFM.map(q=>q[0]))];let m=[];
   top.forEach(t=>{const c=QFM.map((q,i)=>i).filter(i=>QFM[i][0]===t);m.push(shuf(c)[0])});
   const resto=shuf(QFM.map((_,i)=>i).filter(i=>!m.includes(i)));m=m.concat(resto.slice(0,20-m.length));
@@ -1605,7 +1609,7 @@ function finalCard(a){if(U.tipo!=='aluno')return`<button class="card bitem bfina
   const st=f?'✅ Feito em '+fdate(f.d)+': '+f.ac+' de '+qfN(f)+(f.ac===1?' acerto':' acertos'):!ok?'🔒 Leia todos os tópicos para liberar ('+n+'/'+N+')':pp?'⚠️ Tentativa '+pp.t+' interrompida. Restam '+(QF_TENT-pp.t)+'.':'⭐ Liberado! Você tem '+QF_TENT+' tentativas.';
   return`<button class="card bitem bfinal${ok?'':' lock'}" data-final="1"><span class="bic">${ok?'🏆':'🔒'}</span><span><b>${N+1}) Desafio Final da Biblioteca</b><br><span class="small mut">${QF_N} perguntas sorteadas sobre todas as leituras. Cada acerto vale ${QF_PTS} pontos no jogo.</span><br><span class="small">${st}</span></span></button>`}
 let QFS=null;
-const QF_AVISO=t=>`<div class="aviso"><b>⚠️ Antes de começar</b><br>• São <b>${QF_N} perguntas sorteadas</b>: 20 de múltipla escolha e 5 de verdadeiro ou falso.<br>• Você tem <b>${QF_TENT} tentativas</b>. Se fechar o app ou a página recarregar antes do fim, a tentativa é perdida: na próxima, as perguntas são sorteadas de novo e as respostas anteriores são apagadas.<br>• Se a ${QF_TENT}ª tentativa for interrompida, valem só as respostas já dadas nela.<br>• Dá para fazer <b>sem internet</b>. As respostas ficam guardadas no aparelho e vão para o professor quando o app for aberto com internet. Até lá, não apague os dados do navegador nem desinstale o app.</div>`;
+const QF_AVISO=t=>`<div class="aviso"><b>⚠️ Antes de começar</b><br>• São <b>${QF_N} perguntas sorteadas</b>: 20 de múltipla escolha e 5 de verdadeiro ou falso.<br>• Você tem <b>${QF_SEG} segundos</b> para responder cada pergunta. Se o tempo acabar, a resposta conta como errada.<br>• Você tem <b>${QF_TENT} tentativas</b>. Se fechar o app ou a página recarregar antes do fim, a tentativa é perdida: na próxima, as perguntas são sorteadas de novo e as respostas anteriores são apagadas.<br>• Se a ${QF_TENT}ª tentativa for interrompida, valem só as respostas já dadas nela.<br>• Dá para fazer <b>sem internet</b>. As respostas ficam guardadas no aparelho e vão para o professor quando o app for aberto com internet. Até lá, não apague os dados do navegador nem desinstale o app.</div>`;
 function finalAbrir(){const a=me();if(U.tipo!=='aluno')return modal(`<div class="big">🔓</div><h2>Desafio Final (${U.tipo==='adm'?'ADM':'professor'})</h2><p>O banco tem <b>${QFM.length} perguntas de múltipla escolha</b> e <b>${QFV.length} de verdadeiro ou falso</b>. Cada aluno recebe ${QF_N}.</p>`,[['Ver todas as perguntas',qfBanco],['Testar o desafio (não registra)',()=>{QFS={adm:1,t:1,ids:qfSorteio(),i:0,r:{}};finalQ()}],['Fechar',()=>{}]]);
   if(U.tipo!=='aluno')return toast('O Desafio Final está disponível apenas para os alunos.');
   if(!FINAL_OK(a))return toast('🔒 Leia todos os tópicos da Biblioteca para liberar o Desafio Final.');
@@ -1616,8 +1620,10 @@ function finalAbrir(){const a=me();if(U.tipo!=='aluno')return modal(`<div class=
 function finalQ(){const a=me(),s=QFS;if(!s)return;
   if(s.i>=s.ids.length)return finalFim();
   const id=s.ids[s.i],q=qfGet(id);
-  modal(`<p class="small mut">Tentativa ${s.t} · Pergunta ${s.i+1} de ${s.ids.length}${q.vf?' · Verdadeiro ou falso?':''}</p><div class="pbar"><i style="width:${Math.round(s.i/s.ids.length*100)}%"></i></div><h2>${esc(q.p)}</h2>`,q.op.map(o=>[o,()=>{const ok=o===q.ok;s.r[id]=ok?'1':'0';
-    if(!s.adm){a.qfp={t:s.t,ids:s.ids,r:s.r,d:today()};save()}toast(ok?(s.adm?'✔ Certo!':'✔ Certo! +'+QF_PTS):'✘ Resposta: '+q.ok);s.i++;setTimeout(finalQ,ok?350:900)}]))}
+  const resp=(o,tempo)=>{clearInterval(s.tm);if(s.done===s.i)return;s.done=s.i;const ok=o===q.ok;s.r[id]=ok?'1':'0';
+    if(!s.adm){a.qfp={t:s.t,ids:s.ids,r:s.r,d:today()};save()}if(tempo){$('#modal').hidden=true;toast('⏱️ Tempo esgotado! Resposta: '+q.ok)}else toast(ok?(s.adm?'✔ Certo!':'✔ Certo! +'+QF_PTS):'✘ Resposta: '+q.ok);s.i++;setTimeout(finalQ,ok?350:900)};
+  modal(`<p class="small mut">Tentativa ${s.t} · Pergunta ${s.i+1} de ${s.ids.length}${q.vf?' · Verdadeiro ou falso?':''}</p><div class="pbar"><i style="width:${Math.round(s.i/s.ids.length*100)}%"></i></div><div class="qft"><i id="qftf"></i></div><h2>${esc(q.p)}</h2>`,q.op.map(o=>[o,()=>resp(o)]));
+  clearInterval(s.tm);const end=Date.now()+QF_SEG*1000;s.tm=setInterval(()=>{const l=end-Date.now(),f=$('#qftf');if(f)f.style.width=Math.max(0,l/(QF_SEG*10))+'%';if(l<=0)resp(null,1)},100)}
 function qfFecha(a,p,inc){const ac=Object.values(p.r).filter(x=>x==='1').length;
   a.qf={v:2,ac,n:QF_N,p:ac*QF_PTS,ids:p.ids,r:p.r,t:p.t,d:p.d||today()};if(inc)a.qf.inc=1;delete a.qfp;gain(a,ac*QF_PTS);medal(a,'final');tasksCheck(a,'QF',5);if(qfMestre(a.qf))medal(a,'final40');save();return ac}
 function finalFim(){const a=me(),s=QFS;QFS=null;if(s.adm){const ac=Object.values(s.r).filter(x=>x==='1').length;return modal(`<div class="big">🔓</div><h2>Teste concluído</h2><p>Acertos: <b>${ac} de ${s.ids.length}</b>.</p><p class="small mut">Modo de teste: nada foi registrado.</p>`,[['Fechar',()=>biblioteca()]])}const ac=qfFecha(a,{t:s.t,ids:s.ids,r:s.r,d:today()});
