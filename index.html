@@ -1206,6 +1206,18 @@ document.addEventListener('click',e=>{if(!e.target.closest('#relb'))return;const
 
 /* ===== Biblioteca do Poupa: leituras ===== */
 const LEIT={
+L_pib:{ic:'🏭',titulo:'PIB: o tamanho da economia',resumo:'O que significam crescimento e recessão.',link:'https://www.ibge.gov.br',ln:'IBGE',
+ cap:[
+ ['🏭','O que é o PIB','O PIB (Produto Interno Bruto) é a soma, em valores monetários, de todos os bens e serviços finais produzidos no país em determinado período. Ele mede o tamanho da economia.','No Brasil, o PIB é calculado pelo IBGE e divulgado trimestralmente.'],
+ ['🌾','O que compõe o PIB','O PIB abrange a agropecuária (soja, carne, café), a indústria (automóveis, vestuário, construção civil) e os serviços (comércio, educação, saúde, transporte). Os serviços representam a maior parte da economia brasileira.','Um corte de cabelo e uma aula particular também são contabilizados: a prestação de serviços também é produção.'],
+ ['📈','O que significa crescimento econômico','Quando o PIB cresce, o país produziu mais do que no período anterior. Em geral, isso se traduz em mais empregos, mais vendas e mais renda.','A imprensa costuma comparar o PIB de um trimestre com o do trimestre anterior ou com o do mesmo trimestre do ano anterior.'],
+ ['📉','O que é recessão','Quando o PIB diminui, a economia se retrai. Se a queda ocorre por dois trimestres consecutivos, muitos economistas a denominam recessão técnica. Em períodos de recessão, as empresas vendem menos e o desemprego tende a aumentar.','Por isso, manter uma reserva de emergência ajuda a enfrentar os períodos de dificuldade.'],
+ ['👥','PIB per capita','O PIB per capita é o PIB dividido pelo número de habitantes e indica quanto se produz, em média, por pessoa. Por ser uma média, porém, não revela como a renda está distribuída entre a população.','Um país pode ter um PIB elevado e, ainda assim, grande desigualdade.'],
+ ['🔗','Para saber mais','O IBGE divulga trimestralmente o PIB do Brasil. Consulte o site oficial do instituto para conhecer os dados mais recentes.','']],
+ fontes:[['IBGE Educa: desvendando o PIB', 'https://educa.ibge.gov.br/jovens/materias-especiais/23170-desvendando-o-pib.html'], ['IBGE Explica: PIB', 'https://www.ibge.gov.br/explica/pib.php']],
+ quiz:[['O que é o PIB?','A soma dos bens e serviços produzidos no país',['O dinheiro depositado nos bancos','O salário do presidente']],
+  ['Quem calcula o PIB no Brasil?','O IBGE',['A Casa da Moeda','O Copom']],
+  ['Como se denomina a queda do PIB por dois trimestres consecutivos?','Recessão técnica',['Inflação','Câmbio']]]},
 L_infl:{ic:'📈',titulo:'Inflação e IPCA',resumo:'Por que os preços sobem e como essa alta é medida.',link:'https://www.ibge.gov.br',ln:'IBGE',
  cap:[
  ['📈','O que é inflação','Inflação é o aumento generalizado e contínuo dos preços. Quando há inflação, a mesma quantia de dinheiro passa a comprar menos bens e serviços: em outras palavras, o dinheiro perde poder de compra.','Quando os preços caem de forma generalizada, ocorre o fenômeno oposto, chamado deflação.'],
@@ -1292,18 +1304,6 @@ L_dolar:{ic:'💵',titulo:'Dólar e câmbio',resumo:'Por que a cotação do dól
  quiz:[['O que é a taxa de câmbio?','Quantos reais são necessários para comprar outra moeda',['O preço da gasolina','A taxa de juros do cartão']],
   ['Quando o dólar sobe, um celular importado tende a...','Ficar mais caro',['Ficar mais barato','Tornar-se gratuito']],
   ['Quem costuma se beneficiar do dólar alto?','Os exportadores, como os produtores de soja',['Quem viaja ao exterior','Quem compra produtos importados']]]},
-L_pib:{ic:'🏭',titulo:'PIB: o tamanho da economia',resumo:'O que significam crescimento e recessão.',link:'https://www.ibge.gov.br',ln:'IBGE',
- cap:[
- ['🏭','O que é o PIB','O PIB (Produto Interno Bruto) é a soma, em valores monetários, de todos os bens e serviços finais produzidos no país em determinado período. Ele mede o tamanho da economia.','No Brasil, o PIB é calculado pelo IBGE e divulgado trimestralmente.'],
- ['🌾','O que compõe o PIB','O PIB abrange a agropecuária (soja, carne, café), a indústria (automóveis, vestuário, construção civil) e os serviços (comércio, educação, saúde, transporte). Os serviços representam a maior parte da economia brasileira.','Um corte de cabelo e uma aula particular também são contabilizados: a prestação de serviços também é produção.'],
- ['📈','O que significa crescimento econômico','Quando o PIB cresce, o país produziu mais do que no período anterior. Em geral, isso se traduz em mais empregos, mais vendas e mais renda.','A imprensa costuma comparar o PIB de um trimestre com o do trimestre anterior ou com o do mesmo trimestre do ano anterior.'],
- ['📉','O que é recessão','Quando o PIB diminui, a economia se retrai. Se a queda ocorre por dois trimestres consecutivos, muitos economistas a denominam recessão técnica. Em períodos de recessão, as empresas vendem menos e o desemprego tende a aumentar.','Por isso, manter uma reserva de emergência ajuda a enfrentar os períodos de dificuldade.'],
- ['👥','PIB per capita','O PIB per capita é o PIB dividido pelo número de habitantes e indica quanto se produz, em média, por pessoa. Por ser uma média, porém, não revela como a renda está distribuída entre a população.','Um país pode ter um PIB elevado e, ainda assim, grande desigualdade.'],
- ['🔗','Para saber mais','O IBGE divulga trimestralmente o PIB do Brasil. Consulte o site oficial do instituto para conhecer os dados mais recentes.','']],
- fontes:[['IBGE Educa: desvendando o PIB', 'https://educa.ibge.gov.br/jovens/materias-especiais/23170-desvendando-o-pib.html'], ['IBGE Explica: PIB', 'https://www.ibge.gov.br/explica/pib.php']],
- quiz:[['O que é o PIB?','A soma dos bens e serviços produzidos no país',['O dinheiro depositado nos bancos','O salário do presidente']],
-  ['Quem calcula o PIB no Brasil?','O IBGE',['A Casa da Moeda','O Copom']],
-  ['Como se denomina a queda do PIB por dois trimestres consecutivos?','Recessão técnica',['Inflação','Câmbio']]]},
 L_bolsa:{ic:'🏢',titulo:'Bolsa de valores',resumo:'O que são ações e por que envolvem risco.',link:'https://www.b3.com.br',ln:'B3',
  cap:[
  ['🏢','O que é a bolsa de valores','A bolsa de valores é o ambiente, hoje eletrônico, em que se compram e vendem frações de empresas, chamadas ações, e outros investimentos. No Brasil, a bolsa denomina-se B3 e tem sede em São Paulo.','Antigamente, os negócios eram fechados aos gritos, no pregão. Hoje, praticamente todas as operações são eletrônicas.'],
@@ -1333,18 +1333,6 @@ L_cripto:{ic:'🪙',titulo:'Criptomoedas',resumo:'As mais conhecidas e os elevad
  quiz:[['Quem garante o valor de uma criptomoeda?','Ninguém: o valor depende do que as pessoas estão dispostas a pagar',['O Banco Central','O governo federal']],
   ['O que ocorreu com o Bitcoin entre outubro de 2025 e junho de 2026?','Perdeu mais da metade do valor',['Dobrou de valor','Manteve o mesmo valor']],
   ['Uma plataforma promete lucro garantido com um "robô" de criptomoedas. O que isso indica?','Um sinal de golpe',['Um investimento seguro','Uma regra do Banco Central']]]},
-L_score:{ic:'🪪',titulo:'Nome limpo e score de crédito',resumo:'Nome negativado, nome limpo e o score.',link:'https://www.bcb.gov.br',ln:'Banco Central do Brasil',
- cap:[
- ['🪪','O que é ter o nome negativado','Quando uma conta não é paga, a empresa credora pode registrar a dívida em cadastros de inadimplentes. É o que se conhece popularmente como "nome sujo" ou nome negativado. Com o nome negativado, torna-se difícil obter crédito, como empréstimos e compras a prazo.','Após a quitação da dívida, o registro deve ser retirado do cadastro.'],
- ['📨','A notificação prévia','Pelo Código de Defesa do Consumidor, a pessoa tem o direito de ser notificada antes da inclusão de seu nome em um cadastro de inadimplentes. Ela também pode consultar as informações registradas a seu respeito e solicitar a correção de eventuais erros.','Por isso, mantenha seu endereço e seus contatos sempre atualizados.'],
- ['✅','O Cadastro Positivo','O Cadastro Positivo, criado pela Lei nº 12.414, de 2011, reúne o histórico de contas pagas em dia. Desde as alterações de 2019, quem possui operações de crédito é incluído automaticamente, sem necessidade de solicitação.','O objetivo é evidenciar também os bons pagadores, e não apenas os inadimplentes.'],
- ['🔢','O que é o score','O score é uma pontuação de crédito, geralmente de 0 a 1.000, calculada a partir do histórico de pagamentos. Ele indica a probabilidade de a pessoa pagar as contas em dia. Bancos e lojas consultam o score para decidir se concedem crédito e com quais juros.','Quanto maior o score, maior costuma ser a facilidade de obter crédito com juros menores.'],
- ['📈','Como preservar o seu nome','Pagar as contas em dia, evitar atrasos, não utilizar todo o limite do cartão e negociar as dívidas contribuem para manter o nome limpo e o score elevado.','Nunca empreste seu nome ou seu CPF para que outra pessoa faça compras ou empréstimos.'],
- ['🔗','Para saber mais','No site do Banco Central do Brasil, está disponível o Registrato, serviço gratuito para consultar empréstimos e dívidas registrados em seu nome nas instituições financeiras.','']],
- fontes:[['Lei do Cadastro Positivo (Lei nº 12.414/2011)','https://planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12414.htm'],['Banco Central: Cadastro Positivo','https://www.bcb.gov.br/nor/relcidfin/docs/art11_cadastro_positivo.pdf'],['Código de Defesa do Consumidor (Lei nº 8.078/1990), art. 43','https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm']],
- quiz:[['O que significa ter o "nome sujo"?','Ter uma dívida registrada em cadastro de inadimplentes',['Ter o nome escrito de forma incorreta','Não ter conta em banco']],
-  ['O que é o score de crédito?','Uma pontuação que indica a probabilidade de pagar em dia',['O saldo da conta','O valor do salário']],
-  ['Antes da negativação do nome, a pessoa deve ser...','Notificada',['Presa','Premiada']]]},
 L_golpes:{ic:'🛡️',titulo:'Golpes e segurança no Pix',resumo:'Como reconhecer e evitar fraudes.',link:'https://www.bcb.gov.br/estabilidadefinanceira/pix',ln:'Pix no Banco Central',
  cap:[
  ['🎣','O que é um golpe','Golpista é quem utiliza artifícios para convencer alguém a transferir dinheiro, revelar uma senha ou acessar um link falso. O Pix, em si, é seguro: os golpes funcionam enganando as pessoas, e não violando o sistema.','Quando o golpista manipula a vítima por meio de mentiras, pressão ou medo, a prática recebe o nome de engenharia social.'],
@@ -1361,6 +1349,18 @@ L_golpes:{ic:'🛡️',titulo:'Golpes e segurança no Pix',resumo:'Como reconhec
   ['Você ouve a voz do seu primo, vinda do número dele, pedindo um Pix urgente. O que fazer?','Desligar, ligar para o número salvo e confirmar a história',['Transferir, pois a voz é dele','Transferir, pois o número é dele']],
   ['O "banco" telefona e pede sua senha para "proteger a conta". O que fazer?','Desligar e contatar o banco pelos canais oficiais',['Informar a senha rapidamente','Enviar a senha por mensagem']],
   ['Você foi vítima de um golpe do Pix. Qual é o primeiro passo?','Avisar o banco imediatamente e pedir a devolução pelo MED',['Aguardar para ver se o dinheiro retorna','Não contar a ninguém']]]},
+L_score:{ic:'🪪',titulo:'Nome limpo e score de crédito',resumo:'Nome negativado, nome limpo e o score.',link:'https://www.bcb.gov.br',ln:'Banco Central do Brasil',
+ cap:[
+ ['🪪','O que é ter o nome negativado','Quando uma conta não é paga, a empresa credora pode registrar a dívida em cadastros de inadimplentes. É o que se conhece popularmente como "nome sujo" ou nome negativado. Com o nome negativado, torna-se difícil obter crédito, como empréstimos e compras a prazo.','Após a quitação da dívida, o registro deve ser retirado do cadastro.'],
+ ['📨','A notificação prévia','Pelo Código de Defesa do Consumidor, a pessoa tem o direito de ser notificada antes da inclusão de seu nome em um cadastro de inadimplentes. Ela também pode consultar as informações registradas a seu respeito e solicitar a correção de eventuais erros.','Por isso, mantenha seu endereço e seus contatos sempre atualizados.'],
+ ['✅','O Cadastro Positivo','O Cadastro Positivo, criado pela Lei nº 12.414, de 2011, reúne o histórico de contas pagas em dia. Desde as alterações de 2019, quem possui operações de crédito é incluído automaticamente, sem necessidade de solicitação.','O objetivo é evidenciar também os bons pagadores, e não apenas os inadimplentes.'],
+ ['🔢','O que é o score','O score é uma pontuação de crédito, geralmente de 0 a 1.000, calculada a partir do histórico de pagamentos. Ele indica a probabilidade de a pessoa pagar as contas em dia. Bancos e lojas consultam o score para decidir se concedem crédito e com quais juros.','Quanto maior o score, maior costuma ser a facilidade de obter crédito com juros menores.'],
+ ['📈','Como preservar o seu nome','Pagar as contas em dia, evitar atrasos, não utilizar todo o limite do cartão e negociar as dívidas contribuem para manter o nome limpo e o score elevado.','Nunca empreste seu nome ou seu CPF para que outra pessoa faça compras ou empréstimos.'],
+ ['🔗','Para saber mais','No site do Banco Central do Brasil, está disponível o Registrato, serviço gratuito para consultar empréstimos e dívidas registrados em seu nome nas instituições financeiras.','']],
+ fontes:[['Lei do Cadastro Positivo (Lei nº 12.414/2011)','https://planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12414.htm'],['Banco Central: Cadastro Positivo','https://www.bcb.gov.br/nor/relcidfin/docs/art11_cadastro_positivo.pdf'],['Código de Defesa do Consumidor (Lei nº 8.078/1990), art. 43','https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm']],
+ quiz:[['O que significa ter o "nome sujo"?','Ter uma dívida registrada em cadastro de inadimplentes',['Ter o nome escrito de forma incorreta','Não ter conta em banco']],
+  ['O que é o score de crédito?','Uma pontuação que indica a probabilidade de pagar em dia',['O saldo da conta','O valor do salário']],
+  ['Antes da negativação do nome, a pessoa deve ser...','Notificada',['Presa','Premiada']]]},
 L_trab:{ic:'💼',titulo:'Carteira de trabalho e direitos',resumo:'Salário, 13º, férias e FGTS.',link:'https://www.gov.br',ln:'gov.br',
  cap:[
  ['📘','A carteira assinada','Quem trabalha com carteira assinada é contratado pelo regime da CLT (Consolidação das Leis do Trabalho). Atualmente, a Carteira de Trabalho é digital, vinculada ao CPF, e pode ser consultada pelo aplicativo ou pelo portal gov.br.','O registro em carteira assegura ao trabalhador os direitos previstos em lei.'],
