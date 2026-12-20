@@ -1091,7 +1091,7 @@ const proxRende=b=>{if(!b.s)return'';const d=pd(b.last);d.setDate(d.getDate()+7)
 let LJ='av';
 function loja(){const a=me();bancoRende(a);const b=a.banco;
   const cats=[['av','Avatares'],['mold','Molduras'],['tit','Títulos']];
-  const items=SHOP.filter(x=>x[1]===LJ);
+  const items=SHOP.filter(x=>x[1]===LJ);if(LJ==='av')items.sort((x,y)=>x[4]-y[4]);
   const eqd=x=>x[1]==='av'?a.av===x[2]:a.eq[x[1]]===x[0];
   $('#lojabody').innerHTML=`<h2 class="sec" style="margin-top:4px">🛍️ Lojinha do Poupa</h2>
   <div class="card row" style="justify-content:space-between"><div>${avHTML(a,'lav')}</div><div style="text-align:right"><b style="font-size:26px;font-family:'Baloo 2'">${a.moral}</b><div class="small mut">Moralzinhas para gastar</div></div></div>
