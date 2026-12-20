@@ -195,9 +195,9 @@ body.dal .sw.on{background:#1d4ed8}
 .mis.ok{border-left-color:var(--g)}
 .sec{font-size:24px;margin:22px 0 8px}
 .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.mod{background:#fff;border:0;border-radius:18px;padding:12px;text-align:left;min-height:130px;display:flex;flex-direction:column;gap:2px;box-shadow:0 3px 0 var(--line)}
+.mod{background:#fff;border:0;border-radius:18px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:0 3px 0 var(--line)}
 .mod .n{font-size:13px;font-weight:800;color:var(--mut)}
-.mod .ic{font-size:34px}
+.mod .mh{display:flex;align-items:center;gap:8px;margin-bottom:2px}.mod .mh .ic{font-size:26px;line-height:1;color:inherit}
 .mod b{font-size:17px;line-height:1.15}
 .mod span{font-size:14px;color:var(--mut)}
 .mod .tr{margin-top:auto;font-size:18px}
@@ -913,7 +913,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   <div class="row2"><button class="bibcard" id="metab" style="background:#fff6d6;border-left-color:#e0a800">🎯 <b>Minha meta</b><span>${(()=>{const m=getMeta(a);if(!m)return'';const n=semanasMeta(m.p,m.w,0.01);return n>520?'':n+' sem.'})()}</span></button><button class="bibcard" id="certb" style="background:#f1e8ff;border-left-color:#7c3aed">📃 <b>Certificados</b><span>${TORD.filter(k=>certOk(a,k)).length+(bibOk(a)?1:0)}/4</span></button></div>
   ${casaHTML(a)}
   <h2 class="sec">Módulos</h2>
-  <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span><span class="ic">${x.ic}</span><b>${x.nome}</b><span>${x.desc}</span><span class="tr">${trophy(s)}${s&&s.max&&!s.done?'Nível '+s.max+'/5':''}</span></button>`}).join('')}</div>
+  <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="mh"><span class="ic">${x.ic}</span><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span></span><b>${x.nome}</b><span>${x.desc}</span>${(()=>{const t=trophy(s)+(s&&s.max&&!s.done?'Nível '+s.max+'/5':'');return t?'<span class="tr">'+t+'</span>':''})()}</button>`}).join('')}</div>
   ${ajustesHTML()}
   ${U.tipo==='aluno'?'<button class="btn ghost" id="relb" style="width:100%;margin-top:12px">🚩 Relatar um problema ao professor</button>':''}
   <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.<br><a href="privacidade.html" style="color:var(--g)">Política de privacidade</a></p>`;
