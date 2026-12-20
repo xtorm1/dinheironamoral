@@ -37,8 +37,10 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .row>*{flex:1}
 .foot{text-align:center;font-size:13px;color:var(--mut);margin:24px 0 8px}
 .badge{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2 .bibcard{font-size:16px;gap:6px}.row2 .bibcard span{margin-left:4px;white-space:nowrap}
-.card.casa{border-left:6px solid #2f9e44;background:#ebfbee;margin-top:10px}.card.casa>div{margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2 .bibcard{font-size:15px;gap:5px;padding:10px 10px}.row2 .bibcard span{margin-left:4px;white-space:nowrap}
+.card.casa{border-left:5px solid #2f9e44;background:#ebfbee;margin-top:10px;padding:8px 12px}.card.casa>div{margin-top:2px}
+.casat{display:flex;align-items:center;gap:8px;margin-top:0!important;font-size:15px}.casat b{flex:1}.casam{font-size:13px;line-height:1.3;color:#334155}
+.card.casa #casab{flex:none;width:auto;padding:5px 10px;min-height:0;font-size:13px;margin:0}
 .mres{background:#f4f7fb;border-radius:12px;padding:10px;margin-top:10px;display:grid;gap:6px;text-align:left}
 #cert{position:fixed;inset:0;z-index:999;background:#fff;overflow:auto;padding:16px}#cert .cbox{max-width:760px;margin:0 auto;border:6px double #e0a800;border-radius:16px;padding:24px 20px;text-align:center;color:#13233a;background:#fffdf5}
 #cert h1{font-size:40px;margin:4px 0;color:#b5174f;letter-spacing:2px}#cert .ctop{font-weight:800;color:#2f9e44}#cert .cname{font-size:32px;font-weight:900;margin:6px 0;border-bottom:2px solid #e0a800;display:inline-block;padding:0 16px}
@@ -88,6 +90,9 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .bank{border-left:8px solid var(--g)}
 .bitem{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;cursor:pointer;font:inherit;color:inherit}
 .bibcard{display:flex;gap:8px;align-items:center;width:100%;border:0;border-radius:14px;background:#e8f0ff;border-left:6px solid #1e66f5;padding:10px 14px;min-height:48px;font-size:17px;margin:8px 0 0;cursor:pointer}.bibcard b{flex:1;text-align:left}.bibcard span{font-size:14px}
+.bibdest{font-size:20px;padding:14px 16px;min-height:66px;border-left-width:8px;background:linear-gradient(135deg,#d6e4ff,#eef4ff);box-shadow:0 2px 8px rgba(30,102,245,.2)}
+.bibdest b small{display:block;font-size:13px;font-weight:400;color:#475569}
+.bibdest span{font-size:15px;font-weight:700}
 .mini3{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:12px 0 8px}
 .mt{background:#fff;border-radius:14px;padding:8px 10px;border-top:5px solid var(--b);box-shadow:0 2px 0 var(--line);min-height:62px}
 .mt b{display:block;font-size:15px}.mt span{display:block;font-size:13px;line-height:1.25;color:var(--mut)}
@@ -904,7 +909,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   </div>
   ${tasks.length?`<div class="card tk"><b>📘 Tarefas da turma</b>${tasks.map(t=>{const ok=feito(t,a);return`<div class="task"><span>${modNome(t.mod)+': '+tkMeta(t)}</span><span class="small">${ok?'✅ Feita':'até '+fdate(t.prazo)}</span></div>`}).join('')}</div>`:''}
   <p class="tip">🐷 <b>Dica na Moral:</b> ${esc(pick(TIPS))}</p>
-  <button class="bibcard" id="bibb">📚 <b>Biblioteca do Poupa</b><span>${Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length}/${Object.keys(LEIT).length} ✅</span></button>
+  <button class="bibcard bibdest" id="bibb">📚 <b>Biblioteca do Poupa<small>Leia para ganhar medalhas!</small></b><span>${Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length}/${Object.keys(LEIT).length} ✅</span></button>
   <div class="row2"><button class="bibcard" id="metab" style="background:#fff6d6;border-left-color:#e0a800">🎯 <b>Minha meta</b><span>${(()=>{const m=getMeta(a);if(!m)return'';const n=semanasMeta(m.p,m.w,0.01);return n>520?'':n+' sem.'})()}</span></button><button class="bibcard" id="certb" style="background:#f1e8ff;border-left-color:#7c3aed">📃 <b>Certificados</b><span>${TORD.filter(k=>certOk(a,k)).length+(bibOk(a)?1:0)}/4</span></button></div>
   ${casaHTML(a)}
   <h2 class="sec">Módulos</h2>
@@ -1175,8 +1180,7 @@ const MCASA=['Ir ao mercado com alguém da família e comparar o preço de 3 pro
 const semCasa=()=>Math.max(0,Math.floor((Date.now()-C0)/(7*864e5)));
 const casaMis=()=>MCASA[semCasa()%MCASA.length];
 function casaHTML(a){a.casa=a.casa||{};const ok=a.casa[semCasa()],n=Object.keys(a.casa).length;
-  return`<div class="card casa"><b>🏠 Missão para casa</b><span class="small mut"> · nova toda semana</span><div>${esc(casaMis())}</div>
-  <div class="row" style="align-items:center;margin-top:6px"><span class="small mut">Faça com alguém da sua família.${n?' Feitas: '+n:''}</span><button class="btn ${ok?'ghost':''}" id="casab" style="flex:none">${ok?'✅ Feita':'Fizemos! ✅'}</button></div></div>`}
+  return`<div class="card casa"><div class="casat"><b>🏠 Missão para casa${n?' <span class="small mut">· feitas: '+n+'</span>':''}</b><button class="btn ${ok?'ghost':''}" id="casab">${ok?'✅ Feita':'Fizemos! ✅'}</button></div><div class="casam">${esc(casaMis())}</div></div>`}
 function casaFeita(){const a=me();a.casa=a.casa||{};if(a.casa[semCasa()])return toast('Vocês já fizeram a missão desta semana. 👏');
   modal(`<div class="big">🏠</div><h2>Vocês fizeram a missão?</h2><p>${esc(casaMis())}</p>`,[['Sim, fizemos!',()=>{a.casa[semCasa()]=today();medal(a,'familia');if(Object.keys(a.casa).length>=5)medal(a,'familia5');save();toast('🏠 Missão para casa cumprida!');home()}],['Ainda não',()=>{}]])}
 function csvTurma(){const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>y.total-x.total),tk=DB.tarefas.filter(t=>t.turma===RT);
