@@ -1555,26 +1555,26 @@ const QF=[
 ['Pagar só o mínimo da fatura do cartão faz o resto da dívida...','Entrar no rotativo, com juros altíssimos',['Sumir no mês seguinte','Ficar sem juros']]];
 const FINAL_OK=a=>Object.keys(LEIT).every(k=>a.lidos&&a.lidos[k]);
 function finalCard(a){const ok=FINAL_OK(a),f=a.qf,n=Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length,N=Object.keys(LEIT).length;
-  return`<button class="card bitem bfinal${ok?'':' lock'}" data-final="1"><span class="bic">${ok?'🏆':'🔒'}</span><span><b>${N+1}) Desafio Final da Biblioteca</b><br><span class="small mut">${QF.length} perguntas sobre todas as leituras. Cada acerto vale 2 pontos no jogo.</span><br><span class="small">${f?'✅ Feito em '+fdate(f.d)+': '+f.ac+' acertos':ok?'⭐ Liberado! Você só pode fazer uma vez.':'🔒 Leia todos os tópicos para liberar ('+n+'/'+N+')'}</span></span></button>`}
+  return`<button class="card bitem bfinal${ok?'':' lock'}" data-final="1"><span class="bic">${ok?'🏆':'🔒'}</span><span><b>${N+1}) Desafio Final da Biblioteca</b><br><span class="small mut">${QF.length} perguntas sobre todas as leituras. Cada acerto vale 2 pontos no jogo.</span><br><span class="small">${f?'✅ Feito em '+fdate(f.d)+': '+f.ac+(f.ac===1?' acerto':' acertos'):ok?'⭐ Liberado! Você só pode fazer uma vez.':'🔒 Leia todos os tópicos para liberar ('+n+'/'+N+')'}</span></span></button>`}
 let QFS=null;
 function finalAbrir(){const a=me();if(U.tipo!=='aluno')return toast('O Desafio Final é feito pelos alunos.');
   if(!FINAL_OK(a))return toast('🔒 Leia todos os tópicos da Biblioteca para liberar o Desafio Final.');
   if(a.qf)return modal(`<div class="big">🏆</div><h2>Desafio Final concluído</h2><p>Você acertou <b>${a.qf.ac} de ${QF.length}</b> e ganhou <b>${a.qf.ac*2} pontos</b>.</p>`,[['Fechar',()=>{}]]);
-  modal(`<div class="big">🏆</div><h2>Desafio Final da Biblioteca</h2><p>São <b>${QF.length} perguntas</b> sobre tudo o que você leu. Cada acerto vale <b>2 pontos</b> no jogo.</p><p class="small mut">Você só pode fazer o desafio <b>uma vez</b>. Se sair no meio, o que já respondeu fica valendo. Seu professor vai ver o resultado.</p>`,[['Começar',()=>{QFS={i:0,r:[]};finalQ()}],['Agora não',()=>{}]])}
+  modal(`<div class="big">🏆</div><h2>Desafio Final da Biblioteca</h2><p>São <b>${QF.length} perguntas</b> sobre tudo o que você leu. Cada acerto vale <b>2 pontos</b> no jogo.</p><p class="small mut">Você só pode fazer o desafio <b>uma vez</b>. Se sair no meio, o que já respondeu fica valendo. Seu professor vai ver o resultado.</p>`,[['Começar',()=>{QFS={i:0,ord:shuf(QF.map((_,k)=>k)),r:QF.map(()=>'-')};finalQ()}],['Agora não',()=>{}]])}
 function finalQ(){const a=me(),s=QFS;if(!s)return;
   if(s.i>=QF.length)return finalFim();
-  const q=QF[s.i],op=shuf([q[1],...q[2]]);
-  modal(`<p class="small mut">Pergunta ${s.i+1} de ${QF.length}</p><div class="pbar"><i style="width:${Math.round(s.i/QF.length*100)}%"></i></div><h2>${esc(q[0])}</h2>`,op.map(o=>[o,()=>{const ok=o===q[1];s.r.push(ok?1:0);
+  const q=QF[s.ord[s.i]],op=shuf([q[1],...q[2]]);
+  modal(`<p class="small mut">Pergunta ${s.i+1} de ${QF.length}</p><div class="pbar"><i style="width:${Math.round(s.i/QF.length*100)}%"></i></div><h2>${esc(q[0])}</h2>`,op.map(o=>[o,()=>{const ok=o===q[1];s.r[s.ord[s.i]]=ok?'1':'0';
     a.qfp={r:s.r.join(''),d:today()};save();toast(ok?'✔ Certo! +2':'✘ Resposta: '+q[1]);s.i++;setTimeout(finalQ,ok?350:900)}]))}
-function finalFim(){const a=me(),s=QFS;QFS=null;const ac=s.r.reduce((x,y)=>x+y,0);
+function finalFim(){const a=me(),s=QFS;QFS=null;const ac=s.r.filter(x=>x==='1').length;
   a.qf={ac,r:s.r.join(''),d:today()};delete a.qfp;gain(a,ac*2);medal(a,'final');if(ac>=40)medal(a,'final40');save();
   modal(`<div class="big">🏆</div><h2>Você acertou ${ac} de ${QF.length}!</h2><p>Você ganhou <b>${ac*2} pontos</b> no jogo.</p><p class="small mut">${ac>=40?'Mandou muito bem!':ac>=25?'Bom resultado! Reler os tópicos ajuda a fixar.':'Que tal reler os tópicos da Biblioteca?'}</p>`,[['Fechar',()=>biblioteca()]])}
-function finalRetoma(a){if(a.qfp&&!a.qf){const r=a.qfp.r.split('').map(Number);if(r.length){const ac=r.reduce((x,y)=>x+y,0);a.qf={ac,r:a.qfp.r,d:a.qfp.d,inc:1};delete a.qfp;gain(a,ac*2);medal(a,'final');save()}}}
+function finalRetoma(a){if(a.qfp&&!a.qf){const r=a.qfp.r.split('');if(r.some(x=>x!=='-')){const ac=r.filter(x=>x==='1').length;a.qf={ac,r:a.qfp.r,d:a.qfp.d,inc:1};delete a.qfp;gain(a,ac*2);medal(a,'final');save()}}}
 function csvFinal(){const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>x.nick.localeCompare(y.nick));
   const q=v=>{v=String(v==null?'':v);return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const H=['Aluno','Situação','Data','Acertos','Total de perguntas','Nota (0 a 10)','Pontos ganhos'].concat(QF.map((_,i)=>'P'+(i+1)));
   const R=L.map(x=>{const f=x.qf;if(!f)return[x.nick,FINAL_OK(x)?'Liberado, não fez':'Bloqueado ('+Object.keys(LEIT).filter(k=>x.lidos&&x.lidos[k]).length+'/'+Object.keys(LEIT).length+' leituras)','','','','',''].concat(QF.map(()=>''));
-    return[x.nick,f.inc?'Concluído (saiu antes do fim)':'Concluído',f.d.split('-').reverse().join('/'),f.ac,QF.length,nBR(f.ac/QF.length*10,1),f.ac*2].concat(QF.map((_,i)=>f.r[i]==null?'':f.r[i]==='1'?'Certo':'Errado'))});
+    return[x.nick,f.inc?'Concluído (saiu antes do fim)':'Concluído',f.d.split('-').reverse().join('/'),f.ac,QF.length,nBR(f.ac/QF.length*10,1),f.ac*2].concat(QF.map((_,i)=>f.r[i]==='1'?'Certo':f.r[i]==='0'?'Errado':''))});
   const txt='\ufeff'+[H].concat(R).map(r=>r.map(q).join(';')).join('\r\n');
   try{const u=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download=`desafio-final-${RT.replace(/\s+/g,'-')}-${today()}.csv`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('⬇️ Planilha baixada')}catch(e){toast('Não foi possível baixar aqui.')}}
 let PG=null,PGK='';
