@@ -816,7 +816,7 @@ function checkMission(a){const d=dly(a);if(!d.ok&&missao().t(d)){d.ok=true;gain(
 function water(a){const t=today();if(a.cof.last===t)return;a.cof.days=a.cof.last===yest()?a.cof.days+1:1;a.cof.last=t;
   const b=Math.min(100,a.cof.days*5);gain(a,b);toast(`🐷 Seu cofrinho rendeu +${b} (${a.cof.days} ${a.cof.days>1?'dias seguidos':'dia'})`);
   if(a.cof.days>=3)medal(a,'cof3');if(a.cof.days>=7)medal(a,'cof7')}
-const tkMeta=t=>LEIT[t.mod]?'ler e marcar como lido':t.nivel>=5?'completar o módulo':'chegar ao nível '+t.nivel;
+const tkMeta=t=>t.mod==='QF'?'ler todos os tópicos e concluir o desafio':LEIT[t.mod]?'ler e marcar como lido':t.nivel>=5?'completar o módulo':'chegar ao nível '+t.nivel;
 const feito=(t,x)=>(x.tf&&x.tf.includes(t.id))||(t.feitos||[]).includes(x.nick);
 function tasksCheck(a,mid,lv){if(a.staff)return;DB.tarefas.filter(t=>t.turma===a.turma&&t.mod===mid&&lv>=t.nivel&&today()<=t.prazo&&!feito(t,a)).forEach(t=>{a.tf=a.tf||[];a.tf.push(t.id);if(t.des){gain(a,50);medal(a,'desafio');toast('🔥 Desafio da semana cumprido! +50')}else{gain(a,20);medal(a,'tarefa');toast('📘 Tarefa concluída! +20')}})}
 const turmaList=()=>['CONVIDADO',...DB.turmas.map(t=>t.nome).sort((x,y)=>x.localeCompare(y,'pt'))];
@@ -882,6 +882,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   bancoRende(a);const {p,nx}=pat(a.total);const prog=nx?Math.round((a.total-p[0])/(nx[0]-p[0])*100):100;const tr=TRILHAS[a.trilha];
   $('#topbar').innerHTML=`${avHTML(a,'av')}<div class="info"><h2>${esc(a.nick)}</h2>${a.eq.tit?`<div class="tit">${esc(titOf(a))}</div>`:''}<div class="small">${U.tipo==='aluno'?'Turma '+esc(a.turma)+' · ':''}${tr.ic} ${tr.nome}${U.tipo==='prof'?' · Professor(a)':U.tipo==='adm'?' · Administrador':''}</div><div class="small">🎖️ ${p[1]}${nx?` → ${nx[1]}`:''}</div><div class="pbar"><i style="width:${prog}%"></i></div></div><div class="wal"><b>${a.moral}</b><span class="small">Moralzinhas</span><span>🏆 ${a.total} pontos</span></div>`;
   const d=dly(a),m=missao();const cofOn=a.cof.last===today()||a.cof.last===yest();const days=cofOn?a.cof.days:0;
+  if(U.tipo==='aluno'&&a.qf&&DB.tarefas.some(t=>t.mod==='QF'&&t.turma===a.turma&&t.prazo>=today()&&!feito(t,a))){tasksCheck(a,'QF',5);save()}
   const tasks=U.tipo==='aluno'?DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()&&!t.des):[];const des=U.tipo==='aluno'?DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()&&t.des):[];
   const cp=ptsC(a,cyc());
   const trophy=s=>!s||!s.done?'':(s.boss?'🥇':s.prata?'🥈':'🥉')+(s.bossAvail?' 👹':'');
@@ -1448,8 +1449,8 @@ const dLong=s=>{const[y,m,d]=s.split('-').map(Number);return(d===1?'1º':d)+' de
 function presCap(){const b=bcInfo();
   if(today()<=b.fim)return['👤','Quem é o presidente atual',`O atual presidente do Banco Central do Brasil é o ${b.prof} ${b.nome}. Ele assumiu em ${dLong(b.ini)}, com mandato até ${dLong(b.fim)}. Foi indicado pelo Presidente da República e aprovado pelo Senado.`,b.ant?`Antes dele, o presidente foi ${b.ant}.`:''];
   return['👤','Quem é o presidente atual',`O mandato de ${b.nome} terminou em ${dLong(b.fim)}. Para saber quem é o presidente atual do Banco Central, consulte o site oficial do Banco Central do Brasil (www.bcb.gov.br).`,'O presidente do Banco Central muda a cada 4 anos, sempre no dia 1º de janeiro do 3º ano do mandato do Presidente da República.']}
-const modNome=id=>MODMAP[id]?MODMAP[id].nome:LEIT[id]?'📚 Leitura: '+LEIT[id].titulo:id;
-const modIc=id=>MODMAP[id]?MODMAP[id].ic:LEIT[id]?LEIT[id].ic:'';
+const modNome=id=>id==='QF'?'🏆 Desafio Final da Biblioteca':MODMAP[id]?MODMAP[id].nome:LEIT[id]?'📚 Leitura: '+LEIT[id].titulo:id;
+const modIc=id=>id==='QF'?'🏆':MODMAP[id]?MODMAP[id].ic:LEIT[id]?LEIT[id].ic:'';
 function biblioteca(){const a=me();a.lidos=a.lidos||{};if(U.tipo==='aluno')finalRetoma(a);
   $('#leitbody').innerHTML=`<div class="lhead"><button class="btn ghost" data-lb="inicio">← Início</button></div><h2 class="sec" style="margin-top:12px">📚 Biblioteca do Poupa</h2><p class="mut small">Leia para ganhar medalhas!</p>
   ${Object.entries(LEIT).map(([id,l],n)=>`<button class="card bitem" data-lt="${id}"><span class="bic">${l.ic}</span><span><b>${n+1}) ${l.titulo}</b><br><span class="small mut">${l.resumo}</span><br><span class="small">${a.lidos[id]?'✅ Lido em '+fdate(a.lidos[id]):'📖 Cerca de 5 minutos'}</span></span></button>`).join('')}${finalCard(a)}`;
@@ -1588,7 +1589,7 @@ function finalQ(){const a=me(),s=QFS;if(!s)return;
   modal(`<p class="small mut">Tentativa ${s.t} · Pergunta ${s.i+1} de ${s.ids.length}${q.vf?' · Verdadeiro ou falso?':''}</p><div class="pbar"><i style="width:${Math.round(s.i/s.ids.length*100)}%"></i></div><h2>${esc(q.p)}</h2>`,q.op.map(o=>[o,()=>{const ok=o===q.ok;s.r[id]=ok?'1':'0';
     a.qfp={t:s.t,ids:s.ids,r:s.r,d:today()};save();toast(ok?'✔ Certo! +'+QF_PTS:'✘ Resposta: '+q.ok);s.i++;setTimeout(finalQ,ok?350:900)}]))}
 function qfFecha(a,p,inc){const ac=Object.values(p.r).filter(x=>x==='1').length;
-  a.qf={v:2,ac,n:QF_N,p:ac*QF_PTS,ids:p.ids,r:p.r,t:p.t,d:p.d||today()};if(inc)a.qf.inc=1;delete a.qfp;gain(a,ac*QF_PTS);medal(a,'final');if(qfMestre(a.qf))medal(a,'final40');save();return ac}
+  a.qf={v:2,ac,n:QF_N,p:ac*QF_PTS,ids:p.ids,r:p.r,t:p.t,d:p.d||today()};if(inc)a.qf.inc=1;delete a.qfp;gain(a,ac*QF_PTS);medal(a,'final');tasksCheck(a,'QF',5);if(qfMestre(a.qf))medal(a,'final40');save();return ac}
 function finalFim(){const a=me(),s=QFS;QFS=null;const ac=qfFecha(a,{t:s.t,ids:s.ids,r:s.r,d:today()});
   modal(`<div class="big">🏆</div><h2>Você acertou ${ac} de ${QF_N}!</h2><p>Você ganhou <b>${ac*QF_PTS} pontos</b> no jogo.</p><p class="small mut">${ac>=22?'Mandou muito bem!':ac>=15?'Bom resultado! Reler os tópicos ajuda a fixar.':'Que tal reler os tópicos da Biblioteca?'}</p>`,[['Fechar',()=>biblioteca()]])}
 function finalRetoma(a){if(a.qfp&&!a.qf&&!QFS&&a.qfp.t>=QF_TENT&&a.qfp.ids)qfFecha(a,a.qfp,1)}
@@ -1664,7 +1665,8 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
     <label>O que a turma deve fazer <span class="small mut">(marque um ou mais)</span></label>
     <p class="small mut" style="margin:0 0 6px">A tarefa conta quando o aluno completa o módulo inteiro ou lê e marca a leitura como lida.</p>
     <div class="tkbox"><div class="tkh"><b>🎮 Módulos do jogo</b><button class="btn ghost" data-a="tkall" data-g="m" type="button">Marcar todos</button></div>${ok.map(x=>`<label class="tkit"><input type="checkbox" class="tkc" data-g="m" value="${x.id}"> ${x.ic} ${x.nome}</label>`).join('')}
-    <div class="tkh"><b>📚 Leituras da Biblioteca</b><button class="btn ghost" data-a="tkall" data-g="l" type="button">Marcar todas</button></div>${Object.entries(LEIT).map(([k,l])=>`<label class="tkit"><input type="checkbox" class="tkc" data-g="l" value="${k}"> ${l.ic} ${l.titulo}</label>`).join('')}</div>
+    <div class="tkh"><b>📚 Leituras da Biblioteca</b><button class="btn ghost" data-a="tkall" data-g="l" type="button">Marcar todas</button></div>${Object.entries(LEIT).map(([k,l])=>`<label class="tkit"><input type="checkbox" class="tkc" data-g="l" value="${k}"> ${l.ic} ${l.titulo}</label>`).join('')}
+    <div class="tkh"><b>🏆 Quiz</b></div><label class="tkit"><input type="checkbox" class="tkc" data-g="q" value="QF"> 🏆 Desafio Final da Biblioteca <span class="small mut">(precisa ler todos os tópicos)</span></label></div>
     <label for="tp">Prazo</label><input id="tp" type="date" value="${(()=>{const d=new Date();d.setDate(d.getDate()+7);return ds(d)})()}">
     <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input id="tdes" type="checkbox" style="width:24px;min-height:24px"> É o Desafio da semana (vale +50, dura 7 dias)</label>
     <button class="btn" data-a="addk" style="width:100%;margin-top:12px">Criar</button></div>
