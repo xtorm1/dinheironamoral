@@ -392,7 +392,7 @@ const MEDALS=[
  ['boss_m2','🤑','Venceu Seu Gastão','Venceu o chefão do Módulo 2'],
  ['cof3','🐷','Cofrinho de 3 dias','Jogou 3 dias seguidos'],
  ['cof7','🏦','Cofrinho de 7 dias','Jogou 7 dias seguidos'],
- ['mil','💰','Quinhentas Moralzinhas','Juntou 500 pontos'],
+ ['mil','💰','Mil Moralzinhas','Juntou 1.000 Moralzinhas'],
  ['missao','🎯','Missão Cumprida','Cumpriu uma missão do dia'],
  ['tarefa','📘','Dever Cumprido','Concluiu uma tarefa do professor']];
 [['m3','🧾','Mestre do Troco'],['m4','🫙','Guardião dos Potes'],['m5','🎯','Meta Batida'],['m6','🛒','Rei da Barganha'],['m7','🍋','Empreendedor Mirim'],['m8','🕵️','Caçador de Golpes'],['m9','📊','Domador de Juros'],['m10','💳','Zero Dívidas'],['m11','🎈','Anti-Inflação'],['m12','🌳','Investidor de Primeira'],['m13','📜','Consumidor Consciente'],['m14','💼','Adulto na Moral'],['m15','🎲','Mês na Moral']].forEach(([id,ic,n],i)=>MEDALS.push([id,ic,n,'Conquistou o Módulo '+(i+3)]));
@@ -823,7 +823,7 @@ function ensureCycle(a){const c=cyc();if(!a.cic)a.cic={n:c,pts:0,done:{}};a.hist
 const ptsC=(x,k)=>x.cic&&x.cic.n===k?x.cic.pts:(x.hist&&x.hist[k])||0;
 function podio(L,k){return L.filter(x=>ptsC(x,k)>0).sort((x,y)=>ptsC(y,k)-ptsC(x,k)).slice(0,3)}
 function campMedals(a){if(a.staff)return;const c=cyc(),L=alunos();for(let k=c-1;k>=Math.max(0,c-6);k--){const i=podio(L,k).indexOf(a);if(i>=0)medal(a,'camp'+(i+1))}}
-function gain(a,p){ensureCycle(a);a.cic.pts+=p;a.moral+=p;a.total+=p;if(a.total>=500)medal(a,'mil')}
+function gain(a,p){ensureCycle(a);a.cic.pts+=p;a.moral+=p;a.total+=p;if(a.total>=1000)medal(a,'mil')}
 function fixA(a){if(a.total==null)a.total=a.moral;a.inv=a.inv||[];a.eq=a.eq||{};a.banco=a.banco||{s:0,last:today(),j:0};a.tf=a.tf||[];a.st=a.st||{};a.apr=a.apr||{};a.lidos=a.lidos||{};ensureCycle(a);return a}
 function medal(a,id){if(a.medals.includes(id))return;a.medals.push(id);const m=MEDALS.find(x=>x[0]===id);if(m)toast(`🏅 Nova medalha: ${m[2]}`)}
 function checkMission(a){const d=dly(a);if(!d.ok&&missao().t(d)){d.ok=true;gain(a,25);medal(a,'missao');toast('🎯 Missão do dia cumprida! +25')}}
@@ -1611,7 +1611,7 @@ const QFV=[
 /* ids: M1..M40 e V1..V10 */
 const QFI=QFM.map((_,i)=>'M'+(i+1)).concat(QFV.map((_,i)=>'V'+(i+1)));
 const qfGet=id=>{const n=+id.slice(1)-1;if(id[0]==='M'){const q=QFM[n];return{t:q[0],p:q[1],ok:q[2],op:shuf([q[2],...q[3]])}}const q=QFV[n];return{t:q[0],p:q[1],ok:q[2]?'Verdadeiro':'Falso',op:['Verdadeiro','Falso'],vf:1}};
-const QF_N=25,QF_PTS=2,QF_TENT=3,QF_SEG=15;
+const QF_N=25,QF_PTS=4,QF_TENT=3,QF_SEG=15;
 function qfSorteio(){const top=[...new Set(QFM.map(q=>q[0]))];let m=[];
   top.forEach(t=>{const c=QFM.map((q,i)=>i).filter(i=>QFM[i][0]===t);m.push(shuf(c)[0])});
   const resto=shuf(QFM.map((_,i)=>i).filter(i=>!m.includes(i)));m=m.concat(resto.slice(0,20-m.length));
