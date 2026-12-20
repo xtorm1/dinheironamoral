@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teste BCB</title></head><body><h1>Teste BCB</h1><pre id="o">testando...</pre>
+<script>
+const S={selic:432,ipca12:13522,dolar:1,dbgg:13762};const o=document.getElementById('o');o.textContent='';
+Object.entries(S).forEach(([k,n])=>{fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.'+n+'/dados/ultimos/1?formato=json').then(r=>r.text().then(t=>o.textContent+=k+' OK '+r.status+' '+t+'\n')).catch(e=>o.textContent+=k+' ERRO '+e+'\n')});
+</script></body></html>
