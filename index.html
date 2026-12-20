@@ -915,7 +915,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   <h2 class="sec">Módulos</h2>
   <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="mh"><span class="ic">${x.ic}</span><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span></span><b>${x.nome}</b><span>${x.desc}</span>${(()=>{const t=trophy(s)+(s&&s.max&&!s.done?'Nível '+s.max+'/5':'');return t?'<span class="tr">'+t+'</span>':''})()}</button>`}).join('')}</div>
   ${ajustesHTML()}
-  ${U.tipo==='aluno'?'<button class="btn ghost" id="relb" style="width:100%;margin-top:12px">🚩 Relatar um problema</button>':''}
+  ${U.tipo!=='adm'?'<button class="btn ghost" id="relb" style="width:100%;margin-top:12px">🚩 Relatar um problema</button>':''}
   <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.<br><a href="privacidade.html" style="color:var(--g)">Política de privacidade</a></p>`;
   show('home')}
 $('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();if(e.target.closest('#metab'))return meta();if(e.target.closest('#certb'))return certs();if(e.target.closest('#casab'))return casaFeita();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
@@ -1216,7 +1216,7 @@ const RTIPOS=['Problema no jogo','Pergunta com erro','Sugestão','Outro'];
 document.addEventListener('click',e=>{if(!e.target.closest('#relb'))return;const a=me();
   modal(`<h2>🚩 Relatar problema</h2><p class="small mut">A mensagem vai direto para o administrador do app. Não escreva telefone nem endereço.</p><label for="rtp">Tipo</label><select id="rtp">${RTIPOS.map(t=>`<option>${t}</option>`).join('')}</select><label for="rtx">O que aconteceu?</label><textarea id="rtx" maxlength="300" rows="4"></textarea>`,
   [['Enviar',()=>{const tx=$('#rtx').value.trim();if(tx.length<3)return toast('Escreva o que aconteceu.');
-    DB.relatos.push({id:Date.now(),nick:a.nick,turma:a.turma,tipo:$('#rtp').value,txt:tx.slice(0,300),data:today()});save();toast('✅ Enviado ao administrador. Obrigado!')}],['Cancelar',()=>{}]])});
+    DB.relatos.push({id:Date.now(),nick:a.nick,turma:U.tipo==='prof'?'Professor':a.turma,tipo:$('#rtp').value,txt:tx.slice(0,300),data:today()});save();toast('✅ Enviado ao administrador. Obrigado!')}],['Cancelar',()=>{}]])});
 
 /* ===== Biblioteca do Poupa: leituras ===== */
 const LEIT={
@@ -1782,7 +1782,7 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
     <div class="card"><b>Tarefas criadas</b>${DB.tarefas.length?DB.tarefas.slice().reverse().map(t=>{const al=alunos().filter(x=>x.turma===t.turma),tot=al.length,fz=al.filter(x=>feito(t,x)).length;return`<div class="li"><span>${t.des?'🔥 Desafio · ':''}${esc(t.turma)} · ${modNome(t.mod)} · ${tkMeta(t)}<br><span class="small mut">até ${fdate(t.prazo)} · ${fz}/${tot} concluíram · por ${esc(t.autor)}</span></span>${adm||t.autor===U.nome?`<button class="btn ghost" data-a="delk" data-id="${t.id}">Excluir</button>`:''}</div>`}).join(''):'<p class="mut">Nenhuma tarefa ainda.</p>'}</div>`}
   if(PT==='hab'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];h=`<label for="rt">Turma</label><select id="rt">${ts.map(t=>`<option ${t===RT?'selected':''}>${esc(t)}</option>`).join('')}</select>${habHTML(RT)}`}
   if(PT==='guia'){h=guiaTab()}
-  if(PT==='rls'){h=`<div class="card"><b>🚩 Relatos dos alunos</b>${DB.relatos.length?DB.relatos.slice().reverse().map(r=>`<div class="li"><span><b>${esc(r.tipo)}</b> · ${esc(r.nick)} (${esc(r.turma)}) · ${fdate(r.data)}<br>${esc(r.txt)}</span><button class="btn ghost" data-a="delr" data-id="${r.id}">Resolvido</button></div>`).join(''):'<p class="mut">Nenhum relato. 🎉</p>'}</div>`}
+  if(PT==='rls'){h=`<div class="card"><b>🚩 Relatos de alunos e professores</b>${DB.relatos.length?DB.relatos.slice().reverse().map(r=>`<div class="li"><span><b>${esc(r.tipo)}</b> · ${esc(r.nick)} (${esc(r.turma)}) · ${fdate(r.data)}<br>${esc(r.txt)}</span><button class="btn ghost" data-a="delr" data-id="${r.id}">Resolvido</button></div>`).join(''):'<p class="mut">Nenhum relato. 🎉</p>'}</div>`}
   if(PT==='rel'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>y.total-x.total);
     const tk=DB.tarefas.filter(t=>t.turma===RT);
     h=`<label for="rt">Turma</label><select id="rt">${ts.map(t=>`<option ${t===RT?'selected':''}>${esc(t)}</option>`).join('')}</select>
