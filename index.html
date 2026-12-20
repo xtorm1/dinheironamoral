@@ -45,6 +45,9 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 #cert .cpig svg{width:90px;height:auto}#cert .cmods{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}#cert .cmods span{background:#ebfbee;border-radius:10px;padding:4px 8px;font-size:14px}
 #cert .cfoot{font-size:12px;color:#667;margin-top:14px}#cert .cbt{display:flex;gap:8px;max-width:760px;margin:12px auto}
 @media print{body{zoom:1!important}body>*:not(#cert){display:none!important}#cert{position:static;padding:0}#cert .noprint{display:none!important}@page{size:A4 landscape;margin:12mm}}
+.stab{width:100%;border-collapse:collapse;font-size:15px}.stab th,.stab td{padding:4px 6px;border-bottom:1px solid #e6ecf2;text-align:right}.stab th:first-child,.stab td:first-child{text-align:left}.stab th{font-size:13px;color:#556}
+.bfinal{border:3px solid #e0a800;background:#fffbea}.bfinal.lock{opacity:.75;border-style:dashed}
+#modal .pbar{background:#e6ecf2;margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -382,6 +385,7 @@ MODS.slice(2).forEach(m=>MEDALS.push(['boss_'+m.id,m.boss.ic,'Venceu '+m.boss.no
 MEDALS.push(['compra1','🛍️','Primeira Compra','Comprou na lojinha'],['colecao','🧺','Colecionador','Tem 5 itens da loja'],['banco1','🏦','Primeiro Investimento','Guardou no Banco do Poupa'],['juros100','📈','Primeiros Juros','Recebeu juros do Banco do Poupa']);
 MEDALS.push(['camp1','🥇','Campeão do Ciclo','1º lugar geral num ciclo'],['camp2','🥈','Vice do Ciclo','2º lugar geral num ciclo'],['camp3','🥉','Pódio do Ciclo','3º lugar geral num ciclo'],['desafio','🔥','Desafio Cumprido','Cumpriu um Desafio da semana']);
 MEDALS.push(['leitor','📚','Leitor da Biblioteca','Concluiu a primeira leitura'],['bibli','🎓','Biblioteca Completa','Leu todas as leituras da Biblioteca']);
+MEDALS.push(['final','🏆','Desafio Final','Fez o Desafio Final da Biblioteca'],['final40','🧠','Mestre da Biblioteca','Acertou 40 ou mais no Desafio Final']);
 MEDALS.push(['plan','🎯','Planejador','Salvou um plano em Minha meta'],['cert','📃','Certificado na Mão','Conquistou um certificado de trilha'],['familia','🏠','Missão em Família','Fez uma Missão para casa'],['familia5','👨‍👩‍👧','Família na Moral','Fez 5 Missões para casa']);
 MEDALS.push(['todos','👑','Magnata Completo','Conquistou os 15 módulos']);
 const PAT=[[0,'Moedinha'],[300,'Poupador'],[1000,'Esperto'],[2500,'Investidor'],[5000,'Magnata na Moral']];
@@ -1152,8 +1156,8 @@ function casaFeita(){const a=me();a.casa=a.casa||{};if(a.casa[semCasa()])return 
   modal(`<div class="big">🏠</div><h2>Vocês fizeram a missão?</h2><p>${esc(casaMis())}</p>`,[['Sim, fizemos!',()=>{a.casa[semCasa()]=today();medal(a,'familia');if(Object.keys(a.casa).length>=5)medal(a,'familia5');save();toast('🏠 Missão para casa cumprida!');home()}],['Ainda não',()=>{}]])}
 function csvTurma(){const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>y.total-x.total),tk=DB.tarefas.filter(t=>t.turma===RT);
   const q=v=>{v=String(v==null?'':v);return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const H=['Aluno','Trilha','Pontos','Pontos no ciclo','Módulos conquistados','Chefões','% de acertos','Respostas','Último acesso','Dias sem jogar','Tarefas feitas','Tarefas da turma','Leituras lidas','Missões para casa'];
-  const R=L.map(x=>{const tot=x.ac+x.er;return[x.nick,TRILHAS[x.trilha].nome,x.total,ptsC(x,cyc()),MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].done).length,MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].boss).length,tot?Math.round(x.ac/tot*100):'',tot,x.ult?x.ult.split('-').reverse().join('/'):'',daysSince(x.ult),tk.filter(t=>feito(t,x)).length,tk.length,Object.keys(LEIT).filter(k=>x.lidos&&x.lidos[k]).length,x.casa?Object.keys(x.casa).length:0]});
+  const H=['Aluno','Trilha','Pontos','Pontos no ciclo','Módulos conquistados','Chefões','% de acertos','Respostas','Último acesso','Dias sem jogar','Tarefas feitas','Tarefas da turma','Leituras lidas','Missões para casa','Desafio Final (acertos)','Desafio Final (nota)'];
+  const R=L.map(x=>{const tot=x.ac+x.er;return[x.nick,TRILHAS[x.trilha].nome,x.total,ptsC(x,cyc()),MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].done).length,MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].boss).length,tot?Math.round(x.ac/tot*100):'',tot,x.ult?x.ult.split('-').reverse().join('/'):'',daysSince(x.ult),tk.filter(t=>feito(t,x)).length,tk.length,Object.keys(LEIT).filter(k=>x.lidos&&x.lidos[k]).length,x.casa?Object.keys(x.casa).length:0,x.qf?x.qf.ac:'',x.qf?nBR(x.qf.ac/QF.length*10,1):'']});
   const txt='\ufeff'+[H].concat(R).map(r=>r.map(q).join(';')).join('\r\n');
   try{const u=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download=`relatorio-${RT.replace(/\s+/g,'-')}-${today()}.csv`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('⬇️ Planilha baixada')}catch(e){toast('Não foi possível baixar aqui.')}}
 
@@ -1401,7 +1405,21 @@ L_cripto:{ic:'🪙',titulo:'Criptomoedas',resumo:'As mais famosas e os altos ris
  fontes:[['Agência Brasil: BC estabelece regras para o mercado de criptoativos','https://agenciabrasil.ebc.com.br/economia/noticia/2025-11/banco-central-estabelece-regras-para-o-mercado-de-criptoativos'],['Monitor Mercantil: Resolução 519 em vigor em fevereiro de 2026','https://monitormercantil.com.br/banco-central-regulamenta-mercado-de-criptoativos-e-cria-regras/'],['InfoMoney: o que muda com as regras do BC','https://www.infomoney.com.br/onde-investir/bc-define-regras-para-o-mercado-de-criptomoedas-no-brasil-veja-o-que-muda/'],['KuCoin: a queda do Bitcoin em 2026','https://www.kucoin.com/pt/blog/in-is-2026-btc-crypto-crash-different-will-it-recover'],['Capital Aberto: a queda de 13% em fevereiro de 2026','https://capitalaberto.com.br/economia-e-financas/2026/02/bitcoin-perde-forca-enquanto-hedge-funds-aumentam-caixa'],['B3 Bora Investir: criptos em queda em 2026','https://borainvestir.b3.com.br/tipos-de-investimentos/renda-variavel/criptoativos/com-as-criptos-em-queda-e-hora-de-comprar-entenda/'],['99Bitcoins: CVM suspende plataformas irregulares','https://99bitcoins.com/br/?p=33458'],['CVM: alertas sobre atuações irregulares','https://conteudo.cvm.gov.br/menu/investidor/alertas/ofertas_atuacoes_irregulares.html']],
  quiz:[['Quem garante o valor de uma criptomoeda?','Ninguém: o valor depende do que as pessoas pagam',['O Banco Central','O governo federal']],
   ['O que aconteceu com o Bitcoin entre outubro de 2025 e junho de 2026?','Perdeu mais da metade do valor',['Dobrou de valor','Ficou sempre igual']],
-  ['Uma plataforma promete lucro garantido com um "robô" de cripto. O que é isso?','Sinal de golpe',['Um investimento seguro','Uma regra do Banco Central']]]}};
+  ['Uma plataforma promete lucro garantido com um "robô" de cripto. O que é isso?','Sinal de golpe',['Um investimento seguro','Uma regra do Banco Central']]]},
+L_juros:{ic:'⏳',titulo:'O dinheiro no tempo',resumo:'Juros compostos, simulador e o endividamento das famílias.',link:'https://www3.bcb.gov.br/CALCIDADAO/',ln:'Calculadora do Cidadão (Banco Central)',
+ cap:[
+ ['⏳','O tempo muda o valor do dinheiro','Juros são como o "aluguel" do dinheiro. Quem guarda ou investe recebe juros, porque emprestou o dinheiro a alguém. Quem pega emprestado paga juros. Por isso, o mesmo valor hoje e daqui a alguns anos não vale a mesma coisa.','Na compra a prazo, também existem juros, mesmo quando eles não aparecem escritos: compare o preço à vista com a soma das parcelas.'],
+ ['❄️','Juros compostos: a bola de neve','Nos juros compostos, os juros de cada mês entram na conta e passam a render juros também: são juros sobre juros. Com R$ 100 a 1% ao mês, você tem R$ 101 depois de 1 mês, R$ 102,01 depois de 2 meses, e assim por diante. A conta é: montante = valor inicial × (1 + taxa) elevado ao número de meses.','Quanto maior o prazo, mais forte fica a bola de neve. Por isso, começar cedo faz tanta diferença.'],
+ {sim:'form'},{sim:'tab'},
+ ['⚠️','O outro lado: quando você deve','A mesma bola de neve acontece com as dívidas, só que contra você. Uma dívida de R$ 1.000 que cresce 10% ao mês vira cerca de R$ 9.850 em 2 anos se nada for pago. O rotativo do cartão de crédito e o cheque especial estão entre os juros mais caros. Teste no simulador: coloque R$ 1.000 e 10% ao mês.','Pagar só o valor mínimo da fatura do cartão faz o resto da dívida entrar no rotativo, com juros altíssimos.'],
+ ()=>famCap(),
+ ['🛡️','Como usar o tempo a seu favor','• Comece a guardar cedo, mesmo que seja pouco.\n• Pague a fatura do cartão inteira.\n• Fuja do rotativo e do cheque especial.\n• Antes de parcelar, compare o preço à vista com o total das parcelas.\n• Se já está devendo, negocie logo: quanto mais tempo passa, maior a dívida.','Antes de pegar um empréstimo, peça o CET, o Custo Efetivo Total: ele mostra quanto o crédito custa de verdade, com juros e taxas.'],
+ ['🔗','Para saber mais','No site do Banco Central você encontra a Calculadora do Cidadão, que faz contas de juros, de financiamentos e de correção de valores.',''],
+ {sim:'anos'}],
+ fontes:[['Banco Central do Brasil: Estatísticas Monetárias e de Crédito','https://www.bcb.gov.br/estatisticas/estatisticasmonetariascredito'],['Revista Oeste: endividamento das famílias em setembro de 2026 (dados do BC)','https://revistaoeste.com/economia/endividamento-das-familias-se-mantem-proximo-do-recorde/'],['Gazeta do Povo: endividamento recorde de 50,1% em agosto (dados do BC)','https://www.gazetadopovo.com.br/economia/endividamento-familias-brasileiras-bate-novo-recorde-aleta-banco-central/'],['Gazeta do Povo: Peic de novembro de 2026 (CNC)','https://www.gazetadopovo.com.br/economia/endividamento-volta-subir-atinge-8-cada-10-familias-brasileiras/'],['Jornal do Comércio: inadimplência de 29,2% em novembro (CNC)','https://www.jornaldocomercio.com/economia/2026/12/1273445-endividamento-sobe-e-atinge-818-das-familias-em-novembro-inadimplencia-cai-para-292.html']],
+ quiz:[['O que são juros compostos?','Juros sobre juros',['Juros que nunca mudam','Juros só no primeiro mês']],
+  ['R$ 100 a 1% ao mês viram quanto depois de 2 meses?','R$ 102,01',['R$ 102,00','R$ 101,00']],
+  ['Em novembro de 2026, segundo a CNC, quantas famílias brasileiras tinham dívidas?','Cerca de 8 em cada 10',['Cerca de 1 em cada 10','Cerca de 3 em cada 10']]]}};
 /* presidente do BC: depois do fim do mandato, o texto manda conferir no site do BC */
 const BC0={nome:'Gabriel Galípolo',prof:'economista',ini:'2025-01-01',fim:'2028-12-31',ant:'Roberto Campos Neto, de 2019 a 2024, o primeiro com mandato fixo',atu:'2026-12-19'};
 const bcInfo=()=>BC0;
@@ -1411,13 +1429,13 @@ function presCap(){const b=bcInfo();
   return['👤','Quem é o presidente atual',`O mandato de ${b.nome} terminou em ${dLong(b.fim)}. Para saber quem é o presidente atual do Banco Central, consulte o site oficial do Banco Central do Brasil (www.bcb.gov.br).`,'O presidente do Banco Central muda a cada 4 anos, sempre no dia 1º de janeiro do 3º ano do mandato do Presidente da República.']}
 const modNome=id=>MODMAP[id]?MODMAP[id].nome:LEIT[id]?'📚 Leitura: '+LEIT[id].titulo:id;
 const modIc=id=>MODMAP[id]?MODMAP[id].ic:LEIT[id]?LEIT[id].ic:'';
-function biblioteca(){const a=me();a.lidos=a.lidos||{};
+function biblioteca(){const a=me();a.lidos=a.lidos||{};if(U.tipo==='aluno')finalRetoma(a);
   $('#leitbody').innerHTML=`<div class="lhead"><button class="btn ghost" data-lb="inicio">← Início</button></div><h2 class="sec" style="margin-top:12px">📚 Biblioteca do Poupa</h2><p class="mut small">Leia para ganhar medalhas!</p>
-  ${Object.entries(LEIT).map(([id,l],n)=>`<button class="card bitem" data-lt="${id}"><span class="bic">${l.ic}</span><span><b>${n+1}) ${l.titulo}</b><br><span class="small mut">${l.resumo}</span><br><span class="small">${a.lidos[id]?'✅ Lido em '+fdate(a.lidos[id]):'📖 Cerca de 5 minutos'}</span></span></button>`).join('')}`;
+  ${Object.entries(LEIT).map(([id,l],n)=>`<button class="card bitem" data-lt="${id}"><span class="bic">${l.ic}</span><span><b>${n+1}) ${l.titulo}</b><br><span class="small mut">${l.resumo}</span><br><span class="small">${a.lidos[id]?'✅ Lido em '+fdate(a.lidos[id]):'📖 Cerca de 5 minutos'}</span></span></button>`).join('')}${finalCard(a)}`;
   show('leit')}
 let LT_=null;
 /* ===== dados ao vivo do Banco Central (SGS) ===== */
-const BCS={selic:432,ipca:13522,dolar:1,dbgg:13762,dbggr:13761};
+const BCS={selic:432,ipca:13522,dolar:1,dbgg:13762,dbggr:13761,endiv:29037,compr:29034};
 let BCV={};try{BCV=JSON.parse(localStorage.getItem('dnm_bcv')||'{}')}catch(e){}
 let BCT=0;
 function bcAtualiza(){if(!window.fetch||BCV.t&&Date.now()-BCV.t<6*36e5&&Object.keys(BCS).every(k=>BCV[k])||Date.now()-BCT<6e5)return;BCT=Date.now();
@@ -1436,6 +1454,112 @@ function divCap(){const p=BCV.dbgg,r=BCV.dbggr,ok=p&&r&&p.d===r.d;
    'Fonte: Banco Central do Brasil, Estatísticas Fiscais'+(ok?', consultado em '+p.c.split('-').reverse().join('/'):'')+'. O dado de cada mês sai cerca de 30 a 40 dias depois.']}
 [['L_selic','selic'],['L_copom','selic'],['L_infl','ipca'],['L_dolar','dolar']].forEach(([k,t])=>{const c=LEIT[k]&&LEIT[k].cap;if(c)c.splice(c.length-1,0,()=>vivoCap(t))});
 setTimeout(bcAtualiza,1500);
+/* ===== simulador de juros compostos ===== */
+const brlR=v=>brl(v*100);
+let SIMJ={v:1000,t:1};try{SIMJ=Object.assign(SIMJ,JSON.parse(localStorage.getItem('dnm_simj')||'{}'))}catch(e){}
+const simOk=()=>SIMJ.v>0&&SIMJ.t>=0;
+const simM=n=>SIMJ.v*Math.pow(1+SIMJ.t/100,n);
+function simGraf(){if(!simOk())return'';const W=320,H=150,N=24,mx=simM(N),bw=W/(N+1);
+  let g='';for(let n=0;n<=N;n++){const m=simM(n),hc=Math.round(SIMJ.v/mx*(H-18)),hm=Math.round(m/mx*(H-18)),x=Math.round(n*bw+1);
+    g+=`<rect x="${x}" y="${H-hm}" width="${Math.max(2,bw-2)}" height="${hm-hc}" fill="#f2b705"/><rect x="${x}" y="${H-hc}" width="${Math.max(2,bw-2)}" height="${hc}" fill="#2f9e44"/>`}
+  return`<svg viewBox="0 0 ${W} ${H+16}" width="100%" role="img" aria-label="Gráfico do montante em 24 meses">${g}<text x="0" y="${H+13}" font-size="11" fill="#667">mês 0</text><text x="${W}" y="${H+13}" font-size="11" fill="#667" text-anchor="end">mês 24</text></svg>
+  <div class="small" style="display:flex;gap:12px;justify-content:center"><span>🟩 valor inicial</span><span>🟨 juros</span></div>`}
+function simRes(){return simOk()?`<div class="mres"><div>Em 2 anos: <b>${brlR(simM(24))}</b></div><div class="small">Juros ganhos: <b>${brlR(simM(24)-SIMJ.v)}</b></div></div>`:'<p class="mut">Digite o valor e a taxa.</p>'}
+function simHTML(p){
+  if(p.sim==='form')return`<div class="card lcard"><div class="lt"><span class="lic">🧮</span><h2>Simulador de juros</h2></div>
+    <div class="row"><div><label for="sjv">Valor inicial (R$)</label><input id="sjv" type="number" inputmode="decimal" min="1" step="0.01" value="${SIMJ.v||''}"></div>
+    <div><label for="sjt">Juros ao mês (%)</label><input id="sjt" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="${SIMJ.t}"></div></div>
+    <div id="sjg">${simGraf()}</div><div id="sjr">${simRes()}</div><p class="small mut" style="margin:4px 0 0">Nas próximas telas, veja a tabela mês a mês.</p></div>`;
+  if(p.sim==='tab'){let r='';for(let n=p.a;n<=p.b;n++)r+=`<tr><td>${n}</td><td>${brlR(simM(n)-simM(n-1))}</td><td><b>${brlR(simM(n))}</b></td></tr>`;
+    return`<div class="card lcard"><div class="lt"><span class="lic">📋</span><h2>Mês a mês (${p.a} a ${p.b})</h2></div><p class="small mut" style="margin:0 0 6px">${brlR(SIMJ.v)} a ${nBR(SIMJ.t,2)}% ao mês</p>
+    <table class="stab"><thead><tr><th>Mês</th><th>Juros do mês</th><th>Montante</th></tr></thead><tbody>${r}</tbody></table></div>`}
+  if(p.sim==='anos'){let r='';for(let y=1;y<=10;y++)r+=`<tr><td>${y} ${y>1?'anos':'ano'}</td><td><b>${brlR(simM(12*y))}</b></td></tr>`;
+    return`<div class="card lcard"><div class="lt"><span class="lic">📅</span><h2>Em 10 anos</h2></div><p class="small mut" style="margin:0 0 6px">${brlR(SIMJ.v)} a ${nBR(SIMJ.t,2)}% ao mês, sem novos depósitos nem saques</p>
+    <table class="stab"><thead><tr><th>Prazo</th><th>Montante</th></tr></thead><tbody>${r}</tbody></table>
+    <p class="small" style="margin:6px 0 0">Em 10 anos, o dinheiro ficou <b>${nBR(simM(120)/SIMJ.v,1)} vezes</b> maior. Se fosse uma dívida, seria esse o tamanho dela.</p></div>`}
+  return''}
+document.addEventListener('input',e=>{if(e.target.id!=='sjv'&&e.target.id!=='sjt')return;
+  const v=parseFloat($('#sjv').value),t=parseFloat($('#sjt').value);SIMJ={v:v>0?Math.min(v,1e9):0,t:t>=0?Math.min(t,30):-1};
+  try{localStorage.setItem('dnm_simj',JSON.stringify(SIMJ))}catch(e){}$('#sjg').innerHTML=simGraf();$('#sjr').innerHTML=simRes()});
+function famCap(){const e=BCV.endiv,c=BCV.compr,ok=e&&c;const fm=x=>{const p=x.d.split('/');return MESN[+p[1]-1]+' de '+p[2]};
+  return['🏠','As famílias brasileiras endividadas',(ok?'Segundo o Banco Central, em '+fm(e)+' as dívidas das famílias com bancos e financeiras somavam '+nBR(e.v,1)+'% da renda de um ano inteiro, e as parcelas consumiam '+nBR(c.v,1)+'% da renda das famílias, um dos maiores níveis da história.':'Segundo o Banco Central, em setembro de 2026 as dívidas das famílias com bancos e financeiras somavam 50% da renda de um ano inteiro, perto do recorde, e as parcelas consumiam 29% da renda, o maior nível da série histórica.')+' E, segundo a pesquisa Peic, da CNC, em novembro de 2026 cerca de 8 em cada 10 famílias (81,8%) tinham dívidas, e 29,2% estavam com contas atrasadas. O cartão de crédito era a dívida mais comum.',
+   'Fontes: Banco Central do Brasil'+(ok?' (consultado em '+e.c.split('-').reverse().join('/')+')':'')+' e CNC, Pesquisa de Endividamento e Inadimplência do Consumidor (Peic).']}
+/* ===== Desafio Final da Biblioteca ===== */
+const QF=[
+['O que é inflação?','O aumento geral e contínuo dos preços',['A queda dos salários','O aumento do número de bancos']],
+['Qual é o índice oficial de inflação do Brasil?','IPCA',['PIB','Selic']],
+['Quem calcula o IPCA todo mês?','IBGE',['Banco Central','Receita Federal']],
+['Qual é o centro da meta de inflação, contínua desde 2025?','3% ao ano',['10% ao ano','0% ao ano']],
+['"Só hoje!" e "últimas unidades" são truques de propaganda para...','Fazer você decidir rápido, sem pensar',['Ajudar você a economizar','Informar o preço justo']],
+['A propaganda que se aproveita da falta de experiência das crianças é...','Abusiva e proibida pelo Código de Defesa do Consumidor',['Permitida em qualquer horário','Obrigatória nas escolas']],
+['Antes de uma compra por impulso, a melhor pergunta é...','"Eu preciso ou eu quero?"',['"Qual é a cor mais bonita?"','"Quantos amigos já têm?"']],
+['Por que o Banco Central é chamado de "banco dos bancos"?','Porque cuida dos bancos e do sistema financeiro, sem abrir conta para as pessoas',['Porque é o maior banco privado','Porque empresta dinheiro a qualquer pessoa']],
+['Qual é o objetivo principal do Banco Central?','Garantir a estabilidade dos preços, controlando a inflação',['Cobrar o Imposto de Renda','Decidir os gastos do governo']],
+['Desde 2021, o presidente do Banco Central tem...','Mandato fixo de 4 anos',['Mandato de 1 ano','Cargo vitalício']],
+['O que é a taxa Selic?','A taxa básica de juros da economia',['O preço do dólar','O imposto sobre compras']],
+['Quando a Selic sobe, o que costuma acontecer?','Empréstimos ficam mais caros e a inflação tende a cair',['Empréstimos ficam mais baratos','Todos os preços dobram']],
+['Quando a Selic sobe, o Tesouro Selic tende a...','Render mais',['Render menos','Deixar de existir']],
+['Quem define a meta da taxa Selic?','O Copom, do Banco Central',['O Congresso Nacional','A Receita Federal']],
+['Mais ou menos de quanto em quanto tempo o Copom se reúne?','A cada 45 dias',['Uma vez a cada 5 anos','Todos os dias']],
+['O que acontece quando alguém compra um título público?','Empresta dinheiro ao governo e recebe de volta com juros',['Vira dono de uma empresa','Paga uma multa']],
+['Em que ano o Brasil fez seu primeiro empréstimo externo, em Londres?','1824',['1964','2002']],
+['Desde 2002, qualquer pessoa pode comprar títulos públicos pela internet no...','Tesouro Direto',['Copom','INSS']],
+['Um número novo, com a foto de um parente, pede Pix urgente. O que fazer?','Ligar para o número antigo da pessoa e confirmar',['Mandar logo o dinheiro','Mandar só a metade']],
+['A voz e o número de um conhecido aparecem numa ligação pedindo dinheiro. Isso prova que é ele?','Não: golpistas conseguem imitar a voz e falsificar o número',['Sim, sempre','Sim, se for de dia']],
+['Caiu num golpe do Pix. O que fazer primeiro?','Avisar o banco e pedir a devolução pelo MED',['Esperar uma semana','Não contar para ninguém']],
+['O "banco" liga pedindo sua senha. O que fazer?','Desligar e falar com o banco pelos canais oficiais',['Falar a senha','Mandar a senha por mensagem']],
+['O que é ter o "nome sujo"?','Ter uma dívida registrada em cadastro de devedores',['Ter o nome escrito errado','Ter muitos amigos']],
+['O score de crédito é...','Uma nota que indica a chance de a pessoa pagar as contas em dia',['O salário da pessoa','A quantidade de cartões que ela tem']],
+['O que ajuda a manter o score alto?','Pagar as contas em dia',['Atrasar as contas','Usar todo o limite do cartão']],
+['O salário líquido é...','O que cai na conta depois dos descontos',['O salário combinado antes dos descontos','O 13º salário']],
+['Quanto a empresa deposita de FGTS todo mês?','8% do salário',['50% do salário','Nada']],
+['Depois de 12 meses de trabalho, quem tem carteira assinada tem direito a...','30 dias de férias, com um terço a mais',['Um ano de folga','Nenhum descanso']],
+['Quando o dólar sobe, produtos importados tendem a...','Ficar mais caros',['Ficar mais baratos','Sumir das lojas']],
+['Quem ganha quando o dólar sobe?','Quem exporta, como produtores de soja e carne',['Quem viaja para o exterior','Quem compra celular importado']],
+['Desde 1999, o câmbio no Brasil é...','Flutuante, mudando com a oferta e a procura',['Fixo, sempre igual','Decidido por sorteio']],
+['Quem administra o Imposto de Renda?','A Receita Federal',['O Banco Central','A B3']],
+['O que é a restituição do Imposto de Renda?','A devolução do imposto pago a mais',['Uma multa por atraso','Um empréstimo do governo']],
+['O que significam os 3 Rs do consumo consciente?','Reduzir, reutilizar e reciclar',['Ricos, rápidos e raros','Reclamar, rasgar e recomprar']],
+['Consertar um objeto antes de trocar por um novo...','Costuma sair mais barato e gera menos lixo',['Sempre sai mais caro','É proibido por lei']],
+['O que é o PIB?','A soma de todos os bens e serviços produzidos no país',['O total de impostos','A dívida do governo']],
+['Quando o PIB cai por dois trimestres seguidos, muitos economistas chamam de...','Recessão técnica',['Inflação','Superávit']],
+['O que é a Previdência Social?','Um sistema de proteção que garante renda a quem não pode trabalhar',['Um banco de investimentos','Um tipo de imposto sobre compras']],
+['Quem administra o Regime Geral de Previdência Social?','O INSS',['O Copom','A CVM']],
+['A previdência privada...','Complementa o INSS, mas não o substitui',['Substitui o INSS','É obrigatória para todos']],
+['Qual é a diferença entre o Tesouro Nacional e o Banco Central?','O Tesouro cuida do dinheiro do governo; o Banco Central, da moeda e dos juros',['São o mesmo órgão','O Banco Central decide os gastos do governo']],
+['O que é uma ação?','Um pedacinho de uma empresa',['Um empréstimo do banco','Um imposto']],
+['Qual órgão regula e fiscaliza o mercado de ações no Brasil?','A CVM',['O IBGE','O INSS']],
+['Uma corretora de fora oferece Forex pelas redes sociais. O que pensar?','É oferta irregular e de altíssimo risco',['É um investimento seguro','É garantido pelo Banco Central']],
+['Quem garante o valor de uma criptomoeda?','Ninguém: depende do que as pessoas aceitam pagar',['O Banco Central','O governo federal']],
+['Qual foi a primeira criptomoeda, criada em 2009?','Bitcoin',['Ethereum','Real digital']],
+['Lucro garantido com um "robô" de criptomoedas é sinal de...','Golpe',['Investimento seguro','Regra do Banco Central']],
+['O que são juros compostos?','Juros sobre juros',['Juros que nunca mudam','Juros só no primeiro mês']],
+['R$ 100 a 1% ao mês viram quanto depois de 2 meses?','R$ 102,01',['R$ 102,00','R$ 101,00']],
+['Pagar só o mínimo da fatura do cartão faz o resto da dívida...','Entrar no rotativo, com juros altíssimos',['Sumir no mês seguinte','Ficar sem juros']]];
+const FINAL_OK=a=>Object.keys(LEIT).every(k=>a.lidos&&a.lidos[k]);
+function finalCard(a){const ok=FINAL_OK(a),f=a.qf,n=Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length,N=Object.keys(LEIT).length;
+  return`<button class="card bitem bfinal${ok?'':' lock'}" data-final="1"><span class="bic">${ok?'🏆':'🔒'}</span><span><b>${N+1}) Desafio Final da Biblioteca</b><br><span class="small mut">${QF.length} perguntas sobre todas as leituras. Cada acerto vale 2 pontos no jogo.</span><br><span class="small">${f?'✅ Feito em '+fdate(f.d)+': '+f.ac+' acertos':ok?'⭐ Liberado! Você só pode fazer uma vez.':'🔒 Leia todos os tópicos para liberar ('+n+'/'+N+')'}</span></span></button>`}
+let QFS=null;
+function finalAbrir(){const a=me();if(U.tipo!=='aluno')return toast('O Desafio Final é feito pelos alunos.');
+  if(!FINAL_OK(a))return toast('🔒 Leia todos os tópicos da Biblioteca para liberar o Desafio Final.');
+  if(a.qf)return modal(`<div class="big">🏆</div><h2>Desafio Final concluído</h2><p>Você acertou <b>${a.qf.ac} de ${QF.length}</b> e ganhou <b>${a.qf.ac*2} pontos</b>.</p>`,[['Fechar',()=>{}]]);
+  modal(`<div class="big">🏆</div><h2>Desafio Final da Biblioteca</h2><p>São <b>${QF.length} perguntas</b> sobre tudo o que você leu. Cada acerto vale <b>2 pontos</b> no jogo.</p><p class="small mut">Você só pode fazer o desafio <b>uma vez</b>. Se sair no meio, o que já respondeu fica valendo. Seu professor vai ver o resultado.</p>`,[['Começar',()=>{QFS={i:0,r:[]};finalQ()}],['Agora não',()=>{}]])}
+function finalQ(){const a=me(),s=QFS;if(!s)return;
+  if(s.i>=QF.length)return finalFim();
+  const q=QF[s.i],op=shuf([q[1],...q[2]]);
+  modal(`<p class="small mut">Pergunta ${s.i+1} de ${QF.length}</p><div class="pbar"><i style="width:${Math.round(s.i/QF.length*100)}%"></i></div><h2>${esc(q[0])}</h2>`,op.map(o=>[o,()=>{const ok=o===q[1];s.r.push(ok?1:0);
+    a.qfp={r:s.r.join(''),d:today()};save();toast(ok?'✔ Certo! +2':'✘ Resposta: '+q[1]);s.i++;setTimeout(finalQ,ok?350:900)}]))}
+function finalFim(){const a=me(),s=QFS;QFS=null;const ac=s.r.reduce((x,y)=>x+y,0);
+  a.qf={ac,r:s.r.join(''),d:today()};delete a.qfp;gain(a,ac*2);medal(a,'final');if(ac>=40)medal(a,'final40');save();
+  modal(`<div class="big">🏆</div><h2>Você acertou ${ac} de ${QF.length}!</h2><p>Você ganhou <b>${ac*2} pontos</b> no jogo.</p><p class="small mut">${ac>=40?'Mandou muito bem!':ac>=25?'Bom resultado! Reler os tópicos ajuda a fixar.':'Que tal reler os tópicos da Biblioteca?'}</p>`,[['Fechar',()=>biblioteca()]])}
+function finalRetoma(a){if(a.qfp&&!a.qf){const r=a.qfp.r.split('').map(Number);if(r.length){const ac=r.reduce((x,y)=>x+y,0);a.qf={ac,r:a.qfp.r,d:a.qfp.d,inc:1};delete a.qfp;gain(a,ac*2);medal(a,'final');save()}}}
+function csvFinal(){const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>x.nick.localeCompare(y.nick));
+  const q=v=>{v=String(v==null?'':v);return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const H=['Aluno','Situação','Data','Acertos','Total de perguntas','Nota (0 a 10)','Pontos ganhos'].concat(QF.map((_,i)=>'P'+(i+1)));
+  const R=L.map(x=>{const f=x.qf;if(!f)return[x.nick,FINAL_OK(x)?'Liberado, não fez':'Bloqueado ('+Object.keys(LEIT).filter(k=>x.lidos&&x.lidos[k]).length+'/'+Object.keys(LEIT).length+' leituras)','','','','',''].concat(QF.map(()=>''));
+    return[x.nick,f.inc?'Concluído (saiu antes do fim)':'Concluído',f.d.split('-').reverse().join('/'),f.ac,QF.length,nBR(f.ac/QF.length*10,1),f.ac*2].concat(QF.map((_,i)=>f.r[i]==null?'':f.r[i]==='1'?'Certo':'Errado'))});
+  const txt='\ufeff'+[H].concat(R).map(r=>r.map(q).join(';')).join('\r\n');
+  try{const u=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download=`desafio-final-${RT.replace(/\s+/g,'-')}-${today()}.csv`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('⬇️ Planilha baixada')}catch(e){toast('Não foi possível baixar aqui.')}}
 let PG=null,PGK='';
 const capOf=(l,k)=>{const c0=l.cap[k];return typeof c0==='function'?c0():c0};
 function lerUnits(t){const U=[];String(t).split('\n').forEach((ln,j)=>{ln.split(/(?<=[.!?:])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ•"“(0-9])/).forEach((s,k)=>{if(s.trim())U.push({t:s.trim(),nl:j>0&&k===0})})});return U}
@@ -1443,7 +1567,8 @@ const joinU=u=>u.map((x,i)=>(i&&x.nl?'\n':i?' ':'')+x.t).join('');
 function lerHTML(id,p,i,n){const l=LEIT[id],a=me();a.lidos=a.lidos||{};
   let body;
   const FL=(l.fontes||[]).slice(p.f0||0,p.f1==null?undefined:p.f1),FH=FL.length?`<div class="fontes"><b>📚 FONTE${p.fp?' ('+p.fp+')':''}</b><ul>${FL.map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${esc(f[0])}</a></li>`).join('')}</ul></div>`:'';
-  if(p.fon){body=`<div class="card lcard"><div class="lt"><span class="lic">📚</span><h2>Fontes desta leitura</h2></div>${FH}</div>`}
+  if(p.sim){body=simHTML(p)}
+  else if(p.fon){body=`<div class="card lcard"><div class="lt"><span class="lic">📚</span><h2>Fontes desta leitura</h2></div>${FH}</div>`}
   else if(p.fim){body=`<div class="card lcard"><div class="lt"><span class="lic">🏁</span><h2>Fim da leitura</h2></div>
     <a class="btn bclink" href="${l.link}" target="_blank" rel="noopener">🔗 Site oficial: ${l.ln}</a>
     ${a.lidos[id]?`<div class="lido">✅ <b>Leitura concluída</b> em ${fdate(a.lidos[id])}</div><button class="btn ghost" data-lb="quiz" style="width:100%">📝 Teste o que você leu</button>`
@@ -1457,7 +1582,7 @@ function lerHTML(id,p,i,n){const l=LEIT[id],a=me();a.lidos=a.lidos||{};
 function lerCabe(){const nv=$('#nav'),lim=innerHeight-(nv&&!nv.hidden?nv.offsetHeight:0)-6,e=$('#leitbody .lnav');return !e||e.getBoundingClientRect().bottom<=lim}
 function lerPaginar(id){const l=LEIT[id],P=[],box=$('#leitbody');show('leit');
   const tenta=p=>{box.innerHTML=lerHTML(id,p,0,l.cap.length+2);return lerCabe()};
-  l.cap.forEach((_,k)=>{const c=capOf(l,k);if(!c)return;const U=lerUnits(c[2]);let cur=[];
+  l.cap.forEach((_,k)=>{const c=capOf(l,k);if(!c)return;if(c.sim){if(c.sim==='tab'){let z=[12,8,6].find(z=>tenta({c:k,sim:'tab',a:1,b:z}))||6;for(let a0=1;a0<=24;a0+=z)P.push({c:k,sim:'tab',a:a0,b:Math.min(24,a0+z-1)})}else P.push({c:k,sim:c.sim});return}const U=lerUnits(c[2]);let cur=[];
     U.forEach(u=>{const t=cur.concat([u]);if(!cur.length||tenta({c:k,txt:joinU(t)}))cur=t;else{P.push({c:k,txt:joinU(cur)});cur=[u]}});
     if(c[3]){if(tenta({c:k,txt:joinU(cur),sab:1}))P.push({c:k,txt:joinU(cur),sab:1});else{if(cur.length)P.push({c:k,txt:joinU(cur)});P.push({c:k,txt:'',sab:1})}}
     else P.push({c:k,txt:joinU(cur)})});
@@ -1469,15 +1594,15 @@ function ler(id,i){const key=id+'|'+innerWidth+'x'+innerHeight+'|'+(CFG.fs||0)+'
   if(!PG||PGK!==key){const old=PG&&LT_&&LT_.id===id?PG[LT_.i]:null;PG=lerPaginar(id);PGK=key;if(old){i=old.fim||old.fon?PG.length-1:PG.findIndex(p=>p.c===old.c)}}
   i=Math.max(0,Math.min(PG.length-1,i||0));LT_={id,i};const p=PG[i];
   $('#leitbody').innerHTML=lerHTML(id,p,i,PG.length);show('leit');
-  if(!p.fim&&!p.fon){const c=capOf(LEIT[id],p.c);fala(c[1]+'. '+(p.txt||'')+(p.sab?' Você sabia? '+c[3]:''))}}
+  if(!p.fim&&!p.fon&&!p.sim){const c=capOf(LEIT[id],p.c);fala(c[1]+'. '+(p.txt||'')+(p.sab?' Você sabia? '+c[3]:''))}}
 function quizLeit(id,k,ac){k=k||0;ac=ac||0;const Q=LEIT[id].quiz;if(k>=Q.length)return modal(`<div class="big">📝</div><h2>Você acertou ${ac} de ${Q.length}</h2><p>${ac===Q.length?'Leitura bem aproveitada!':'Que tal reler as telas para fixar?'}</p>`,[['Fechar',()=>ler(id,PG?PG.length-1:0)]]);
   const q=Q[k],op=shuf([q[1],...q[2]]);
   modal(`<p class="small mut">Pergunta ${k+1} de ${Q.length}</p><h2>${esc(q[0])}</h2>`,op.map(o=>[o,()=>{const ok=o===q[1];toast(ok?'✔ Certo!':'✘ Resposta: '+q[1]);quizLeit(id,k+1,ac+(ok?1:0))}]))}
-$('#leitbody').addEventListener('click',e=>{const t=e.target.closest('[data-lt]');if(t){PG=null;bcAtualiza();return ler(t.dataset.lt,0)}
+$('#leitbody').addEventListener('click',e=>{if(e.target.closest('[data-final]'))return finalAbrir();const t=e.target.closest('[data-lt]');if(t){PG=null;bcAtualiza();return ler(t.dataset.lt,0)}
   const b=e.target.closest('[data-lb]');if(!b)return;if(b.dataset.lb==='inicio'){if(TTS)speechSynthesis.cancel();return home()}if(!LT_)return;const v=b.dataset.lb,l=LEIT[LT_.id],a=me();
   if(v==='voltar'){if(TTS)speechSynthesis.cancel();return biblioteca()}
   if(v==='prox')return ler(LT_.id,LT_.i+1);if(v==='ant')return ler(LT_.id,LT_.i-1);
-  if(v==='ouvir'){const p=PG[LT_.i];if(p.fim||p.fon)return;const c=capOf(l,p.c);return fala(c[1]+'. '+(p.txt||'')+(p.sab?' Você sabia? '+c[3]:''))}
+  if(v==='ouvir'){const p=PG[LT_.i];if(p.fim||p.fon||p.sim)return;const c=capOf(l,p.c);return fala(c[1]+'. '+(p.txt||'')+(p.sab?' Você sabia? '+c[3]:''))}
   if(v==='quiz')return quizLeit(LT_.id);
   if(v==='lido'){a.lidos[LT_.id]=today();medal(a,'leitor');if(Object.keys(LEIT).every(k=>a.lidos[k]))medal(a,'bibli');tasksCheck(a,LT_.id,5);save();toast('✅ Leitura marcada como lida!');
     modal(`<div class="big">📚</div><h2>Leitura concluída!</h2><p>Seu professor já pode ver que você leu <b>${esc(l.titulo)}</b>.</p>`,[['📝 Teste o que você leu',()=>quizLeit(LT_.id)],['Fechar',()=>ler(LT_.id,LT_.i)]])}});
@@ -1502,10 +1627,10 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
   if(PT==='rel'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>y.total-x.total);
     const tk=DB.tarefas.filter(t=>t.turma===RT);
     h=`<label for="rt">Turma</label><select id="rt">${ts.map(t=>`<option ${t===RT?'selected':''}>${esc(t)}</option>`).join('')}</select>
-    <div class="card scroll"><table class="stack"><thead><tr><th>Aluno</th><th>Pontos</th><th>No ciclo</th><th>Módulos</th><th>Chefões</th><th>Acertos</th><th>Último acesso</th><th>Tarefas</th><th>Leituras</th></tr></thead><tbody>
+    <div class="card scroll"><table class="stack"><thead><tr><th>Aluno</th><th>Pontos</th><th>No ciclo</th><th>Módulos</th><th>Chefões</th><th>Acertos</th><th>Último acesso</th><th>Tarefas</th><th>Leituras</th><th>Desafio Final</th></tr></thead><tbody>
     ${L.length?L.map(x=>{const sd=daysSince(x.ult);const tot=x.ac+x.er;const mm=id=>{const s=x.mods[id];return !s?'—':s.boss?'🥇':s.done?(s.prata?'🥈':'🥉'):'Nível '+s.max};
-      return`<tr><td><b>${x.av} ${esc(x.nick)}</b><br><span class="small mut">${TRILHAS[x.trilha].nome}</span></td><td>${x.total}</td><td>${ptsC(x,cyc())}</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].done).length}/15</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].boss).length}</td><td>${tot?Math.round(x.ac/tot*100)+'% de '+tot:'—'}</td><td class="${sd>=5?'warn':''}">${sd===0?'Hoje':sd+' dias'}${sd>=5?' ⚠️':''}</td><td>${tk.filter(t=>feito(t,x)).length}/${tk.length}</td><td>${Object.keys(LEIT).map(k=>x.lidos&&x.lidos[k]?'✅ '+LEIT[k].titulo:'—').join('<br>')}</td></tr>`}).join(''):'<tr><td colspan="9" class="mut">Nenhum aluno nesta turma ainda.</td></tr>'}
-    </tbody></table></div><p class="small mut">⚠️ marca quem está há 5 dias ou mais sem jogar.</p>${L.length?'<button class="btn" data-a="csv" style="width:100%">⬇️ Baixar planilha da turma (Excel / Google Planilhas)</button>':''}`}
+      return`<tr><td><b>${x.av} ${esc(x.nick)}</b><br><span class="small mut">${TRILHAS[x.trilha].nome}</span></td><td>${x.total}</td><td>${ptsC(x,cyc())}</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].done).length}/15</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].boss).length}</td><td>${tot?Math.round(x.ac/tot*100)+'% de '+tot:'—'}</td><td class="${sd>=5?'warn':''}">${sd===0?'Hoje':sd+' dias'}${sd>=5?' ⚠️':''}</td><td>${tk.filter(t=>feito(t,x)).length}/${tk.length}</td><td>${Object.keys(LEIT).filter(k=>x.lidos&&x.lidos[k]).length}/${Object.keys(LEIT).length}</td><td>${x.qf?'<b>'+x.qf.ac+'/'+QF.length+'</b><br><span class="small mut">nota '+nBR(x.qf.ac/QF.length*10,1)+'</span>':'—'}</td></tr>`}).join(''):'<tr><td colspan="10" class="mut">Nenhum aluno nesta turma ainda.</td></tr>'}
+    </tbody></table></div><p class="small mut">⚠️ marca quem está há 5 dias ou mais sem jogar.</p>${L.length?'<button class="btn" data-a="csv" style="width:100%">⬇️ Baixar planilha da turma (Excel / Google Planilhas)</button><button class="btn gold" data-a="csvf" style="width:100%;margin-top:8px">🏆 Baixar planilha do Desafio Final</button>':''}`}
   $('#painelbody').innerHTML=`<h2 class="sec" style="margin-top:4px">🧑‍🏫 Painel ${adm?'do administrador':'do professor'}</h2>
     <div class="tabs" id="ptabs">${tabs.map(t=>`<button data-p="${t[0]}" class="${t[0]===PT?'on':''}">${t[1]}</button>`).join('')}</div>${h}
     <p class="foot">${FS?'🟢 Dados online':'Versão de teste: dados deste aparelho'}</p>`;
@@ -1514,6 +1639,7 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
 $('#painelbody').addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t){PT=t.dataset.p;return painel()}
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='csv')return csvTurma();
+  if(a==='csvf')return csvFinal();
   if(a==='addp'){const n=$('#np').value.trim();if(!/^[A-Za-zÀ-ÿ]{2,20}$/.test(n))return toast('Use só letras, sem espaço.');
     if(n.toUpperCase()==='SONI'||DB.profs.some(p=>p.toUpperCase()===n.toUpperCase()))return toast('Esse nome já existe.');DB.profs.push(n);save();toast('Professor cadastrado');painel()}
   if(a==='delp'){const n=DB.profs[+b.dataset.i];modal(`<h2>Remover ${esc(n)}?</h2><p>Ele não conseguirá mais entrar como professor.</p>`,[['Remover',()=>{DB.profs.splice(+b.dataset.i,1);save();painel()}],['Cancelar',()=>{}]])}
