@@ -392,7 +392,7 @@ const MEDALS=[
  ['boss_m2','🤑','Venceu Seu Gastão','Venceu o chefão do Módulo 2'],
  ['cof3','🐷','Cofrinho de 3 dias','Jogou 3 dias seguidos'],
  ['cof7','🏦','Cofrinho de 7 dias','Jogou 7 dias seguidos'],
- ['mil','💰','Mil Moralzinhas','Juntou 1.000 Moralzinhas'],
+ ['mil','💰','Quinhentas Moralzinhas','Juntou 500 pontos'],
  ['missao','🎯','Missão Cumprida','Cumpriu uma missão do dia'],
  ['tarefa','📘','Dever Cumprido','Concluiu uma tarefa do professor']];
 [['m3','🧾','Mestre do Troco'],['m4','🫙','Guardião dos Potes'],['m5','🎯','Meta Batida'],['m6','🛒','Rei da Barganha'],['m7','🍋','Empreendedor Mirim'],['m8','🕵️','Caçador de Golpes'],['m9','📊','Domador de Juros'],['m10','💳','Zero Dívidas'],['m11','🎈','Anti-Inflação'],['m12','🌳','Investidor de Primeira'],['m13','📜','Consumidor Consciente'],['m14','💼','Adulto na Moral'],['m15','🎲','Mês na Moral']].forEach(([id,ic,n],i)=>MEDALS.push([id,ic,n,'Conquistou o Módulo '+(i+3)]));
@@ -403,7 +403,7 @@ MEDALS.push(['leitor','📚','Leitor da Biblioteca','Concluiu a primeira leitura
 MEDALS.push(['final','🏆','Desafio Final','Fez o Desafio Final da Biblioteca'],['final40','🧠','Mestre da Biblioteca','Acertou 88% ou mais no Desafio Final']);
 MEDALS.push(['plan','🎯','Planejador','Salvou um plano em Minha meta'],['cert','📃','Certificado na Mão','Conquistou um certificado'],['familia','🏠','Missão em Família','Fez uma Missão para casa'],['familia5','👨‍👩‍👧','Família na Moral','Fez 5 Missões para casa']);
 MEDALS.push(['todos','👑','Magnata Completo','Conquistou os 15 módulos']);
-const PAT=[[0,'Moedinha'],[300,'Poupador'],[1000,'Esperto'],[2500,'Investidor'],[5000,'Magnata na Moral']];
+const PAT=[[0,'Moedinha'],[150,'Poupador'],[500,'Esperto'],[1250,'Investidor'],[2500,'Magnata na Moral']];
 const MIS=[
  {txt:'Conclua 1 nível de qualquer módulo',t:d=>d.levels>=1},
  {txt:'Conclua 3 níveis hoje',t:d=>d.levels>=3},
@@ -823,16 +823,16 @@ function ensureCycle(a){const c=cyc();if(!a.cic)a.cic={n:c,pts:0,done:{}};a.hist
 const ptsC=(x,k)=>x.cic&&x.cic.n===k?x.cic.pts:(x.hist&&x.hist[k])||0;
 function podio(L,k){return L.filter(x=>ptsC(x,k)>0).sort((x,y)=>ptsC(y,k)-ptsC(x,k)).slice(0,3)}
 function campMedals(a){if(a.staff)return;const c=cyc(),L=alunos();for(let k=c-1;k>=Math.max(0,c-6);k--){const i=podio(L,k).indexOf(a);if(i>=0)medal(a,'camp'+(i+1))}}
-function gain(a,p){ensureCycle(a);a.cic.pts+=p;a.moral+=p;a.total+=p;if(a.total>=1000)medal(a,'mil')}
+function gain(a,p){ensureCycle(a);a.cic.pts+=p;a.moral+=p;a.total+=p;if(a.total>=500)medal(a,'mil')}
 function fixA(a){if(a.total==null)a.total=a.moral;a.inv=a.inv||[];a.eq=a.eq||{};a.banco=a.banco||{s:0,last:today(),j:0};a.tf=a.tf||[];a.st=a.st||{};a.apr=a.apr||{};a.lidos=a.lidos||{};ensureCycle(a);return a}
 function medal(a,id){if(a.medals.includes(id))return;a.medals.push(id);const m=MEDALS.find(x=>x[0]===id);if(m)toast(`🏅 Nova medalha: ${m[2]}`)}
-function checkMission(a){const d=dly(a);if(!d.ok&&missao().t(d)){d.ok=true;gain(a,50);medal(a,'missao');toast('🎯 Missão do dia cumprida! +50')}}
+function checkMission(a){const d=dly(a);if(!d.ok&&missao().t(d)){d.ok=true;gain(a,25);medal(a,'missao');toast('🎯 Missão do dia cumprida! +25')}}
 function water(a){const t=today();if(a.cof.last===t)return;a.cof.days=a.cof.last===yest()?a.cof.days+1:1;a.cof.last=t;
-  const b=Math.min(100,a.cof.days*5);gain(a,b);toast(`🐷 Seu cofrinho rendeu +${b} (${a.cof.days} ${a.cof.days>1?'dias seguidos':'dia'})`);
+  const b=Math.min(50,Math.ceil(a.cof.days*2.5));gain(a,b);toast(`🐷 Seu cofrinho rendeu +${b} (${a.cof.days} ${a.cof.days>1?'dias seguidos':'dia'})`);
   if(a.cof.days>=3)medal(a,'cof3');if(a.cof.days>=7)medal(a,'cof7')}
 const tkMeta=t=>t.mod==='QF'?'ler todos os tópicos e concluir o desafio':LEIT[t.mod]?'ler e marcar como lido':t.nivel>=5?'completar o módulo':'chegar ao nível '+t.nivel;
 const feito=(t,x)=>(x.tf&&x.tf.includes(t.id))||(t.feitos||[]).includes(x.nick);
-function tasksCheck(a,mid,lv){if(a.staff)return;DB.tarefas.filter(t=>t.turma===a.turma&&t.mod===mid&&lv>=t.nivel&&today()<=t.prazo&&!feito(t,a)).forEach(t=>{a.tf=a.tf||[];a.tf.push(t.id);if(t.des){gain(a,50);medal(a,'desafio');toast('🔥 Desafio da semana cumprido! +50')}else{gain(a,20);medal(a,'tarefa');toast('📘 Tarefa concluída! +20')}})}
+function tasksCheck(a,mid,lv){if(a.staff)return;DB.tarefas.filter(t=>t.turma===a.turma&&t.mod===mid&&lv>=t.nivel&&today()<=t.prazo&&!feito(t,a)).forEach(t=>{a.tf=a.tf||[];a.tf.push(t.id);if(t.des){gain(a,25);medal(a,'desafio');toast('🔥 Desafio da semana cumprido! +25')}else{gain(a,10);medal(a,'tarefa');toast('📘 Tarefa concluída! +10')}})}
 const turmaList=()=>['CONVIDADO',...DB.turmas.map(t=>t.nome).sort((x,y)=>x.localeCompare(y,'pt'))];
 const alunos=()=>Object.values(DB.alunos).filter(x=>!x.staff);
 function novo(nick,turma,trilha,av,staff){return{nick,turma,trilha,av,staff:!!staff,moral:0,total:0,inv:[],eq:{},banco:{s:0,last:today(),j:0},ac:0,er:0,partidas:0,ult:today(),mods:{},medals:[],cof:{last:null,days:0},daily:null}}
@@ -901,7 +901,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   const cp=ptsC(a,cyc());
   const trophy=s=>!s||!s.done?'':(s.boss?'🥇':s.prata?'🥈':'🥉')+(s.bossAvail?' 👹':'');
   $('#homebody').innerHTML=`${instCard()}
-  ${des.map(t=>{const ok=feito(t,a),al=alunos().filter(x=>x.turma===t.turma),fz=al.filter(x=>feito(t,x)).length;return`<div class="card desf"><b>🔥 Desafio da semana</b><div>${modIc(t.mod)} ${modNome(t.mod)}: ${tkMeta(t)}</div><div class="small">${ok?'✅ Você cumpriu! +50':'Vale +50 · até '+fdate(t.prazo)} · ${fz} de ${al.length} da turma já cumpriram</div></div>`}).join('')}
+  ${des.map(t=>{const ok=feito(t,a),al=alunos().filter(x=>x.turma===t.turma),fz=al.filter(x=>feito(t,x)).length;return`<div class="card desf"><b>🔥 Desafio da semana</b><div>${modIc(t.mod)} ${modNome(t.mod)}: ${tkMeta(t)}</div><div class="small">${ok?'✅ Você cumpriu! +25':'Vale +25 · até '+fdate(t.prazo)} · ${fz} de ${al.length} da turma já cumpriram</div></div>`}).join('')}
   <div class="mini3">
     ${U.tipo==='aluno'?`<div class="mt" style="--b:#1e66f5"><b>🗓️ Ciclo ${cyc()+1}</b><span>${cp} pts · faltam ${cLeft()}d</span></div>`:''}
     <div class="mt" style="--b:#ff8fab"><b>${days>=7?'🏦':'🐷'} Cofrinho</b><span>${days?days+(days>1?' dias seguidos':' dia'):'Jogue hoje!'}${a.cof.last===today()?' ✅':''}</span></div>
@@ -961,7 +961,7 @@ function answer(ok,exp){
   if(!G||G.lock)return;G.lock=true;clearInterval(G.tm);const a=me(),d=dly(a);stat(a,ok);
   if(G.treino){if(ok){G.ac++;G.seq++}else{G.er++;G.seq=0}}
   else{if(ok){G.ac++;G.seq++;a.ac++;d.ac++;d.best=Math.max(d.best,G.seq);
-      if(!G.boss){let p=adj(Math.round(10*mult()));if(rpt(a))p=r10(p);gain(a,p);G.ganho+=p}
+      if(!G.boss){let p=adj(Math.round(5*mult()));if(rpt(a))p=r10(p);gain(a,p);G.ganho+=p}
       medal(a,'primeira');if(G.seq>=20)medal(a,'seq20');
       if(!G.boss&&G.seq%20===0){G.lives++;toast('❤️ +1 vida! 20 acertos seguidos')}}
     else{G.er++;G.lvlErr++;G.seq=0;a.er++;if(!G.boss)G.lives--}
@@ -981,17 +981,17 @@ function levelDone(){const x=MODMAP[G.mid],lv=G.lvl;const sf=G.sim?simFim():null
   if(G.treino){const tot=G.ac+G.er,nx=Math.min(5,lv+1);
     return modal(`<div class="big">🏋️</div><h2>Treino do nível ${lv} concluído</h2><p>Você acertou <b>${G.ac}</b> de ${tot}.</p>${sf?sf.html:tipHTML()}`,[...(lv<5?[['Treinar o nível '+nx,()=>startGame(G.mid,false,{treino:true,lvl:nx})]]:[]),['Treinar de novo',()=>startGame(G.mid,false,{treino:true,lvl:lv})],['Sair',home]])}
   const a=me(),s=modS(a,G.mid),d=dly(a);
-  const rp=rpt(a);let b=adj(Math.round(30*mult()))+(sf&&sf.bom?adj(Math.round(20*mult())):0);if(rp)b=r10(b);gain(a,b);G.ganho+=b;d.levels++;if(G.mid==='m2')d.m2++;
+  const rp=rpt(a);let b=adj(Math.round(15*mult()))+(sf&&sf.bom?adj(Math.round(10*mult())):0);if(rp)b=r10(b);gain(a,b);G.ganho+=b;d.levels++;if(G.mid==='m2')d.m2++;
   medal(a,'nivel');if(G.lvlErr===0)medal(a,'perfeito');s.max=Math.max(s.max,lv);if(!G.treino){a.cic.lv=a.cic.lv||{};a.cic.lv[G.mid]=Math.max(a.cic.lv[G.mid]||0,lv)}
   water(a);tasksCheck(a,G.mid,lv);checkMission(a);
-  if(lv===5){ensureCycle(a);const rep=!!a.cic.done[G.mid];const bb=rep?Math.ceil(100*mult()*.1):Math.round(100*mult());gain(a,bb);G.ganho+=bb;a.cic.done[G.mid]=true;
+  if(lv===5){ensureCycle(a);const rep=!!a.cic.done[G.mid];const bb=rep?Math.ceil(50*mult()*.1):Math.round(50*mult());gain(a,bb);G.ganho+=bb;a.cic.done[G.mid]=true;
     s.done=true;s.bossAvail=true;if(G.er<=3)s.prata=true;medal(a,G.mid);if(MODS.every(x=>a.mods[x.id]&&a.mods[x.id].done))medal(a,'todos');a.partidas++;save();
     modal(`<div class="big">🏆</div><h2>Módulo conquistado!</h2>${sf?sf.html:''}<p>Você ganhou <b>${G.ganho}</b> Moralzinhas nesta partida.${rep?'<br><span class="small mut">Módulo já conquistado neste ciclo: o bônus valeu 10%.</span>':''}</p><p><b>${x.boss.ic} ${x.boss.nome}</b> te desafia: 5 perguntas contra o relógio. Errou, perdeu.</p>`,[['Enfrentar chefão',()=>startGame(G.mid,true)],['Agora não',home]])}
   else{save();modal(`<div class="big">⭐</div><h2>${G.sim?'Mês '+lv+' fechado!':'Nível '+lv+' concluído!'}</h2>${sf?sf.html:''}<p>+${b} de bônus${sf&&sf.bom&&!rp?' (inclui +'+adj(Math.round(20*mult()))+' por fechar sem dívidas)':''}${rp?' (nível já concluído neste ciclo: 10%)':''}. Total na partida: <b>${G.ganho}</b></p>${sf?'':tipHTML()}`,[[G.sim?'Próximo mês':'Próximo nível',()=>{G.lvl++;G.q=0;G.lvlErr=0;if(G.sim){G.sim=newSim(G.lvl);G.used=new Set()}nextQ();if(rpt(me()))toast('🔁 Nível '+G.lvl+' já concluído neste ciclo: os pontos valem 10%.')}]])}}
 function gameOver(){const a=me();a.partidas++;save();const mid=G.mid;
   modal(`<div class="big">💔</div><h2>Fim de jogo</h2><p>Você chegou ao nível ${G.lvl} e ganhou <b>${G.ganho}</b> Moralzinhas.</p>${U.tipo!=='aluno'?'<p class="small mut">Dica: use o <b>Treino</b> para praticar sem perder vidas.</p>':''}${tipHTML()}`,[['Jogar de novo',()=>startGame(mid,false)],...(U.tipo!=='aluno'?[['Treinar',()=>startGame(mid,false,{treino:true,lvl:Math.max(1,G.lvl)})]]:[]),['Início',home]])}
 function bossEnd(win){const a=me(),s=modS(a,G.mid),x=MODMAP[G.mid];s.bossAvail=false;clearInterval(G.tm);
-  if(win){ensureCycle(a);a.cic.bs=a.cic.bs||{};const p0=Math.round(200*mult()),p=a.cic.bs[G.mid]?r10(p0):p0;a.cic.bs[G.mid]=1;gain(a,p);s.boss=true;medal(a,'boss_'+G.mid);save();
+  if(win){ensureCycle(a);a.cic.bs=a.cic.bs||{};const p0=Math.round(100*mult()),p=a.cic.bs[G.mid]?r10(p0):p0;a.cic.bs[G.mid]=1;gain(a,p);s.boss=true;medal(a,'boss_'+G.mid);save();
     modal(`<div class="big">🥇</div><h2>Chefão derrotado!</h2><p>Você venceu <b>${x.boss.nome}</b> e ganhou <b>+${p}</b> Moralzinhas e o troféu de ouro.</p>`,[['Início',home]])}
   else{save();modal(`<div class="big">${x.boss.ic}</div><h2>O chefão venceu</h2><p>Conquiste o módulo de novo para ter outra chance contra <b>${x.boss.nome}</b>.</p>`,[['Início',home]])}}
 document.addEventListener('click',e=>{if(e.target.id==='spk'&&G&&G.cur)return falaQ(G.cur);if(e.target.id!=='quit'||!G)return;
@@ -1611,7 +1611,7 @@ const QFV=[
 /* ids: M1..M40 e V1..V10 */
 const QFI=QFM.map((_,i)=>'M'+(i+1)).concat(QFV.map((_,i)=>'V'+(i+1)));
 const qfGet=id=>{const n=+id.slice(1)-1;if(id[0]==='M'){const q=QFM[n];return{t:q[0],p:q[1],ok:q[2],op:shuf([q[2],...q[3]])}}const q=QFV[n];return{t:q[0],p:q[1],ok:q[2]?'Verdadeiro':'Falso',op:['Verdadeiro','Falso'],vf:1}};
-const QF_N=25,QF_PTS=4,QF_TENT=3,QF_SEG=15;
+const QF_N=25,QF_PTS=2,QF_TENT=3,QF_SEG=15;
 function qfSorteio(){const top=[...new Set(QFM.map(q=>q[0]))];let m=[];
   top.forEach(t=>{const c=QFM.map((q,i)=>i).filter(i=>QFM[i][0]===t);m.push(shuf(c)[0])});
   const resto=shuf(QFM.map((_,i)=>i).filter(i=>!m.includes(i)));m=m.concat(resto.slice(0,20-m.length));
@@ -1777,7 +1777,7 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
     <div class="tkh"><b>📚 Leituras da Biblioteca</b><button class="btn ghost" data-a="tkall" data-g="l" type="button">Marcar todas</button></div>${Object.entries(LEIT).map(([k,l])=>`<label class="tkit"><input type="checkbox" class="tkc" data-g="l" value="${k}"> ${l.ic} ${l.titulo}</label>`).join('')}
     <div class="tkh"><b>🏆 Quiz</b></div><label class="tkit"><input type="checkbox" class="tkc" data-g="q" value="QF"> 🏆 Desafio Final da Biblioteca <span class="small mut">(precisa ler todos os tópicos)</span></label></div>
     <label for="tp">Prazo</label><input id="tp" type="date" value="${(()=>{const d=new Date();d.setDate(d.getDate()+7);return ds(d)})()}">
-    <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input id="tdes" type="checkbox" style="width:24px;min-height:24px"> É o Desafio da semana (vale +50, dura 7 dias)</label>
+    <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input id="tdes" type="checkbox" style="width:24px;min-height:24px"> É o Desafio da semana (vale +25, dura 7 dias)</label>
     <button class="btn" data-a="addk" style="width:100%;margin-top:12px">Criar</button></div>
     <div class="card"><b>Tarefas criadas</b>${DB.tarefas.length?DB.tarefas.slice().reverse().map(t=>{const al=alunos().filter(x=>x.turma===t.turma),tot=al.length,fz=al.filter(x=>feito(t,x)).length;return`<div class="li"><span>${t.des?'🔥 Desafio · ':''}${esc(t.turma)} · ${modNome(t.mod)} · ${tkMeta(t)}<br><span class="small mut">até ${fdate(t.prazo)} · ${fz}/${tot} concluíram · por ${esc(t.autor)}</span></span>${adm||t.autor===U.nome?`<button class="btn ghost" data-a="delk" data-id="${t.id}">Excluir</button>`:''}</div>`}).join(''):'<p class="mut">Nenhuma tarefa ainda.</p>'}</div>`}
   if(PT==='hab'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];h=`<label for="rt">Turma</label><select id="rt">${ts.map(t=>`<option ${t===RT?'selected':''}>${esc(t)}</option>`).join('')}</select>${habHTML(RT)}`}
