@@ -46,6 +46,7 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 #cert .cfoot{font-size:12px;color:#667;margin-top:14px}#cert .cbt{display:flex;gap:8px;max-width:760px;margin:12px auto}
 @media print{body{zoom:1!important}body>*:not(#cert){display:none!important}#cert{position:static;padding:0}#cert .noprint{display:none!important}@page{size:A4 landscape;margin:12mm}}
 .stab{width:100%;border-collapse:collapse;font-size:15px}.stab th,.stab td{padding:4px 6px;border-bottom:1px solid #e6ecf2;text-align:right}.stab th:first-child,.stab td:first-child{text-align:left}.stab th{font-size:13px;color:#556}
+.stab.cmp{font-size:13px}.stab.cmp td,.stab.cmp th{padding:1px 6px}
 .bfinal{border:3px solid #e0a800;background:#fffbea}.bfinal.lock{opacity:.75;border-style:dashed}
 #modal .pbar{background:#e6ecf2;margin:4px 0 10px}
 </style>
@@ -1459,7 +1460,8 @@ const brlR=v=>brl(v*100);
 let SIMJ={v:1000,t:1};try{SIMJ=Object.assign(SIMJ,JSON.parse(localStorage.getItem('dnm_simj')||'{}'))}catch(e){}
 const simOk=()=>SIMJ.v>0&&SIMJ.t>=0;
 const simM=n=>SIMJ.v*Math.pow(1+SIMJ.t/100,n);
-function simGraf(){if(!simOk())return'';const W=320,H=150,N=24,mx=simM(N),bw=W/(N+1);
+let SIMH=150;
+function simGraf(){if(!simOk())return'';const W=320,H=SIMH,N=24,mx=simM(N),bw=W/(N+1);
   let g='';for(let n=0;n<=N;n++){const m=simM(n),hc=Math.round(SIMJ.v/mx*(H-18)),hm=Math.round(m/mx*(H-18)),x=Math.round(n*bw+1);
     g+=`<rect x="${x}" y="${H-hm}" width="${Math.max(2,bw-2)}" height="${hm-hc}" fill="#f2b705"/><rect x="${x}" y="${H-hc}" width="${Math.max(2,bw-2)}" height="${hc}" fill="#2f9e44"/>`}
   return`<svg viewBox="0 0 ${W} ${H+16}" width="100%" role="img" aria-label="Gráfico do montante em 24 meses">${g}<text x="0" y="${H+13}" font-size="11" fill="#667">mês 0</text><text x="${W}" y="${H+13}" font-size="11" fill="#667" text-anchor="end">mês 24</text></svg>
@@ -1474,9 +1476,9 @@ function simHTML(p){
     return`<div class="card lcard"><div class="lt"><span class="lic">📋</span><h2>Mês a mês (${p.a} a ${p.b})</h2></div><p class="small mut" style="margin:0 0 6px">${brlR(SIMJ.v)} a ${nBR(SIMJ.t,2)}% ao mês</p>
     <table class="stab"><thead><tr><th>Mês</th><th>Juros do mês</th><th>Montante</th></tr></thead><tbody>${r}</tbody></table></div>`}
   if(p.sim==='anos'){let r='';for(let y=1;y<=10;y++)r+=`<tr><td>${y} ${y>1?'anos':'ano'}</td><td><b>${brlR(simM(12*y))}</b></td></tr>`;
-    return`<div class="card lcard"><div class="lt"><span class="lic">📅</span><h2>Em 10 anos</h2></div><p class="small mut" style="margin:0 0 6px">${brlR(SIMJ.v)} a ${nBR(SIMJ.t,2)}% ao mês, sem novos depósitos nem saques</p>
-    <table class="stab"><thead><tr><th>Prazo</th><th>Montante</th></tr></thead><tbody>${r}</tbody></table>
-    <p class="small" style="margin:6px 0 0">Em 10 anos, o dinheiro ficou <b>${nBR(simM(120)/SIMJ.v,1)} vezes</b> maior. Se fosse uma dívida, seria esse o tamanho dela.</p></div>`}
+    return`<div class="card lcard"><div class="lt"><span class="lic">📅</span><h2>Em 10 anos</h2></div><p class="small mut" style="margin:0 0 6px">${brlR(SIMJ.v)} a ${nBR(SIMJ.t,2)}% ao mês${p.cmp?'':', sem novos depósitos nem saques'}</p>
+    <table class="stab${p.cmp?' cmp':''}"><thead><tr><th>Prazo</th><th>Montante</th></tr></thead><tbody>${r}</tbody></table>
+    <p class="small" style="margin:6px 0 0${p.cmp?';font-size:13px;line-height:1.25':''}">Em 10 anos, o dinheiro ficou <b>${nBR(simM(120)/SIMJ.v,1)} vezes</b> maior. Se fosse uma dívida, seria esse o tamanho dela.</p></div>`}
   return''}
 document.addEventListener('input',e=>{if(e.target.id!=='sjv'&&e.target.id!=='sjt')return;
   const v=parseFloat($('#sjv').value),t=parseFloat($('#sjt').value);SIMJ={v:v>0?Math.min(v,1e9):0,t:t>=0?Math.min(t,30):-1};
@@ -1567,7 +1569,7 @@ const joinU=u=>u.map((x,i)=>(i&&x.nl?'\n':i?' ':'')+x.t).join('');
 function lerHTML(id,p,i,n){const l=LEIT[id],a=me();a.lidos=a.lidos||{};
   let body;
   const FL=(l.fontes||[]).slice(p.f0||0,p.f1==null?undefined:p.f1),FH=FL.length?`<div class="fontes"><b>📚 FONTE${p.fp?' ('+p.fp+')':''}</b><ul>${FL.map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${esc(f[0])}</a></li>`).join('')}</ul></div>`:'';
-  if(p.sim){body=simHTML(p)}
+  if(p.sim){if(p.h)SIMH=p.h;body=simHTML(p)}
   else if(p.fon){body=`<div class="card lcard"><div class="lt"><span class="lic">📚</span><h2>Fontes desta leitura</h2></div>${FH}</div>`}
   else if(p.fim){body=`<div class="card lcard"><div class="lt"><span class="lic">🏁</span><h2>Fim da leitura</h2></div>
     <a class="btn bclink" href="${l.link}" target="_blank" rel="noopener">🔗 Site oficial: ${l.ln}</a>
@@ -1582,7 +1584,7 @@ function lerHTML(id,p,i,n){const l=LEIT[id],a=me();a.lidos=a.lidos||{};
 function lerCabe(){const nv=$('#nav'),lim=innerHeight-(nv&&!nv.hidden?nv.offsetHeight:0)-6,e=$('#leitbody .lnav');return !e||e.getBoundingClientRect().bottom<=lim}
 function lerPaginar(id){const l=LEIT[id],P=[],box=$('#leitbody');show('leit');
   const tenta=p=>{box.innerHTML=lerHTML(id,p,0,l.cap.length+2);return lerCabe()};
-  l.cap.forEach((_,k)=>{const c=capOf(l,k);if(!c)return;if(c.sim){if(c.sim==='tab'){let z=[12,8,6].find(z=>tenta({c:k,sim:'tab',a:1,b:z}))||6;for(let a0=1;a0<=24;a0+=z)P.push({c:k,sim:'tab',a:a0,b:Math.min(24,a0+z-1)})}else P.push({c:k,sim:c.sim});return}const U=lerUnits(c[2]);let cur=[];
+  l.cap.forEach((_,k)=>{const c=capOf(l,k);if(!c)return;if(c.sim){if(c.sim==='tab'){let z=[12,8,6].find(z=>tenta({c:k,sim:'tab',a:1,b:z}))||6;for(let a0=1;a0<=24;a0+=z)P.push({c:k,sim:'tab',a:a0,b:Math.min(24,a0+z-1)})}else if(c.sim==='form'){SIMH=150;if(!tenta({c:k,sim:'form'})){SIMH=95;if(!tenta({c:k,sim:'form'}))SIMH=60}P.push({c:k,sim:'form',h:SIMH})}else{const q={c:k,sim:c.sim};if(!tenta(q)){q.cmp=1}P.push(q)}return}const U=lerUnits(c[2]);let cur=[];
     U.forEach(u=>{const t=cur.concat([u]);if(!cur.length||tenta({c:k,txt:joinU(t)}))cur=t;else{P.push({c:k,txt:joinU(cur)});cur=[u]}});
     if(c[3]){if(tenta({c:k,txt:joinU(cur),sab:1}))P.push({c:k,txt:joinU(cur),sab:1});else{if(cur.length)P.push({c:k,txt:joinU(cur)});P.push({c:k,txt:'',sab:1})}}
     else P.push({c:k,txt:joinU(cur)})});
