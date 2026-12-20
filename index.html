@@ -1418,7 +1418,8 @@ let LT_=null;
 /* ===== dados ao vivo do Banco Central (SGS) ===== */
 const BCS={selic:432,ipca:13522,dolar:1};
 let BCV={};try{BCV=JSON.parse(localStorage.getItem('dnm_bcv')||'{}')}catch(e){}
-function bcAtualiza(){if(!window.fetch||BCV.t&&Date.now()-BCV.t<6*36e5)return;
+let BCT=0;
+function bcAtualiza(){if(!window.fetch||BCV.t&&Date.now()-BCV.t<6*36e5||Date.now()-BCT<6e5)return;BCT=Date.now();
   Object.entries(BCS).forEach(([k,n])=>{const ac=window.AbortController?new AbortController():null;const to=setTimeout(()=>ac&&ac.abort(),25000);
     fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.'+n+'/dados/ultimos/1?formato=json',ac?{signal:ac.signal}:{}).then(r=>r.ok?r.json():null).then(j=>{clearTimeout(to);
       const x=j&&j[0];const v=x&&parseFloat(x.valor);if(!x||!isFinite(v))return;BCV[k]={v,d:x.data,c:today()};BCV.t=Date.now();try{localStorage.setItem('dnm_bcv',JSON.stringify(BCV))}catch(e){}}).catch(()=>clearTimeout(to))})}
