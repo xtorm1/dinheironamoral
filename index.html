@@ -1415,6 +1415,21 @@ function biblioteca(){const a=me();a.lidos=a.lidos||{};
   ${Object.entries(LEIT).map(([id,l],n)=>`<button class="card bitem" data-lt="${id}"><span class="bic">${l.ic}</span><span><b>${n+1}) ${l.titulo}</b><br><span class="small mut">${l.resumo}</span><br><span class="small">${a.lidos[id]?'✅ Lido em '+fdate(a.lidos[id]):'📖 Cerca de 5 minutos'}</span></span></button>`).join('')}`;
   show('leit')}
 let LT_=null;
+/* ===== dados ao vivo do Banco Central (SGS) ===== */
+const BCS={selic:432,ipca:13522,dolar:1};
+let BCV={};try{BCV=JSON.parse(localStorage.getItem('dnm_bcv')||'{}')}catch(e){}
+function bcAtualiza(){if(!window.fetch||BCV.t&&Date.now()-BCV.t<6*36e5)return;
+  Object.entries(BCS).forEach(([k,n])=>{const ac=window.AbortController?new AbortController():null;const to=setTimeout(()=>ac&&ac.abort(),25000);
+    fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.'+n+'/dados/ultimos/1?formato=json',ac?{signal:ac.signal}:{}).then(r=>r.ok?r.json():null).then(j=>{clearTimeout(to);
+      const x=j&&j[0];const v=x&&parseFloat(x.valor);if(!x||!isFinite(v))return;BCV[k]={v,d:x.data,c:today()};BCV.t=Date.now();try{localStorage.setItem('dnm_bcv',JSON.stringify(BCV))}catch(e){}}).catch(()=>clearTimeout(to))})}
+const nBR=(v,c)=>v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
+const MESN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function vivoCap(t){const x=BCV[t];if(!x)return null;const cons='Dado do Banco Central, consultado em '+x.c.split('-').reverse().join('/')+'.';
+  if(t==='selic')return['📊','A Selic hoje','Segundo o Banco Central, a meta da taxa Selic definida pelo Copom está em '+nBR(x.v,2)+'% ao ano.','O número muda quando o Copom se reúne, cerca de 8 vezes por ano. '+cons];
+  if(t==='ipca'){const p=x.d.split('/');return['📊','A inflação hoje','Nos 12 meses até '+MESN[+p[1]-1]+' de '+p[2]+', a inflação medida pelo IPCA foi de '+nBR(x.v,2)+'%. Na média, o que custava R$ 100 um ano antes passou a custar cerca de R$ '+nBR(100+x.v,2)+'.','O IPCA de cada mês é divulgado pelo IBGE no mês seguinte. '+cons]}
+  if(t==='dolar')return['📊','O dólar hoje','No dia '+x.d+', o dólar comercial fechou em R$ '+nBR(x.v,2)+' (cotação de venda do Banco Central).','A cotação muda todos os dias úteis. '+cons];return null}
+[['L_selic','selic'],['L_copom','selic'],['L_infl','ipca'],['L_dolar','dolar']].forEach(([k,t])=>{const c=LEIT[k]&&LEIT[k].cap;if(c)c.splice(c.length-1,0,()=>vivoCap(t))});
+setTimeout(bcAtualiza,1500);
 let PG=null,PGK='';
 const capOf=(l,k)=>{const c0=l.cap[k];return typeof c0==='function'?c0():c0};
 function lerUnits(t){const U=[];String(t).split('\n').forEach((ln,j)=>{ln.split(/(?<=[.!?:])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ•"“(0-9])/).forEach((s,k)=>{if(s.trim())U.push({t:s.trim(),nl:j>0&&k===0})})});return U}
@@ -1436,7 +1451,7 @@ function lerHTML(id,p,i,n){const l=LEIT[id],a=me();a.lidos=a.lidos||{};
 function lerCabe(){const nv=$('#nav'),lim=innerHeight-(nv&&!nv.hidden?nv.offsetHeight:0)-6,e=$('#leitbody .lnav');return !e||e.getBoundingClientRect().bottom<=lim}
 function lerPaginar(id){const l=LEIT[id],P=[],box=$('#leitbody');show('leit');
   const tenta=p=>{box.innerHTML=lerHTML(id,p,0,l.cap.length+2);return lerCabe()};
-  l.cap.forEach((_,k)=>{const c=capOf(l,k),U=lerUnits(c[2]);let cur=[];
+  l.cap.forEach((_,k)=>{const c=capOf(l,k);if(!c)return;const U=lerUnits(c[2]);let cur=[];
     U.forEach(u=>{const t=cur.concat([u]);if(!cur.length||tenta({c:k,txt:joinU(t)}))cur=t;else{P.push({c:k,txt:joinU(cur)});cur=[u]}});
     if(c[3]){if(tenta({c:k,txt:joinU(cur),sab:1}))P.push({c:k,txt:joinU(cur),sab:1});else{if(cur.length)P.push({c:k,txt:joinU(cur)});P.push({c:k,txt:'',sab:1})}}
     else P.push({c:k,txt:joinU(cur)})});
@@ -1452,7 +1467,7 @@ function ler(id,i){const key=id+'|'+innerWidth+'x'+innerHeight+'|'+(CFG.fs||0)+'
 function quizLeit(id,k,ac){k=k||0;ac=ac||0;const Q=LEIT[id].quiz;if(k>=Q.length)return modal(`<div class="big">📝</div><h2>Você acertou ${ac} de ${Q.length}</h2><p>${ac===Q.length?'Leitura bem aproveitada!':'Que tal reler as telas para fixar?'}</p>`,[['Fechar',()=>ler(id,PG?PG.length-1:0)]]);
   const q=Q[k],op=shuf([q[1],...q[2]]);
   modal(`<p class="small mut">Pergunta ${k+1} de ${Q.length}</p><h2>${esc(q[0])}</h2>`,op.map(o=>[o,()=>{const ok=o===q[1];toast(ok?'✔ Certo!':'✘ Resposta: '+q[1]);quizLeit(id,k+1,ac+(ok?1:0))}]))}
-$('#leitbody').addEventListener('click',e=>{const t=e.target.closest('[data-lt]');if(t){PG=null;return ler(t.dataset.lt,0)}
+$('#leitbody').addEventListener('click',e=>{const t=e.target.closest('[data-lt]');if(t){PG=null;bcAtualiza();return ler(t.dataset.lt,0)}
   const b=e.target.closest('[data-lb]');if(!b)return;if(b.dataset.lb==='inicio'){if(TTS)speechSynthesis.cancel();return home()}if(!LT_)return;const v=b.dataset.lb,l=LEIT[LT_.id],a=me();
   if(v==='voltar'){if(TTS)speechSynthesis.cancel();return biblioteca()}
   if(v==='prox')return ler(LT_.id,LT_.i+1);if(v==='ant')return ler(LT_.id,LT_.i-1);
