@@ -48,6 +48,7 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .stab{width:100%;border-collapse:collapse;font-size:15px}.stab th,.stab td{padding:4px 6px;border-bottom:1px solid #e6ecf2;text-align:right}.stab th:first-child,.stab td:first-child{text-align:left}.stab th{font-size:13px;color:#556}
 .stab.cmp{font-size:13px}.stab.cmp td,.stab.cmp th{padding:1px 6px}
 .bfinal{border:3px solid #e0a800;background:#fffbea}.bfinal.lock{opacity:.75;border-style:dashed}
+#modal .aviso{background:#fff4e5;border-left:5px solid #e8590c;border-radius:10px;padding:10px;text-align:left;font-size:15px;line-height:1.4;margin:8px 0}
 #modal .pbar{background:#e6ecf2;margin:4px 0 10px}
 </style>
 </head>
@@ -1560,7 +1561,7 @@ let QFS=null;
 function finalAbrir(){const a=me();if(U.tipo!=='aluno')return toast('O Desafio Final é feito pelos alunos.');
   if(!FINAL_OK(a))return toast('🔒 Leia todos os tópicos da Biblioteca para liberar o Desafio Final.');
   if(a.qf)return modal(`<div class="big">🏆</div><h2>Desafio Final concluído</h2><p>Você acertou <b>${a.qf.ac} de ${QF.length}</b> e ganhou <b>${a.qf.ac*2} pontos</b>.</p>`,[['Fechar',()=>{}]]);
-  modal(`<div class="big">🏆</div><h2>Desafio Final da Biblioteca</h2><p>São <b>${QF.length} perguntas</b> sobre tudo o que você leu. Cada acerto vale <b>2 pontos</b> no jogo.</p><p class="small mut">Você só pode fazer o desafio <b>uma vez</b>. Se sair no meio, o que já respondeu fica valendo. Seu professor vai ver o resultado.</p>`,[['Começar',()=>{QFS={i:0,ord:shuf(QF.map((_,k)=>k)),r:QF.map(()=>'-')};finalQ()}],['Agora não',()=>{}]])}
+  modal(`<div class="big">🏆</div><h2>Desafio Final da Biblioteca</h2><p>São <b>${QF.length} perguntas</b> sobre tudo o que você leu. Cada acerto vale <b>2 pontos</b> no jogo.</p><div class="aviso"><b>⚠️ Antes de começar</b><br>• Você só pode fazer o desafio <b>uma vez</b>.<br>• Se fechar o app ou a página recarregar antes do fim, o desafio é <b>encerrado</b>: valem só as respostas já dadas, e <b>não dá para recomeçar</b>.<br>• Dá para fazer <b>sem internet</b>. As respostas ficam guardadas no aparelho e vão para o professor quando o app for aberto com internet. Até lá, não apague os dados do navegador nem desinstale o app.</div><p class="small mut">Seu professor vai ver o resultado.</p>`,[['Começar',()=>{QFS={i:0,ord:shuf(QF.map((_,k)=>k)),r:QF.map(()=>'-')};finalQ()}],['Agora não',()=>{}]])}
 function finalQ(){const a=me(),s=QFS;if(!s)return;
   if(s.i>=QF.length)return finalFim();
   const q=QF[s.ord[s.i]],op=shuf([q[1],...q[2]]);
@@ -1702,10 +1703,15 @@ if(window.firebase){
   Promise.race([Promise.all([FS.collection('dnm').doc('config').get(),FS.collection('alunos').get(),FS.collection('tarefas').get(),FS.collection('relatos').get().catch(()=>null)]),to]).then(([c,al,tk,rl])=>{
     DB.relatos=[];lastRl={};if(rl)rl.forEach(d=>{DB.relatos.push(d.data());lastRl[d.id]=1});DB.relatos.sort((x,y)=>x.id-y.id);
     const cd=c.exists?c.data():{};DB.pin=cd.pin||null;DB.profs=cd.profs||[];DB.turmas=cd.turmas||[];lastCfg=cfgJ();
+    const LOC=DB.alunos||{};let SK=null;try{SK=(JSON.parse(localStorage.getItem(KEY+'_s'))||{}).key}catch(e){}
     DB.alunos={};al.forEach(d=>{DB.alunos[d.id]=fixA(d.data());lastA[d.id]=JSON.stringify(DB.alunos[d.id])});
+    if(SK&&LOC[SK]){const l=fixA(LOC[SK]),sv=DB.alunos[SK];
+      if(!sv||l.total>sv.total){DB.alunos[SK]=l;delete lastA[SK]}
+      else if(l.qf&&!sv.qf){sv.qf=l.qf;delete sv.qfp;gain(sv,l.qf.ac*2);medal(sv,'final');if(l.qf.ac>=40)medal(sv,'final40');delete lastA[SK]}
+      else if(l.qfp&&!sv.qf&&!sv.qfp){sv.qfp=l.qfp;delete lastA[SK]}}
     DB.tarefas=[];lastTk={};tk.forEach(d=>{const t=d.data();DB.tarefas.push(t);lastTk[d.id]=JSON.stringify(t)});
     MEM=DB;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}
-    listen();bt.disabled=false;boot()
+    listen();bt.disabled=false;boot();if(U&&me())pushAluno(me())
   }).catch(()=>{FS=null;bt.disabled=false;toast('⚠️ Sem conexão com o servidor. Jogando neste aparelho.');boot()})
 }else boot();
 }
