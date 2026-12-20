@@ -403,7 +403,11 @@ const MIS=[
  {txt:'Faça 30 acertos hoje',t:d=>d.ac>=30}];
 
 /* Módulo 1: feirinha */
-const ITENS=[['🍿','Pipoca'],['🍦','Picolé'],['🥖','Pão'],['📒','Caderno'],['✏️','Lápis'],['🧃','Suco'],['⚽','Bola'],['🥟','Pastel'],['🖊️','Caneta'],['🍌','Bananas'],['🧸','Ursinho'],['🎒','Mochila'],['🍕','Pizza'],['🎮','Jogo'],['👟','Tênis'],['📚','Livro'],['🧢','Boné'],['🍫','Chocolate'],['🥤','Refri'],['🎟️','Cinema']];
+/* itens com faixa de preço realista, em reais: [ícone, nome, mínimo, máximo] */
+const ITENS=[['🍬','Bala',0.1,1],['🥖','Pão francês',0.5,2],['✏️','Lápis',1,5],['🖊️','Caneta',1.5,8],['🍦','Picolé',2,10],['🥤','Refrigerante',3,9.9],['🧃','Suco',3,12],['🍫','Chocolate',3,15],['🍿','Pipoca',3,15],['🍌','Dúzia de bananas',4,12],['🥟','Pastel',5,15],['📒','Caderno',8,40],['🎟️','Ingresso de cinema',15,50],['🧢','Boné',25,90],['🍕','Pizza',30,90],['📚','Livro',30,100],['🧸','Ursinho de pelúcia',30,120],['⚽','Bola',30,150],['🎒','Mochila',60,250],['👟','Par de tênis',80,400],['🎮','Jogo de videogame',100,350]];
+/* escolhe um item cuja faixa de preço contenha o valor (em centavos) */
+function itFor(c,L,ex){L=L||ITENS;const v=c/100;let ok=L.filter(x=>x!==ex&&v>=x[2]&&v<=x[3]);
+  if(!ok.length){const d=x=>v<x[2]?x[2]-v:v-x[3];const m=Math.min(...L.filter(x=>x!==ex).map(d));ok=L.filter(x=>x!==ex&&d(x)===m)}return pick(ok)}
 const DEN=[5,10,25,50,100,200,500,1000,2000,5000,10000];
 /* notas ilustradas: cor e animal de cada nota do Real */
 const NC={200:['#1f6fa8','#9fd0f0','🐢'],500:['#6f3f9c','#d4b3ef','🦢'],1000:['#b8322a','#f4aaa0','🦜'],2000:['#c48f00','#ffe48c','🐒'],5000:['#8c5220','#ecc093','🐆'],10000:['#1b5799','#a3c8f0','🐟']};
@@ -417,9 +421,9 @@ function genM1(lv,tr){
   let i=lv-1;if(tr!=='moedinha')i=Math.min(4,i+1);
   const c={...M1B[i]};if(tr!=='moedinha'&&lv===5)c.max=300;
   const troco=(tr==='investidor'&&lv>=3)||(tr==='cofrinho'&&lv===5);
-  const it=pick(ITENS);
   let price=rnd(Math.ceil(c.min*100/c.step),Math.floor(c.max*100/c.step))*c.step;
-  if(troco){price=Math.min(price,9800);const notes=[200,500,1000,2000,5000,10000].filter(n=>n>price);
+  if(troco)price=Math.min(price,9800);const it=itFor(price);
+  if(troco){const notes=[200,500,1000,2000,5000,10000].filter(n=>n>price);
     const paid=pick(notes.slice(0,2));return{t:'m1',it,price,paid,target:paid-price,dens:c.dens,troco:1,key:it[1]+price}}
   return{t:'m1',it,price,target:price,dens:c.dens,key:it[1]+price}}
 
@@ -454,14 +458,14 @@ const nextNote=(v,n=2)=>pick([200,500,1000,2000,5000,10000,20000].filter(x=>x>v)
 const SEM=['semana','semanas'],MES=['mês','meses'],COP=['copo','copos'],ITN=['item','itens'],ANO=['ano','anos'];
 
 /* M3 Troco certo */
-function genM3(lv){const a=it2();let p,pg;
+function genM3(lv){let p,pg,a;
   if(lv===1){p=rnd(1,9)*100;pg=1000}
   else if(lv===2){p=rnd(11,45)*100;pg=nextNote(p)}
   else if(lv===3){p=rnd(3,79)*50;pg=nextNote(p)}
   else if(lv===4){p=rnd(20,1900)*5;pg=nextNote(p)}
-  else{let b;do{b=it2()}while(b===a);const p1=rnd(40,1500)*5,p2=rnd(40,1500)*5;p=p1+p2;pg=nextNote(p);
+  else{const p1=rnd(40,1500)*5,p2=rnd(40,1500)*5;a=itFor(p1);const b=itFor(p2,null,a);p=p1+p2;pg=nextNote(p);
     return moneyQ(a[0]+b[0],`${a[1]} ${brl(p1)} + ${b[1]} ${brl(p2)}. Pagou com ${brl(pg)}. Qual o troco?`,pg-p,`Some: ${brl(p)}. Troco: ${brl(pg)} − ${brl(p)} = ${brl(pg-p)}.`,[pg-p1,pg-p+100])}
-  return moneyQ(a[0],`${a[1]} custa ${brl(p)}. Pagou com ${brl(pg)}. Qual o troco?`,pg-p,`${brl(pg)} − ${brl(p)} = ${brl(pg-p)}.`,[pg-p+100,pg-p-10])}
+  a=itFor(p);return moneyQ(a[0],`${a[1]} custa ${brl(p)}. Pagou com ${brl(pg)}. Qual o troco?`,pg-p,`${brl(pg)} − ${brl(p)} = ${brl(pg-p)}.`,[pg-p+100,pg-p-10])}
 
 /* M4 Os 3 potes */
 function genM4(lv){const h='🫙';
@@ -476,28 +480,28 @@ function genM4(lv){const h='🫙';
   return moneyQ(h,`Mesada de ${brl(m)} por mês. Guardando ${p===50?'a metade':p+'%'} todo mês, quanto você junta em ${k} meses?`,m*p/100*k,`Por mês: ${brl(m*p/100)}. Em ${k} meses: ${brl(m*p/100*k)}.`,[m*p/100,m*k])}
 
 /* M5 Meta no cofrinho */
-const METAS=[['🚲','Uma bicicleta'],['🎮','Um videogame'],['👟','Um tênis'],['📱','Um celular'],['🎸','Um violão'],['⚽','Uma chuteira'],['🛹','Um skate'],['🎧','Um fone'],['📚','Uma coleção de livros'],['🏕️','Um acampamento']];
-function genM5(lv){const [h,o]=pick(METAS);
-  if(lv<=2){const w=lv===1?rnd(2,10)*100:rnd(5,25)*100,k=lv===1?rnd(2,8):rnd(4,12);
+const METAS=[['🪁','Uma pipa',4,20],['📕','Um gibi',5,25],['🖍️','Uma caixa de lápis de cor',10,60],['🎟️','Um ingresso de cinema',15,50],['🧸','Um brinquedo',20,150],['📚','Um livro',30,100],['👕','Uma camiseta',30,100],['⚽','Uma bola',30,150],['🎧','Um fone de ouvido',40,300],['🎲','Um jogo de tabuleiro',50,250],['⚽','Uma chuteira',100,400],['👟','Um par de tênis',150,500],['🛹','Um skate',150,600],['🏕️','Um acampamento',200,1500],['🎸','Um violão',300,1000],['🚲','Uma bicicleta',500,2000],['📱','Um celular',800,3500],['🎮','Um videogame',2000,5000]];
+function genM5(lv){let h,o;const mt=c=>{[h,o]=itFor(c,METAS)};
+  if(lv<=2){const w=lv===1?rnd(2,10)*100:rnd(5,25)*100,k=lv===1?rnd(2,8):rnd(4,12);mt(w*k);
     return numQ(h,`${o} custa ${brl(w*k)}. Guardando ${brl(w)} por semana, quantas semanas leva?`,k,SEM,`${brl(w*k)} ÷ ${brl(w)} = ${k}.`)}
-  if(lv===3){const w=rnd(5,20)*100,k=rnd(3,10),P=w*k-rnd(1,w/100-1)*100;
+  if(lv===3){const w=rnd(5,20)*100,k=rnd(3,10),P=w*k-rnd(1,w/100-1)*100;mt(P);
     return numQ(h,`${o} custa ${brl(P)}. Guardando ${brl(w)} por semana, quantas semanas até conseguir?`,k,SEM,`Arredonde para cima: em ${k} semanas você junta ${brl(w*k)}.`,[k-1])}
-  if(lv===4){const w=rnd(5,20)*100,k=rnd(3,10),s=rnd(1,8)*500,P=s+w*k;
+  if(lv===4){const w=rnd(5,20)*100,k=rnd(3,10),s=rnd(1,8)*500,P=s+w*k;mt(P);
     return numQ(h,`${o} custa ${brl(P)}. Você já tem ${brl(s)} e guarda ${brl(w)} por semana. Quantas semanas faltam?`,k,SEM,`Falta ${brl(P-s)}. ${brl(P-s)} ÷ ${brl(w)} = ${k}.`,[Math.ceil(P/w)])}
-  const n=rnd(4,12),v=rnd(50,400)*100;
+  const n=rnd(4,12),v=rnd(50,400)*100;mt(n*v);
   return moneyQ(h,`Para ter ${brl(n*v)} em ${n} meses, quanto você precisa guardar por mês?`,v,`${brl(n*v)} ÷ ${n} = ${brl(v)}.`)}
 
 /* M6 Compra esperta */
 const LOJ=['Mercado Sol','Mercadinho Lua','Loja Estrela','Feira do Zé'];
-function genM6(lv){const a=it2();
-  if(lv===1){const x=rnd(8,40)*50,y=x+pick([-1,1])*rnd(1,6)*50,[l1,l2]=shuf(LOJ);const r=x<y?`${l1}: ${brl(x)}`:`${l2}: ${brl(y)}`;
+function genM6(lv){let a;
+  if(lv===1){const x=rnd(8,40)*50,y=x+pick([-1,1])*rnd(1,6)*50,[l1,l2]=shuf(LOJ);a=itFor(Math.min(x,y));const r=x<y?`${l1}: ${brl(x)}`:`${l2}: ${brl(y)}`;
     return bin(a[0],`${a[1]}: qual loja tem o menor preço?`,[`${l1}: ${brl(x)}`,`${l2}: ${brl(y)}`],r,'O menor preço é o mais barato: '+r+'.')}
-  if(lv===2){let u1,u2;do{u1=rnd(10,60)*10;u2=rnd(10,60)*10}while(Math.abs(u1-u2)<30);const o1=`2 por ${brl(2*u1)}`,o2=`3 por ${brl(3*u2)}`;
+  if(lv===2){let u1,u2;do{u1=rnd(10,60)*10;u2=rnd(10,60)*10}while(Math.abs(u1-u2)<30);a=itFor(Math.min(u1,u2));const o1=`2 por ${brl(2*u1)}`,o2=`3 por ${brl(3*u2)}`;
     return bin(a[0],`${a[1]}: qual pacote sai mais barato por unidade?`,[o1,o2],u1<u2?o1:o2,`Cada um: ${brl(u1)} no primeiro e ${brl(u2)} no segundo.`)}
-  if(lv===3){const p=rnd(2,20)*100;return moneyQ(a[0],`Promoção "leve 3, pague 2". ${a[1]} custa ${brl(p)}. Quanto você paga por 3?`,2*p,`Paga só 2: 2 × ${brl(p)} = ${brl(2*p)}.`,[3*p,p])}
+  if(lv===3){const p=rnd(2,20)*100;a=itFor(p);return moneyQ(a[0],`Promoção "leve 3, pague 2". ${a[1]} custa ${brl(p)}. Quanto você paga por 3?`,2*p,`Paga só 2: 2 × ${brl(p)} = ${brl(2*p)}.`,[3*p,p])}
   if(lv===4){const k=rnd(4,30)*50,b=2*k+pick([-1,1])*rnd(1,4)*50,o1=`500 g por ${brl(k)}`,o2=`1 kg por ${brl(b)}`;
     return bin('⚖️',`Arroz: qual compensa mais?`,[o1,o2],2*k<b?o1:o2,`500 g por ${brl(k)} dá ${brl(2*k)} o quilo.`)}
-  const p=rnd(4,40)*1000,d=pick([10,15,20,25,30,40]);
+  const p=rnd(4,40)*1000,d=pick([10,15,20,25,30,40]);a=itFor(p);
   return moneyQ(a[0],`${a[1]} de ${brl(p)} com ${d}% de desconto. Quanto você paga?`,p*(100-d)/100,`Desconto: ${brl(p*d/100)}. Paga ${brl(p*(100-d)/100)}.`,[p*d/100,p-d*100])}
 
 /* M7 Pequeno empreendedor */
@@ -592,10 +596,10 @@ function genM10(lv){const h='💳';
   return moneyQ(h,`Dívida de ${brl(D)} com juros compostos de ${i}% ao mês. Sem pagar por 2 meses, vira quanto?`,f,`Juro sobre juro: ${brl(D)} → ${brl(D*(100+i)/100)} → ${brl(f)}.`,[D+2*D*i/100])}
 
 /* M11 Inflação */
-function genM11(lv){const a=it2();
-  if(lv===1){const p=rnd(1,20)*100,d=rnd(1,8)*10;return moneyQ(a[0],`${a[1]} custava ${brl(p)}. Agora custa ${brl(p+d)}. Quanto subiu?`,d,`${brl(p+d)} − ${brl(p)} = ${brl(d)}.`)}
-  if(lv===2){const p=rnd(1,20)*1000,c=pick([10,20,25,50]);return pctQ(a[0],`${a[1]} custava ${brl(p)}. Agora custa ${brl(p*(100+c)/100)}. Subiu quantos por cento?`,c,`Subiu ${brl(p*c/100)}, que é ${c}% de ${brl(p)}.`)}
-  if(lv===3){const p=rnd(1,20)*1000,c=pick([5,10,20]);return moneyQ(a[0],`Com inflação de ${c}%, ${a[1].toLowerCase()} de ${brl(p)} passa a custar quanto?`,p*(100+c)/100,`${brl(p)} + ${c}% = ${brl(p*(100+c)/100)}.`,[p+c*100])}
+function genM11(lv){let a;
+  if(lv===1){const p=rnd(1,20)*100,d=rnd(1,8)*10;a=itFor(p);return moneyQ(a[0],`${a[1]} custava ${brl(p)}. Agora custa ${brl(p+d)}. Quanto subiu?`,d,`${brl(p+d)} − ${brl(p)} = ${brl(d)}.`)}
+  if(lv===2){const p=rnd(1,20)*1000,c=pick([10,20,25,50]);a=itFor(p);return pctQ(a[0],`${a[1]} custava ${brl(p)}. Agora custa ${brl(p*(100+c)/100)}. Subiu quantos por cento?`,c,`Subiu ${brl(p*c/100)}, que é ${c}% de ${brl(p)}.`)}
+  if(lv===3){const p=rnd(1,20)*1000,c=pick([5,10,20]);a=itFor(p);return moneyQ(a[0],`Com inflação de ${c}%, ${a[1].toLowerCase()} de ${brl(p)} passa a custar quanto?`,p*(100+c)/100,`${brl(p)} + ${c}% = ${brl(p*(100+c)/100)}.`,[p+c*100])}
   if(lv===4){const p=pick([200,400,500,1000]),c=pick([20,25,50]),np=p*(100+c)/100,M=np*rnd(3,12)+rnd(0,np/10-1)*10,n=Math.floor(M/np);
     return numQ('🛒',`Você tem ${brl(M)}. Cada item custava ${brl(p)} e subiu ${c}%. Quantos itens compra agora?`,n,ITN,`Novo preço: ${brl(np)}. ${brl(M)} ÷ ${brl(np)} = ${n} (sem sobra para outro).`,[Math.floor(M/p)])}
   const p=rnd(1,20)*10000,f=p*121/100;
@@ -637,7 +641,7 @@ const M13B=[['Prazo para reclamar de defeito em produto que dura pouco, como com
 function genM13(lv){const h='📜';
   if(lv<=2){const c=Math.random()<.5,t=pick(c?M13C:M13E);return bin(h,t,['✅ Certo','❌ Errado'],c?'✅ Certo':'❌ Errado',c?'Está certo!':'Está errado!')}
   if(lv<=4){const q=pick(M13B);return mk(h,q[0]+'?',q[1],q.slice(2),'O certo é: '+q[1]+'.')}
-  const a=it2(),p=rnd(1,20)*1000,i=pick([10,20,30,40]);
+  const p=rnd(1,20)*1000,a=itFor(p),i=pick([10,20,30,40]);
   return moneyQ(a[0],`${a[1]} de ${brl(p)} tem cerca de ${i}% de imposto no preço (valor de exemplo). Quanto é de imposto?`,p*i/100,`${i}% de ${brl(p)} = ${brl(p*i/100)}.`)}
 
 /* M14 Vida adulta */
@@ -696,7 +700,7 @@ m1:['O Real (R$) é o dinheiro do Brasil. Tem moedas de 5, 10, 25 e 50 centavos 
 m2:['Necessidade é o que precisamos para viver bem: comida, moradia, saúde e escola. Desejo é o que queremos, mas dá para esperar.','Comprar tênis porque o seu rasgou é necessidade. Comprar outro só porque está na moda é desejo.','Antes de comprar, pergunte: eu preciso ou eu quero? Às vezes, depende da situação.'],
 m3:['Troco é o dinheiro que volta quando você paga mais do que o preço.','O lanche custa R$ 12,50 e você paga com R$ 20,00. O troco é 20,00 menos 12,50, que dá R$ 7,50.','Faça a conta antes de pagar e sempre confira o troco.'],
 m4:['Dividir o dinheiro em potes ajuda a organizar: um pote para gastar, um para guardar e um para doar.','Mesada de R$ 50. Guardar a metade é R$ 25. Guardar 10% é R$ 5. Guardar 20% é R$ 10.','Para achar 10%, divida por 10. Para achar 20%, calcule 10% e dobre.'],
-m5:['Meta é um objetivo com valor e prazo: o quê, quanto e até quando.','Uma bicicleta de R$ 300. Guardando R$ 25 por semana, leva 300 dividido por 25, que dá 12 semanas.','Se a divisão não der exata, arredonde para cima: na última semana você completa a meta.'],
+m5:['Meta é um objetivo com valor e prazo: o quê, quanto e até quando.','Uma bicicleta de R$ 600. Guardando R$ 25 por semana, leva 600 dividido por 25, que dá 24 semanas.','Se a divisão não der exata, arredonde para cima: na última semana você completa a meta.'],
 m6:['Comprar bem é comparar antes: o preço em lojas diferentes e o preço de cada unidade.','2 sucos por R$ 6 dão R$ 3 cada. 3 sucos por R$ 8 dão menos de R$ 2,70 cada. O pacote de 3 sai mais barato por unidade.','Promoção só é boa se você já ia comprar aquilo.'],
 m7:['Quem vende precisa conhecer três números: o custo (o que gastou), o preço (o que cobra) e o lucro (o que sobra).','Gastou R$ 10 com limão e açúcar e vendeu R$ 25 de limonada. O lucro é 25 menos 10, que dá R$ 15.','Lucro é venda menos custo. Se o custo for maior que a venda, é prejuízo.'],
 m8:['O golpista usa pressa, medo ou prêmio para fazer você mandar dinheiro ou contar seus dados.','"Troquei de número, me faz um Pix urgente!" Antes de mandar, ligue para o número antigo da pessoa e confirme.','Nunca passe senha nem o código que chegou por SMS. O banco não pede isso.'],
