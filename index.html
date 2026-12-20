@@ -37,6 +37,14 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .row>*{flex:1}
 .foot{text-align:center;font-size:13px;color:var(--mut);margin:24px 0 8px}
 .badge{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2 .bibcard{font-size:16px;gap:6px}.row2 .bibcard span{margin-left:4px;white-space:nowrap}
+.card.casa{border-left:6px solid #2f9e44;background:#ebfbee;margin-top:10px}.card.casa>div{margin-top:4px}
+.mres{background:#f4f7fb;border-radius:12px;padding:10px;margin-top:10px;display:grid;gap:6px;text-align:left}
+#cert{position:fixed;inset:0;z-index:999;background:#fff;overflow:auto;padding:16px}#cert .cbox{max-width:760px;margin:0 auto;border:6px double #e0a800;border-radius:16px;padding:24px 20px;text-align:center;color:#13233a;background:#fffdf5}
+#cert h1{font-size:40px;margin:4px 0;color:#b5174f;letter-spacing:2px}#cert .ctop{font-weight:800;color:#2f9e44}#cert .cname{font-size:32px;font-weight:900;margin:6px 0;border-bottom:2px solid #e0a800;display:inline-block;padding:0 16px}
+#cert .cpig svg{width:90px;height:auto}#cert .cmods{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}#cert .cmods span{background:#ebfbee;border-radius:10px;padding:4px 8px;font-size:14px}
+#cert .cfoot{font-size:12px;color:#667;margin-top:14px}#cert .cbt{display:flex;gap:8px;max-width:760px;margin:12px auto}
+@media print{body{zoom:1!important}body>*:not(#cert){display:none!important}#cert{position:static;padding:0}#cert .noprint{display:none!important}@page{size:A4 landscape;margin:12mm}}
 </style>
 </head>
 <body>
@@ -374,6 +382,7 @@ MODS.slice(2).forEach(m=>MEDALS.push(['boss_'+m.id,m.boss.ic,'Venceu '+m.boss.no
 MEDALS.push(['compra1','🛍️','Primeira Compra','Comprou na lojinha'],['colecao','🧺','Colecionador','Tem 5 itens da loja'],['banco1','🏦','Primeiro Investimento','Guardou no Banco do Poupa'],['juros100','📈','Primeiros Juros','Recebeu juros do Banco do Poupa']);
 MEDALS.push(['camp1','🥇','Campeão do Ciclo','1º lugar geral num ciclo'],['camp2','🥈','Vice do Ciclo','2º lugar geral num ciclo'],['camp3','🥉','Pódio do Ciclo','3º lugar geral num ciclo'],['desafio','🔥','Desafio Cumprido','Cumpriu um Desafio da semana']);
 MEDALS.push(['leitor','📚','Leitor da Biblioteca','Concluiu a primeira leitura'],['bibli','🎓','Biblioteca Completa','Leu todas as leituras da Biblioteca']);
+MEDALS.push(['plan','🎯','Planejador','Salvou um plano em Minha meta'],['cert','📃','Certificado na Mão','Conquistou um certificado de trilha'],['familia','🏠','Missão em Família','Fez uma Missão para casa'],['familia5','👨‍👩‍👧','Família na Moral','Fez 5 Missões para casa']);
 MEDALS.push(['todos','👑','Magnata Completo','Conquistou os 15 módulos']);
 const PAT=[[0,'Moedinha'],[300,'Poupador'],[1000,'Esperto'],[2500,'Investidor'],[5000,'Magnata na Moral']];
 const MIS=[
@@ -876,13 +885,15 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   ${tasks.length?`<div class="card tk"><b>📘 Tarefas da turma</b>${tasks.map(t=>{const ok=feito(t,a);return`<div class="task"><span>${LEIT[t.mod]?modNome(t.mod)+': ler e marcar como lido':modNome(t.mod)+': chegar ao nível '+t.nivel}</span><span class="small">${ok?'✅ Feita':'até '+fdate(t.prazo)}</span></div>`}).join('')}</div>`:''}
   <p class="tip">🐷 <b>Dica na Moral:</b> ${esc(pick(TIPS))}</p>
   <button class="bibcard" id="bibb">📚 <b>Biblioteca do Poupa</b><span>${Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length}/${Object.keys(LEIT).length} ✅</span></button>
+  <div class="row2"><button class="bibcard" id="metab" style="background:#fff6d6;border-left-color:#e0a800">🎯 <b>Minha meta</b><span>${(()=>{const m=getMeta(a);if(!m)return'';const n=semanasMeta(m.p,m.w,0.01);return n>520?'':n+' sem.'})()}</span></button><button class="bibcard" id="certb" style="background:#f1e8ff;border-left-color:#7c3aed">📃 <b>Certificados</b><span>${TORD.filter(k=>certOk(a,k)).length}/3</span></button></div>
+  ${casaHTML(a)}
   <h2 class="sec">Módulos</h2>
   <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span><span class="ic">${x.ic}</span><b>${x.nome}</b><span>${x.desc}</span><span class="small">${x.rec==='Todas as trilhas'?'':'Indicado: '+x.rec}</span><span class="tr">${trophy(s)}${s&&s.max&&!s.done?'Nível '+s.max+'/5':''}</span></button>`}).join('')}</div>
   ${ajustesHTML()}
   ${U.tipo==='aluno'?'<button class="btn ghost" id="relb" style="width:100%;margin-top:12px">🚩 Relatar um problema ao professor</button>':''}
   <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.<br><a href="privacidade.html" style="color:var(--g)">Política de privacidade</a></p>`;
   show('home')}
-$('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
+$('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();if(e.target.closest('#metab'))return meta();if(e.target.closest('#certb'))return certs();if(e.target.closest('#casab'))return casaFeita();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
   if(!x.ok)return toast('🚧 Esse módulo chega nas próximas etapas!');
   const s=modS(me(),x.id),a=me();const abre=()=>modulo(x,s);
   if(!(a.apr&&a.apr[x.id]))return aula(x.id,abre);abre()});
@@ -1090,8 +1101,65 @@ function falaQ(q){if(!CFG.voz)return;let t='';
   else if(q.t==='typ')t=`${q.txt}. Digite a resposta.`;
   else t=`${q.txt}. `+q.opts.map((o,i)=>`Opção ${i+1}: ${o}.`).join(' ');
   if(G&&G.boss)t='Chefão! '+t;fala(t)}
+/* ===== Minha meta, certificados, missão para casa, letra e planilha ===== */
+const FSZ=[1,1.12,1.25,1.4];
+function aplicaFs(){document.body.style.zoom=FSZ[CFG.fs||0]}
+aplicaFs();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(!b)return;CFG.fs=Math.max(0,Math.min(FSZ.length-1,(CFG.fs||0)+(+b.dataset.fs)));saveCfg();aplicaFs();const s=$('#fsv');if(s)s.textContent=Math.round(FSZ[CFG.fs]*100)+'%'});
+function semanasMeta(P,w,j){let s=0,n=0;while(s<P&&n<521){s=s*(1+j)+w;n++}return n}
+function metaTxt(P,w){if(!(P>0)||!(w>0))return'<p class="mut">Digite o preço e quanto você consegue guardar por semana.</p>';
+  const n0=Math.ceil(P/w-1e-9),n1=semanasMeta(P,w,0.01);
+  const fm=n=>n>520?'mais de 10 anos':n+(n>1?' semanas':' semana')+(n>=5?' (uns '+Math.max(1,Math.round(n/4.3))+(Math.round(n/4.3)>1?' meses)':' mês)'):'');
+  return`<div class="mres"><div>🫙 Guardando no pote, sem juros: <b>${fm(n0)}</b></div><div>🏦 Guardando no Banco do Poupa, com juros: <b>${fm(n1)}</b></div>
+  ${n1<n0&&n0<=520?`<div>✨ Os juros adiantam sua meta em <b>${n0-n1} ${n0-n1>1?'semanas':'semana'}</b>.</div>`:''}
+  ${n0>520?'<div>💡 Tente guardar um pouco mais por semana ou escolha uma meta menor.</div>':''}</div>
+  <p class="small mut">Os juros de 1% por semana são do jogo. Na vida real, os rendimentos costumam ser bem menores.</p>`}
+const getMeta=a=>{try{return JSON.parse(localStorage.getItem('dnm_meta_'+a.nick)||'null')}catch(e){return null}};
+function meta(){const a=me(),m=getMeta(a)||{};
+  modal(`<div class="big">🎯</div><h2>Minha meta</h2><p class="small mut">Descubra quanto tempo falta para comprar o que você quer. Seu plano fica só neste aparelho.</p>
+  <label for="mn">O que você quer comprar?</label><input id="mn" maxlength="30" value="${esc(m.n||'')}" placeholder="Ex.: uma bola">
+  <div class="row"><div><label for="mp">Preço (R$)</label><input id="mp" type="number" inputmode="decimal" min="1" step="0.01" value="${m.p||''}"></div>
+  <div><label for="mw">Guardo por semana (R$)</label><input id="mw" type="number" inputmode="decimal" min="0.5" step="0.5" value="${m.w||''}"></div></div>
+  <div id="mres">${metaTxt(m.p,m.w)}</div>`,[['Salvar meu plano',()=>{const p=+$('#mp').value,w=+$('#mw').value;if(!(p>0&&w>0))return toast('Preencha o preço e quanto vai guardar.');
+    try{localStorage.setItem('dnm_meta_'+a.nick,JSON.stringify({n:$('#mn').value.trim().slice(0,30),p,w,d:today()}))}catch(e){}medal(a,'plan');save();toast('🎯 Plano salvo!');home()}],['Fechar',()=>{}]]);
+  const up=()=>{$('#mres').innerHTML=metaTxt(+$('#mp').value,+$('#mw').value)};$('#mp').oninput=up;$('#mw').oninput=up}
+const TORD=['moedinha','cofrinho','investidor'];
+const modsTrilha=k=>MODS.filter(m=>m.rec==='Todas as trilhas'||m.rec.includes(TRILHAS[k].nome));
+const certOk=(a,k)=>modsTrilha(k).every(m=>a.mods[m.id]&&a.mods[m.id].done);
+function certs(){const a=me();if(TORD.some(k=>certOk(a,k))){medal(a,'cert');save()}
+  modal(`<div class="big">📃</div><h2>Certificados</h2><p class="small mut">Conquiste todos os módulos indicados para uma trilha e ganhe o certificado.</p>
+  ${TORD.map(k=>{const L=modsTrilha(k),f=L.filter(m=>a.mods[m.id]&&a.mods[m.id].done).length,ok=f===L.length;return`<div class="li"><span>${TRILHAS[k].ic} <b>Trilha ${TRILHAS[k].nome}</b><br><span class="small mut">${f} de ${L.length} módulos conquistados</span></span>${ok?`<button class="btn" data-cert="${k}" style="flex:none">Ver</button>`:'<span class="small">🔒</span>'}</div>`}).join('')}`,[['Fechar',()=>{}]]);
+  $('#modal').querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>{$('#modal').hidden=true;certView(b.dataset.cert)})}
+function certView(k){const a=me(),L=modsTrilha(k),{p}=pat(a.total);const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];const d=new Date();
+  let c=$('#cert');if(!c){c=document.createElement('div');c.id='cert';document.body.appendChild(c)}
+  const pig=document.querySelector('#login svg');
+  c.innerHTML=`<div class="cbox"><div class="cpig">${pig?pig.outerHTML:'🐷'}</div><div class="ctop">Dinheiro na Moral · Educação Financeira</div><h1>Certificado</h1>
+  <p>Certificamos que</p><div class="cname">${esc(a.nick)}</div>
+  <p>${U.tipo==='aluno'&&a.turma!=='CONVIDADO'?'da turma <b>'+esc(a.turma)+'</b>, ':''}concluiu a <b>Trilha ${TRILHAS[k].nome}</b>, conquistando os ${L.length} módulos de educação financeira:</p>
+  <div class="cmods">${L.map(m=>`<span>${m.ic} ${m.nome}</span>`).join('')}</div>
+  <p class="small">Patente: ${p[1]} · ${a.total} pontos</p>
+  <p>${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}</p>
+  <div class="cfoot">© 2026 S.R.Beltrame · xtorm1.github.io/dinheironamoral</div></div>
+  <div class="noprint cbt"><button class="btn gold" id="cprint">🖨️ Imprimir ou salvar em PDF</button><button class="btn ghost" id="cclose">Fechar</button></div>`;
+  c.hidden=false;$('#cprint').onclick=()=>{try{window.print()}catch(e){toast('Não foi possível imprimir aqui.')}};$('#cclose').onclick=()=>{c.hidden=true}}
+const MCASA=['Ir ao mercado com alguém da família e comparar o preço de 3 produtos de marcas diferentes.','Montar com a família uma lista de compras antes de ir ao mercado e seguir a lista.','Conversar em casa: qual é a conta mais cara do mês? Luz, água, internet ou outra?','Achar em casa 3 coisas que podem ser consertadas ou reaproveitadas em vez de compradas.','Perguntar a um adulto da família como era o dinheiro quando ele era criança.','Combinar com a família uma meta para guardar dinheiro e quanto guardar por semana.','Olhar uma conta de luz ou de água com um adulto e descobrir quanto foi gasto no mês.','Explicar para alguém da família um golpe do Pix e como se proteger dele.','Fazer um dia sem gastos: passar um dia inteiro sem comprar nada que não seja necessário.','Separar em casa um pote ou cofrinho e combinar para que ele vai servir.','Comparar com a família o preço de um produto à vista e parcelado. Qual sai mais barato?','Durante a semana, desligar luzes e aparelhos que ninguém está usando e conversar sobre a economia.','Assistir a um comercial com a família e conversar: o que ele quer que a gente sinta para comprar?','Planejar com a família um passeio divertido que custe pouco ou nada.'];
+const semCasa=()=>Math.max(0,Math.floor((Date.now()-C0)/(7*864e5)));
+const casaMis=()=>MCASA[semCasa()%MCASA.length];
+function casaHTML(a){a.casa=a.casa||{};const ok=a.casa[semCasa()],n=Object.keys(a.casa).length;
+  return`<div class="card casa"><b>🏠 Missão para casa</b><span class="small mut"> · nova toda semana</span><div>${esc(casaMis())}</div>
+  <div class="row" style="align-items:center;margin-top:6px"><span class="small mut">Faça com alguém da sua família.${n?' Feitas: '+n:''}</span><button class="btn ${ok?'ghost':''}" id="casab" style="flex:none">${ok?'✅ Feita':'Fizemos! ✅'}</button></div></div>`}
+function casaFeita(){const a=me();a.casa=a.casa||{};if(a.casa[semCasa()])return toast('Vocês já fizeram a missão desta semana. 👏');
+  modal(`<div class="big">🏠</div><h2>Vocês fizeram a missão?</h2><p>${esc(casaMis())}</p>`,[['Sim, fizemos!',()=>{a.casa[semCasa()]=today();medal(a,'familia');if(Object.keys(a.casa).length>=5)medal(a,'familia5');save();toast('🏠 Missão para casa cumprida!');home()}],['Ainda não',()=>{}]])}
+function csvTurma(){const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>y.total-x.total),tk=DB.tarefas.filter(t=>t.turma===RT);
+  const q=v=>{v=String(v==null?'':v);return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const H=['Aluno','Trilha','Pontos','Pontos no ciclo','Módulos conquistados','Chefões','% de acertos','Respostas','Último acesso','Dias sem jogar','Tarefas feitas','Tarefas da turma','Leituras lidas','Missões para casa'];
+  const R=L.map(x=>{const tot=x.ac+x.er;return[x.nick,TRILHAS[x.trilha].nome,x.total,ptsC(x,cyc()),MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].done).length,MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].boss).length,tot?Math.round(x.ac/tot*100):'',tot,x.ult?x.ult.split('-').reverse().join('/'):'',daysSince(x.ult),tk.filter(t=>feito(t,x)).length,tk.length,Object.keys(LEIT).filter(k=>x.lidos&&x.lidos[k]).length,x.casa?Object.keys(x.casa).length:0]});
+  const txt='\ufeff'+[H].concat(R).map(r=>r.map(q).join(';')).join('\r\n');
+  try{const u=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download=`relatorio-${RT.replace(/\s+/g,'-')}-${today()}.csv`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('⬇️ Planilha baixada')}catch(e){toast('Não foi possível baixar aqui.')}}
+
 function ajustesHTML(){return`<div class="card"><b>⚙️ Acessibilidade</b>
   <div class="tog"><span>🔊 Voz: ler as perguntas em voz alta${TTS?'':' <span class="small mut">(este aparelho não tem voz)</span>'}</span><button class="sw ${CFG.voz?'on':''}" data-cfg="voz" aria-label="Voz" aria-pressed="${CFG.voz}"></button></div>
+  <div class="tog"><span>🔠 Tamanho da letra: <b id="fsv">${Math.round(FSZ[CFG.fs||0]*100)}%</b></span><span style="display:flex;gap:6px"><button class="btn ghost" data-fs="-1" aria-label="Diminuir letra" style="flex:none;min-width:48px">A-</button><button class="btn ghost" data-fs="1" aria-label="Aumentar letra" style="flex:none;min-width:48px">A+</button></span></div>
   <div class="tog"><span>🎨 Modo daltonismo: azul e laranja no lugar de verde e vermelho</span><button class="sw ${CFG.dal?'on':''}" data-cfg="dal" aria-label="Modo daltonismo" aria-pressed="${CFG.dal}"></button></div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cfg]');if(!b)return;const k=b.dataset.cfg;CFG[k]=!CFG[k];saveCfg();
   b.classList.toggle('on',CFG[k]);b.setAttribute('aria-pressed',CFG[k]);if(k==='voz'&&CFG.voz)fala('Voz ligada. Vou ler as perguntas para você.');if(k==='voz'&&!CFG.voz&&TTS)speechSynthesis.cancel()});
@@ -1192,6 +1260,19 @@ L_divida:{ic:'📜',titulo:'Títulos da Dívida Pública',resumo:'O que são, co
  quiz:[['O que acontece quando você compra um título público?','Você empresta dinheiro ao governo e recebe com juros',['Você vira dono de uma empresa','Você paga um imposto']],
   ['Em que ano o Brasil fez seu primeiro empréstimo externo?','1824',['1964','2002']],
   ['Em outubro de 2026, a dívida bruta do Brasil era de cerca de...','Cerca de 83,7% do PIB, uns R$ 11,3 trilhões',['10% do PIB, uns R$ 1 trilhão','200% do PIB, uns R$ 50 trilhões']]]},
+L_golpes:{ic:'🛡️',titulo:'Golpes e segurança no Pix',resumo:'Os golpes mais comuns, como se proteger e o que fazer se cair em um.',link:'https://www.bcb.gov.br/estabilidadefinanceira/pix',ln:'Pix no Banco Central',
+ cap:[
+ ['🎣','O que é um golpe','Golpista é quem usa truques para convencer alguém a mandar dinheiro, contar uma senha ou clicar num link falso. O Pix, em si, é seguro: os golpes funcionam enganando as pessoas, não quebrando o sistema.','Quando o golpista manipula a vítima com mentiras, pressa ou medo, isso se chama engenharia social.'],
+ ['👪','Golpe do falso parente ou amigo','Chega uma mensagem de um número novo, com a foto de alguém da família, dizendo que trocou de celular e precisa de dinheiro com urgência. Antes de qualquer coisa, ligue para o número antigo da pessoa ou confirme com outro parente.','Os golpistas costumam pegar as fotos nas redes sociais. Por isso a foto certa não prova nada.'],
+ ['☎️','Golpe da falsa central do banco','Alguém liga dizendo ser do banco, fala de um problema na conta e pede um Pix, uma senha ou um código para "resolver". Banco não liga pedindo Pix nem senha. Desligue e fale com o banco pelo aplicativo ou pelo número oficial do cartão.','Alguns golpistas tocam até gravações parecidas com as das centrais de verdade.'],
+ ['🛍️','Venda falsa, recibo falso e Pix errado','Loja com preço baixo demais pode sumir depois do pagamento. Quem vende deve conferir o dinheiro no extrato, porque existem comprovantes falsos. E se alguém mandar um Pix "por engano" e pedir para devolver para outra chave, devolva só pelo botão de devolução do próprio aplicativo do banco.','Desconfiar não é falta de educação: é se proteger.'],
+ ['🎁','Prêmios, "bugs" e taxas','Não existe "bug do Pix" que multiplica dinheiro, nem prêmio que exige pagar uma taxa antes, nem trabalho de ganhar dinheiro curtindo vídeos. Empréstimo que pede depósito antecipado também é golpe.','O Banco Central fez a campanha "Antes de confiar, melhor verificar" justamente para alertar sobre esses golpes.'],
+ ['🛡️','As regras de ouro','• Desconfie de pressa e urgência.\n• Nunca conte senha nem código que chegou por mensagem.\n• Confirme a história por outro caminho, como uma ligação.\n• Não clique em links que você não esperava.\n• Se você é criança ou adolescente, sempre peça ajuda a um adulto antes de qualquer pagamento.','Nenhum órgão público ou empresa séria exige o Pix como única forma de pagamento.'],
+ ['🆘','Caí num golpe. E agora?','Avise o banco na hora, pelos canais oficiais, e peça a devolução do Pix pelo MED, o Mecanismo Especial de Devolução, criado pelo Banco Central. O pedido pode ser feito em até 80 dias, mas quanto antes, maior a chance de recuperar o dinheiro. Registre também um boletim de ocorrência e avise a família.','Em 2026 começou a funcionar o MED 2.0, que rastreia melhor o caminho do dinheiro enviado ao golpista.']],
+ fontes:[['Tecnoblog: Febraban lista golpes com Pix','https://tecnoblog.net/noticias/febraban-lista-fraudes-golpes-envolvendo-pix/'],['Canaltech: principais golpes do Pix','https://canaltech.com.br/seguranca/quais-sao-os-principais-golpes-do-pix-e-o-que-fazer-para-evita-los/'],['Diário do Nordeste: dicas do Banco Central','https://diariodonordeste.verdesmares.com.br/negocios/caiu-em-golpe-do-pix-saiba-como-agir-e-veja-dicas-do-banco-central-para-se-proteger-1.3649946'],['Correio Braziliense: golpes do Pix em 2026','https://www.correiobraziliense.com.br/aqui/?p=33458'],['WeLiveSecurity: golpes com Pix em 2026','https://welivesecurity.com/pt/golpes-fraudes/ia-e-engenharia-social-devem-tornar-golpes-com-pix-mais-sofisticados-em-2026'],['Convergência Digital: campanha do Banco Central','https://convergenciadigital.com.br/?p=31351'],['Band: como funciona o MED','https://www.band.com.br/economia/pix-o-que-e-e-como-funciona-o-mecanismo-especial-de-devolucao-med'],['Canaltech: MED, como recuperar o dinheiro','https://canaltech.com.br/mercado/med-como-recuperar-dinheiro-de-golpes-feitos-por-pix/'],['BP Money: MED 2.0 em 2026','https://bpmoney.com.br/economia/contestacao-pix-golpe-cresce-como-pedir-devolucao/']],
+ quiz:[['Um número novo, com a foto da sua tia, pede um Pix urgente. O que fazer?','Ligar para a tia no número antigo e confirmar',['Mandar logo para ajudar','Mandar só a metade']],
+  ['O "banco" liga e pede sua senha para "proteger a conta". O que fazer?','Desligar e falar com o banco pelos canais oficiais',['Falar a senha rapidinho','Mandar a senha por mensagem']],
+  ['Caiu num golpe do Pix. Qual é o primeiro passo?','Avisar o banco na hora e pedir a devolução pelo MED',['Esperar para ver se o dinheiro volta','Não contar para ninguém']]]},
 L_score:{ic:'🪪',titulo:'Nome limpo e score de crédito',resumo:'O que é ter o nome negativado, o Cadastro Positivo e o score.',link:'https://www.bcb.gov.br',ln:'Banco Central do Brasil',
  cap:[
  ['🪪','O que é nome sujo','Quando uma conta fica sem pagar, a empresa pode registrar a dívida em cadastros de devedores. É o que se chama de "nome sujo" ou nome negativado. Com o nome negativado, fica difícil conseguir crédito, como empréstimos e compras a prazo.','Depois que a dívida é paga, o registro deve ser retirado do cadastro.'],
@@ -1360,7 +1441,7 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
     <div class="card scroll"><table class="stack"><thead><tr><th>Aluno</th><th>Pontos</th><th>No ciclo</th><th>Módulos</th><th>Chefões</th><th>Acertos</th><th>Último acesso</th><th>Tarefas</th><th>Leituras</th></tr></thead><tbody>
     ${L.length?L.map(x=>{const sd=daysSince(x.ult);const tot=x.ac+x.er;const mm=id=>{const s=x.mods[id];return !s?'—':s.boss?'🥇':s.done?(s.prata?'🥈':'🥉'):'Nível '+s.max};
       return`<tr><td><b>${x.av} ${esc(x.nick)}</b><br><span class="small mut">${TRILHAS[x.trilha].nome}</span></td><td>${x.total}</td><td>${ptsC(x,cyc())}</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].done).length}/15</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].boss).length}</td><td>${tot?Math.round(x.ac/tot*100)+'% de '+tot:'—'}</td><td class="${sd>=5?'warn':''}">${sd===0?'Hoje':sd+' dias'}${sd>=5?' ⚠️':''}</td><td>${tk.filter(t=>feito(t,x)).length}/${tk.length}</td><td>${Object.keys(LEIT).map(k=>x.lidos&&x.lidos[k]?'✅ '+LEIT[k].titulo:'—').join('<br>')}</td></tr>`}).join(''):'<tr><td colspan="9" class="mut">Nenhum aluno nesta turma ainda.</td></tr>'}
-    </tbody></table></div><p class="small mut">⚠️ marca quem está há 5 dias ou mais sem jogar.</p>`}
+    </tbody></table></div><p class="small mut">⚠️ marca quem está há 5 dias ou mais sem jogar.</p>${L.length?'<button class="btn" data-a="csv" style="width:100%">⬇️ Baixar planilha da turma (Excel / Google Planilhas)</button>':''}`}
   $('#painelbody').innerHTML=`<h2 class="sec" style="margin-top:4px">🧑‍🏫 Painel ${adm?'do administrador':'do professor'}</h2>
     <div class="tabs" id="ptabs">${tabs.map(t=>`<button data-p="${t[0]}" class="${t[0]===PT?'on':''}">${t[1]}</button>`).join('')}</div>${h}
     <p class="foot">${FS?'🟢 Dados online':'Versão de teste: dados deste aparelho'}</p>`;
@@ -1368,6 +1449,7 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
   show('painel')}
 $('#painelbody').addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t){PT=t.dataset.p;return painel()}
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='csv')return csvTurma();
   if(a==='addp'){const n=$('#np').value.trim();if(!/^[A-Za-zÀ-ÿ]{2,20}$/.test(n))return toast('Use só letras, sem espaço.');
     if(n.toUpperCase()==='SONI'||DB.profs.some(p=>p.toUpperCase()===n.toUpperCase()))return toast('Esse nome já existe.');DB.profs.push(n);save();toast('Professor cadastrado');painel()}
   if(a==='delp'){const n=DB.profs[+b.dataset.i];modal(`<h2>Remover ${esc(n)}?</h2><p>Ele não conseguirá mais entrar como professor.</p>`,[['Remover',()=>{DB.profs.splice(+b.dataset.i,1);save();painel()}],['Cancelar',()=>{}]])}
