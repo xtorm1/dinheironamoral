@@ -1069,8 +1069,8 @@ function medalhas(){const a=me();const {p,nx}=pat(a.total);
 
 /* ===== lojinha e Banco do Poupa ===== */
 const SHOP=[
- ['av_onca','av','🐆','Onça-pintada',300],['av_arara','av','🦜','Arara',300],['av_mico','av','🐒','Mico-leão',300],['av_tart','av','🐢','Tartaruga',300],
- ['av_unic','av','🦄','Unicórnio',400],['av_robo','av','🤖','Robô',500],['av_et','av','👽','ET',500],['av_dino','av','🦖','Dinossauro',600],
+ ['av_onca','av','🐆','Onça-pintada',500],['av_arara','av','🦜','Arara',300],['av_capi','av','capi','Capivara',500],['av_tart','av','🐢','Tartaruga',300],
+ ['av_unic','av','🦄','Unicórnio',400],['av_robo','av','🤖','Robô',500],['av_et','av','👽','ET',400],['av_dino','av','🦖','Dinossauro',600],
  ['av_polvo','av','🐙','Polvo',600],['av_sereia','av','🧜🏾‍♀️','Sereia',800],['av_ninja','av','🥷🏿','Ninja',800],['av_gênio','av','🧞‍♂️','Gênio',1000],
  ['av_heroina','av','🦸🏿‍♀️','Super-heroína',1000],['av_maga','av','🧙🏿‍♀️','Maga',1200],['av_dragao','av','🐲','Dragão',1600],['av_prof','av','🧑‍🏫','Professor',1400],
  ['av_panda','av','🐼','Panda',600],['av_coruja','av','🦉','Coruja',650],['av_lobo','av','🐺','Lobo-guará',700],['av_tubarao','av','🦈','Tubarão',700],
@@ -1083,7 +1083,9 @@ const SHOP=[
  ['t_juros','tit','Mestre dos Juros','Título: Mestre dos Juros',1000],['t_magn','tit','Magnata Mirim','Título: Magnata Mirim',1600],['t_lenda','tit','Lenda na Moral','Título: Lenda na Moral',2000]];
 const SHOPM=Object.fromEntries(SHOP.map(x=>[x[0],x]));
 const titOf=a=>a.eq&&SHOPM[a.eq.tit]?SHOPM[a.eq.tit][2]:'';
-function avHTML(a,cls){const m=a.eq&&SHOPM[a.eq.mold];return`<span class="fr${m?' on':''}" style="${m?'--fr:'+m[2]:''}"><span class="${cls}">${a.av}</span></span>`}
+const CAPI_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="1em" height="1em" style="vertical-align:-0.12em" role="img" aria-label="Capivara"><ellipse cx="35" cy="66" rx="25" ry="3.5" fill="#000" opacity=".12"/><path d="M8 53c0-15 11-24 26-24h5c11 0 17 8 17 19v8c0 4-3 7-7 7H15c-4 0-7-3-7-7z" fill="#9a6842"/><path d="M13 57c0-11 8-19 20-19h3c-6 5-8 11-8 18v7H17c-2 0-4-2-4-4z" fill="#b8865c" opacity=".5"/><rect x="15" y="58" width="8" height="7.5" rx="3.5" fill="#6f4a2e"/><rect x="41" y="58" width="8" height="7.5" rx="3.5" fill="#6f4a2e"/><path d="M29 31c0-11 8-18 18-18h8c8 0 13 6 13 13v7c0 7-5 11-11 11H43c-8 0-14-5-14-13z" fill="#a9754c"/><path d="M58 13.5c6 1 10 6 10 12.5v3c0 3-2 5-5 5h-4z" fill="#5b3a22"/><ellipse cx="35.5" cy="16.5" rx="4.2" ry="3.4" fill="#7a5233"/><ellipse cx="35.8" cy="16.8" rx="2.2" ry="1.6" fill="#4e321d"/><circle cx="47" cy="22" r="2.7" fill="#24160b"/><circle cx="47.9" cy="21.1" r=".95" fill="#fff"/><path d="M58 38c3 1.6 6 1 8-1" stroke="#4e321d" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="40" cy="30" r="3" fill="#e79a7a" opacity=".45"/></svg>';
+const avT=v=>v==='capi'?CAPI_SVG:v;
+function avHTML(a,cls){const m=a.eq&&SHOPM[a.eq.mold];return`<span class="fr${m?' on':''}" style="${m?'--fr:'+m[2]:''}"><span class="${cls}">${avT(a.av)}</span></span>`}
 function bancoRende(a){const b=a.banco;if(!b||!b.s){if(b)b.last=today();return}const m=Math.floor(daysSince(b.last)/7);if(m<=0)return;
   const d=pd(b.last);d.setDate(d.getDate()+m*7);b.last=ds(d);
   const novo=Math.floor(b.s*Math.pow(1.01,Math.min(m,52))),j=novo-b.s;if(j>0){b.s=novo;b.j+=j;toast(`🏦 Banco do Poupa: seu dinheiro rendeu +${j}`);medal(a,'juros100')}save()}
@@ -1101,7 +1103,7 @@ function loja(){const a=me();bancoRende(a);const b=a.banco;
    <p class="small mut" style="margin:8px 0 0">Os juros entram a cada 7 dias com o dinheiro guardado. ${proxRende(b)}<br>No jogo o Poupa paga 1% por semana. Na vida real, os investimentos seguros rendem bem menos.</p></div>
   <div class="tabs" id="ljtabs">${cats.map(c=>`<button data-l="${c[0]}" class="${c[0]===LJ?'on':''}">${c[1]}</button>`).join('')}</div>
   <div class="shop">${items.map(x=>{const own=a.inv.includes(x[0]),on=eqd(x);
-    const look=x[1]==='av'?`<span class="sic">${x[2]}</span>`:x[1]==='mold'?`<span class="fr on" style="--fr:${x[2]}"><span class="sav">${a.av}</span></span>`:`<span class="stit">${esc(x[2])}</span>`;
+    const look=x[1]==='av'?`<span class="sic">${avT(x[2])}</span>`:x[1]==='mold'?`<span class="fr on" style="--fr:${x[2]}"><span class="sav">${avT(a.av)}</span></span>`:`<span class="stit">${esc(x[2])}</span>`;
     return`<button class="sitem${on?' eq':''}" data-s="${x[0]}">${look}<b>${esc(x[1]==='tit'?x[2]:x[3])}</b><span class="small">${on?'✅ Usando':own?'Toque para usar':'🪙 '+x[4]}</span></button>`}).join('')}</div>
   ${LJ!=='av'?`<button class="btn ghost" data-s="none_${LJ}" style="width:100%;margin-top:12px">Tirar ${LJ==='mold'?'moldura':'título'}</button>`:''}
   <p class="foot">Pense antes de comprar: é um desejo ou uma necessidade? 😉</p>`;
@@ -1119,7 +1121,7 @@ $('#lojabody').addEventListener('click',e=>{const a=me();
   const use=()=>{if(x[1]==='av')a.av=x[2];else a.eq[x[1]]=x[0];save();loja()};
   if(a.inv.includes(id))return use();
   if(a.moral<x[4])return modal(`<div class="big">🐷</div><h2>Faltam ${x[4]-a.moral}</h2><p>Você tem ${a.moral} Moralzinhas e ${esc(x[3])} custa ${x[4]}.</p><p class="small mut">Que tal continuar jogando e guardar até lá? Isso é ter uma meta!</p>`,[['Entendi',()=>{}]]);
-  modal(`<div class="big">${x[1]==='av'?x[2]:'🛍️'}</div><h2>Comprar?</h2><p><b>${esc(x[3])}</b> por <b>${x[4]}</b> Moralzinhas.</p><p>Você tem ${a.moral} e vai ficar com <b>${a.moral-x[4]}</b>.</p><p class="small mut">É um desejo ou uma necessidade? Seus pontos do ranking não diminuem.</p>`,
+  modal(`<div class="big">${x[1]==='av'?avT(x[2]):'🛍️'}</div><h2>Comprar?</h2><p><b>${esc(x[3])}</b> por <b>${x[4]}</b> Moralzinhas.</p><p>Você tem ${a.moral} e vai ficar com <b>${a.moral-x[4]}</b>.</p><p class="small mut">É um desejo ou uma necessidade? Seus pontos do ranking não diminuem.</p>`,
     [['Comprar',()=>{a.moral-=x[4];a.inv.push(id);medal(a,'compra1');if(a.inv.length>=5)medal(a,'colecao');toast('🛍️ Comprado!');use()}],['Agora não',()=>{}]])});
 
 /* ===== acessibilidade: voz e daltonismo ===== */
@@ -1792,7 +1794,7 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
     h=`<label for="rt">Turma</label><select id="rt">${ts.map(t=>`<option ${t===RT?'selected':''}>${esc(t)}</option>`).join('')}</select>
     <div class="card scroll"><table class="stack"><thead><tr><th>Aluno</th><th>Pontos</th><th>No ciclo</th><th>Módulos</th><th>Chefões</th><th>Acertos</th><th>Último acesso</th><th>Tarefas</th><th>Leituras</th><th>Desafio Final</th></tr></thead><tbody>
     ${L.length?L.map(x=>{const sd=daysSince(x.ult);const tot=x.ac+x.er;const mm=id=>{const s=x.mods[id];return !s?'—':s.boss?'🥇':s.done?(s.prata?'🥈':'🥉'):'Nível '+s.max};
-      return`<tr><td><b>${x.av} ${esc(x.nick)}</b><br><span class="small mut">${TRILHAS[x.trilha].nome}</span></td><td>${x.total}</td><td>${ptsC(x,cyc())}</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].done).length}/15</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].boss).length}</td><td>${tot?Math.round(x.ac/tot*100)+'% de '+tot:'—'}</td><td class="${sd>=5?'warn':''}">${sd===0?'Hoje':sd+' dias'}${sd>=5?' ⚠️':''}</td><td>${tk.filter(t=>feito(t,x)).length}/${tk.length}</td><td>${Object.keys(LEIT).filter(k=>x.lidos&&x.lidos[k]).length}/${Object.keys(LEIT).length}</td><td>${x.qf?'<b>'+x.qf.ac+'/'+qfN(x.qf)+'</b><br><span class="small mut">nota '+nBR(qfNota(x.qf),1)+'</span>':x.qfp?'<span class="small">tentativa '+x.qfp.t+' em andamento</span>':'—'}</td></tr>`}).join(''):'<tr><td colspan="10" class="mut">Nenhum aluno nesta turma ainda.</td></tr>'}
+      return`<tr><td><b>${avT(x.av)} ${esc(x.nick)}</b><br><span class="small mut">${TRILHAS[x.trilha].nome}</span></td><td>${x.total}</td><td>${ptsC(x,cyc())}</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].done).length}/15</td><td>${MODS.filter(m=>x.mods[m.id]&&x.mods[m.id].boss).length}</td><td>${tot?Math.round(x.ac/tot*100)+'% de '+tot:'—'}</td><td class="${sd>=5?'warn':''}">${sd===0?'Hoje':sd+' dias'}${sd>=5?' ⚠️':''}</td><td>${tk.filter(t=>feito(t,x)).length}/${tk.length}</td><td>${Object.keys(LEIT).filter(k=>x.lidos&&x.lidos[k]).length}/${Object.keys(LEIT).length}</td><td>${x.qf?'<b>'+x.qf.ac+'/'+qfN(x.qf)+'</b><br><span class="small mut">nota '+nBR(qfNota(x.qf),1)+'</span>':x.qfp?'<span class="small">tentativa '+x.qfp.t+' em andamento</span>':'—'}</td></tr>`}).join(''):'<tr><td colspan="10" class="mut">Nenhum aluno nesta turma ainda.</td></tr>'}
     </tbody></table></div><p class="small mut">⚠️ marca quem está há 5 dias ou mais sem jogar.</p>${L.length?'<button class="btn" data-a="csv" style="width:100%">⬇️ Baixar planilha da turma (Excel / Google Planilhas)</button><button class="btn gold" data-a="csvf" style="width:100%;margin-top:8px">🏆 Baixar planilha do Desafio Final</button>':''}`}
   $('#painelbody').innerHTML=`<h2 class="sec" style="margin-top:4px">🧑‍🏫 Painel ${adm?'do administrador':'do professor'}</h2>
     <div class="tabs" id="ptabs">${tabs.map(t=>`<button data-p="${t[0]}" class="${t[0]===PT?'on':''}">${t[1]}</button>`).join('')}</div>${h}
