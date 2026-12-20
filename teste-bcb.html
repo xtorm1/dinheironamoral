@@ -1,0 +1,2 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teste BCB 3</title></head><body><pre id="o"></pre>
+<script>const o=document.getElementById('o');[29037,29038,29034,29035,29039,29036].forEach(n=>fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.'+n+'/dados/ultimos/2?formato=json').then(r=>r.text()).then(t=>o.textContent+=n+' '+t.slice(0,120)+'\n').catch(e=>o.textContent+=n+' ERRO\n'));</script></body></html>
