@@ -42,6 +42,7 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .casat{display:flex;align-items:center;gap:8px;margin-top:0!important;font-size:15px}.casat b{flex:1}.casam{font-size:13px;line-height:1.3;color:#334155}
 .card.casa #casab{flex:none;width:auto;padding:5px 10px;min-height:0;font-size:13px;margin:0}
 .irt td{padding:5px 8px}.irt tr.irl td{background:#ebfbee;color:#14532d;font-size:1.05em}
+.trih{margin:6px 0 0;background:#fff8e1;border-radius:10px;padding:8px 10px;line-height:1.35}
 .mres{background:#f4f7fb;border-radius:12px;padding:10px;margin-top:10px;display:grid;gap:6px;text-align:left}
 #cert{position:fixed;inset:0;z-index:999;background:#fff;overflow:auto;padding:16px}#cert .cbox{max-width:760px;margin:0 auto;border:6px double #e0a800;border-radius:16px;padding:24px 20px;text-align:center;color:#13233a;background:#fffdf5}
 #cert h1{font-size:40px;margin:4px 0;color:#b5174f;letter-spacing:2px}#cert .ctop{font-weight:800;color:#2f9e44}#cert .cname{font-size:32px;font-weight:900;margin:6px 0;border-bottom:2px solid #e0a800;display:inline-block;padding:0 16px}
@@ -164,7 +165,9 @@ body.dal .sw.on{background:#1d4ed8}
       <label for="turma">Sua turma</label>
       <select id="turma"></select>
       <label>Sua trilha</label>
+      <p class="small mut" style="margin:0 0 6px">A trilha define a dificuldade das perguntas e quantos pontos cada acerto vale. Escolha a da sua idade.</p>
       <div class="tri" id="tri"></div>
+      <p class="small trih" id="trih"></p>
       <label>Seu avatar</label>
       <div class="avs" id="avs"></div>
       </div>
@@ -860,6 +863,8 @@ $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(
 let TRI='moedinha',AV=AVS[0];
 const profOf=k=>DB.profs.find(p=>p.toUpperCase()===k);
 const semAc=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const TRIH={moedinha:'🪙 <b>Moedinha:</b> perguntas mais simples, com valores pequenos e contas fáceis. Cada acerto vale os pontos normais (×1).',cofrinho:'🐷 <b>Cofrinho:</b> perguntas de dificuldade média. Cada acerto vale 50% a mais (×1,5).',investidor:'📈 <b>Investidor:</b> perguntas mais difíceis desde o primeiro nível, com contas maiores. Cada acerto vale o dobro (×2).'};
+const triH=()=>{const e=$('#trih');if(e)e.innerHTML=TRIH[TRI]};
 const BADX=['cu','pau','rola','fdp','vsf','pqp','puta','puto','pinto','anus'];
 const BADS=['merd','bosta','porra','caralh','buceta','viad','foda','arromb','otari','retardad','macaco','nazi','hitler','xoxota','corno','vagabund','piranha','safad','sexo','bicha','whats','zap','insta','tiktok','telegram','discord'];
 const nickRuim=n=>{const t=semAc(n);return BADX.includes(t)||BADS.some(w=>t.includes(w))};
@@ -869,11 +874,11 @@ function lmode(){const k=$('#nick').value.trim().toUpperCase();const adm=k==='SO
   $('#enta').textContent=adm||pr?'Entrar':'Entrar e jogar'}
 function renderLogin(){
   $('#turma').innerHTML=turmaList().map(t=>`<option>${esc(t)}</option>`).join('');
-  $('#tri').innerHTML=Object.entries(TRILHAS).map(([k,t])=>`<button data-k="${k}" class="${k===TRI?'on':''}"><i>${t.ic}</i><b>${t.nome}</b><span>${t.idade}</span></button>`).join('');
+  $('#tri').innerHTML=Object.entries(TRILHAS).map(([k,t])=>`<button data-k="${k}" class="${k===TRI?'on':''}"><i>${t.ic}</i><b>${t.nome}</b><span>${t.idade}</span></button>`).join('');triH();
   $('#avs').innerHTML=AVS.map(a=>`<button data-a="${a}" class="${a===AV?'on':''}" aria-label="avatar">${a}</button>`).join('');
   $('#linst').innerHTML=instCard();lmode();show('login')}
 $('#nick').addEventListener('input',lmode);
-$('#tri').addEventListener('click',e=>{const b=e.target.closest('button');if(b){TRI=b.dataset.k;document.querySelectorAll('#tri button').forEach(x=>x.classList.toggle('on',x===b))}});
+$('#tri').addEventListener('click',e=>{const b=e.target.closest('button');if(b){TRI=b.dataset.k;document.querySelectorAll('#tri button').forEach(x=>x.classList.toggle('on',x===b));triH()}});
 $('#avs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){AV=b.dataset.a;document.querySelectorAll('#avs button').forEach(x=>x.classList.toggle('on',x===b))}});
 $('#enta').addEventListener('click',()=>{
   const n=$('#nick').value.trim();const er=$('#erra');const k=n.toUpperCase();
