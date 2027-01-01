@@ -2,9 +2,7 @@ name: Precos diarios (Carteira na Moral)
 
 on:
   schedule:
-    # 20h de Brasilia (23h UTC), de segunda a sexta
-    - cron: '0 23 * * 1-5'
-    # nova tentativa as 22h de Brasilia (01h UTC do dia seguinte), caso o arquivo da B3 ainda nao tenha saido
+    # 22h de Brasilia (01h UTC do dia seguinte), de segunda a sexta
     - cron: '0 1 * * 2-6'
   workflow_dispatch:
 
