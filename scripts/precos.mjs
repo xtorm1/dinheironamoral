@@ -1,5 +1,5 @@
 // Dinheiro na Moral · Carteira na Moral
-// Busca os preços uma vez por dia útil (22h de Brasília) e grava dados/precos.json.
+// Busca os preços uma vez por dia útil (21h de Brasília, com nova tentativa às 23h) e grava dados/precos.json.
 // Fontes (todas gratuitas e sem cadastro): arquivo diário de cotações da B3 (COTAHIST),
 // CoinGecko (criptomoedas) e Banco Central (SGS).
 import fs from 'node:fs/promises';
@@ -94,7 +94,7 @@ async function main() {
     fontes: 'Cotações: B3 (arquivo diário de cotações), CoinGecko (criptomoedas) e Banco Central do Brasil (Selic, CDI, poupança e dólar PTAX).',
     erros
   };
-  // Na sexta-feira (busca das 22h), os preços do último pregão viram a referência para operar no fim de semana.
+  // Na sexta-feira (busca das 21h; a das 23h confirma), os preços do último pregão viram a referência para operar no fim de semana.
   if (diaSemana(hoje) === 5) {
     if (ant.sexta && ant.sexta.data !== hoje) out.sextaAnt = ant.sexta;
     out.sexta = { data: hoje, p: Object.assign({}, p) };
