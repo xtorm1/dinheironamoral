@@ -2,8 +2,10 @@ name: Precos diarios (Carteira na Moral)
 
 on:
   schedule:
-    # 20h de Brasilia = 23h UTC, de segunda a sexta
+    # 20h de Brasilia (23h UTC), de segunda a sexta
     - cron: '0 23 * * 1-5'
+    # nova tentativa as 22h de Brasilia (01h UTC do dia seguinte), caso o arquivo da B3 ainda nao tenha saido
+    - cron: '0 1 * * 2-6'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +25,6 @@ jobs:
           node-version: '20'
       - name: Buscar precos
         env:
-          BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
           COINGECKO_KEY: ${{ secrets.COINGECKO_KEY }}
         run: node scripts/precos.mjs
       - name: Salvar no repositorio

@@ -1,17 +1,17 @@
 // Dinheiro na Moral · Carteira na Moral
 // Busca os preços uma vez por dia útil (20h de Brasília) e grava dados/precos.json.
-// Fontes: brapi (B3, exige BRAPI_TOKEN), CoinGecko (cripto, pública) e Banco Central (SGS).
+// Fontes (todas gratuitas e sem cadastro): arquivo diário de cotações da B3 (COTAHIST),
+// CoinGecko (criptomoedas) e Banco Central (SGS).
 import fs from 'node:fs/promises';
+import { execSync } from 'node:child_process';
 
 const ARQ = 'dados/precos.json';
 const B3 = ['PETR4','VALE3','ITUB4','BBAS3','ABEV3','WEGE3','MGLU3','LREN3','SUZB3','SLCE3','VIVT3','SBSP3','TAEE11','RENT3','RADL3','EMBJ3','JBSS32','ROXO34','BOVA11','IVVB11','HGLG11','XPML11','KNRI11','MXRF11'];
-const TOKEN = process.env.BRAPI_TOKEN || '';
 const CG_KEY = process.env.COINGECKO_KEY || '';
 
 const hojeBR = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const diaSemana = d => new Date(d + 'T12:00:00Z').getUTCDay(); // 0 dom ... 5 sex
 const num = v => (typeof v === 'number' && isFinite(v) && v > 0) ? v : null;
-const esperar = ms => new Promise(r => setTimeout(r, ms));
 
 async function json(url, opt = {}) {
   const r = await fetch(url, opt);
@@ -19,11 +19,28 @@ async function json(url, opt = {}) {
   return r.json();
 }
 
-async function brapi(tk) {
-  const h = TOKEN ? { Authorization: 'Bearer ' + TOKEN } : {};
-  const j = await json('https://brapi.dev/api/quote/' + tk, { headers: h });
-  const x = j && j.results && j.results[0];
-  return x ? { p: num(x.regularMarketPrice), n: x.shortName || x.longName || tk, t: x.regularMarketTime || null } : null;
+// Arquivo diário da B3: COTAHIST_Dddmmaaaa.ZIP (texto de largura fixa, registros tipo 01).
+async function cotahist(dia) {
+  const [a, m, d] = dia.split('-');
+  const url = 'https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_D' + d + m + a + '.ZIP';
+  const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Dinheiro na Moral)' } });
+  if (!r.ok) return null;
+  const buf = Buffer.from(await r.arrayBuffer());
+  if (buf.length < 100 || buf[0] !== 0x50) return null; // não é um .zip
+  await fs.writeFile('/tmp/cotahist.zip', buf);
+  const txt = execSync('unzip -p /tmp/cotahist.zip', { maxBuffer: 256 * 1024 * 1024 }).toString('latin1');
+  return lerCotahist(txt, dia);
+}
+export function lerCotahist(txt, dia) {
+  const out = {};
+  for (const l of txt.split(/\r?\n/)) {
+    if (l.slice(0, 2) !== '01' || l.slice(24, 27) !== '010') continue; // só mercado à vista
+    const tk = l.slice(12, 24).trim();
+    if (!B3.includes(tk)) continue;
+    const p = parseInt(l.slice(108, 121), 10) / 100; // PREULT: preço de fechamento
+    if (p > 0) out[tk] = p;
+  }
+  return Object.keys(out).length ? { dia, p: out } : null;
 }
 
 async function sgs(serie) {
@@ -40,11 +57,16 @@ async function main() {
   const nomes = Object.assign({}, ant.n || {});
   const erros = [];
 
-  for (const tk of B3) {
-    try { const r = await brapi(tk); if (r && r.p) { p[tk] = r.p; nomes[tk] = r.n; } else erros.push(tk + ': sem preço'); }
-    catch (e) { erros.push(tk + ': ' + e.message); }
-    await esperar(400);
+  // Procura o arquivo do dia; se ainda não saiu (ou foi feriado), usa o último pregão disponível.
+  let pregao = null;
+  for (let i = 0; i < 7 && !pregao; i++) {
+    const d = new Date(hoje + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - i);
+    const dia = d.toISOString().slice(0, 10), w = d.getUTCDay();
+    if (w === 0 || w === 6) continue;
+    try { pregao = await cotahist(dia); } catch (e) { erros.push('B3 ' + dia + ': ' + e.message); }
   }
+  if (pregao) { Object.assign(p, pregao.p); B3.filter(t => !pregao.p[t]).forEach(t => erros.push(t + ': sem negócio em ' + pregao.dia)); }
+  else erros.push('B3: nenhum arquivo de cotações encontrado nos últimos dias');
 
   try {
     const h = CG_KEY ? { 'x-cg-demo-api-key': CG_KEY } : {};
@@ -63,16 +85,19 @@ async function main() {
   const out = {
     v: 1,
     data: hoje,
+    pregao: pregao ? pregao.dia : (ant.pregao || null),
     atualizado: new Date().toISOString(),
     p, n: nomes, tx,
     ant: ant.data && ant.data !== hoje ? { data: ant.data, p: ant.p } : (ant.ant || null),
     sexta: ant.sexta || null,
     sextaAnt: ant.sextaAnt || null,
-    fontes: 'Cotações: brapi.dev (B3), CoinGecko (criptomoedas) e Banco Central do Brasil (Selic, CDI, poupança e dólar PTAX).',
+    fontes: 'Cotações: B3 (arquivo diário de cotações), CoinGecko (criptomoedas) e Banco Central do Brasil (Selic, CDI, poupança e dólar PTAX).',
     erros
   };
-  // Na sexta-feira (ou no último dia útil da semana), os preços viram a referência para operar no fim de semana.
-  if (diaSemana(hoje) === 5) {
+  // Na sexta-feira, os preços viram a referência para operar no fim de semana.
+  // Às 20h só vale se o arquivo de sexta já saiu; na última tentativa (22h) usa o último pregão disponível.
+  const ultima = new Date().getUTCHours() < 12;
+  if (diaSemana(hoje) === 5 && ((pregao && pregao.dia === hoje) || ultima)) {
     if (ant.sexta && ant.sexta.data !== hoje) out.sextaAnt = ant.sexta;
     out.sexta = { data: hoje, p: Object.assign({}, p) };
   }
@@ -81,4 +106,4 @@ async function main() {
   console.log('Preços gravados:', Object.keys(p).length, 'ativos.', erros.length ? 'Avisos: ' + erros.join(' | ') : 'Sem erros.');
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+if (process.argv[1] && process.argv[1].endsWith('precos.mjs')) main().catch(e => { console.error(e); process.exit(1); });
