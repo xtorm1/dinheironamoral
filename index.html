@@ -45,6 +45,10 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .trih{margin:6px 0 0;background:#fff8e1;border-radius:10px;padding:8px 10px;line-height:1.35}
 .rtop .rtl{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.rtop .rtl b{font-size:26px;font-family:'Baloo 2',sans-serif}.rtop .pbar{margin-top:6px}
 .rtop .pbar,.pcb .pbar,.mbox .pbar{background:#e6ecf2}
+.jogos{margin-top:22px;background:linear-gradient(135deg,#fff3c4,#ffe4f0);border-radius:22px;padding:14px 12px 12px;box-shadow:0 3px 0 #f2c94c}
+.jmod{border:3px solid #f2c94c}.jmod.lock{border-color:#c9d6cf}.mod.jmod .jst{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35}
+.jbreve{margin-top:10px;text-align:center;font-size:14px;font-weight:700;color:var(--mut);border:2px dashed #d9b64a;border-radius:14px;padding:8px}
+.jreq{margin:6px 0}
 .rev{background:#fff4e5;border-left:6px solid #f59e0b}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ropt{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
@@ -949,7 +953,20 @@ function rodRet(k,ev){const f=ev&&ev.fx&&ev.fx[k]!=null?ev.fx[k]:null;
   if(k==='cripto')return f!=null?f:pick([-45,-30,-15,-5,10,25,60]);
   if(k==='apostas'){const x=Math.random();return x<0.8?-100:x<0.95?50:150}return 0}
 const rodTxt=(k,p)=>k==='apostas'?(p<0?'A casa venceu: você perdeu tudo o que apostou.':'Desta vez você ganhou, mas na maioria das vezes a aposta perde tudo.'):k==='parado'?'Parado, o dinheiro não rendeu e ainda perdeu para a inflação.':k==='rf'?'A renda fixa rendeu o combinado, sem surpresas.':k==='fii'?'O fundo pagou o "aluguel" do mês, e a cota '+(p>=0.6?'subiu ou ficou estável.':'caiu.'):k==='acoes'?(p>=0?'As ações subiram nesta rodada.':'As ações caíram nesta rodada.'):(p>=0?'A criptomoeda subiu, mas pode despencar na próxima rodada.':'A criptomoeda caiu: o risco é altíssimo.');
-function rodadas(){rodLoad();if(!ROD)rodNovo();RSEL=[];RPCT=50;rodTela();show('rod')}
+const rodReq=a=>{const N=Object.keys(LEIT).length,n=Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length;return{N,n,bib:bibOk(a),perf:!!a.perfil,qf:!!a.qf}};
+const rodOk=a=>U.tipo!=='aluno'||(bibOk(a)&&!!a.perfil);
+function rodTrava(){const a=me(),q=rodReq(a);
+  modal(`<div class="big">🔒</div><h2>Rodadas do Investidor</h2><p>Para abrir este jogo, cumpra os dois requisitos:</p>
+  <div class="card" style="text-align:left;margin:8px 0"><div class="jreq">${q.bib?'✅':'⬜'} <b>Concluir a Biblioteca do Poupa</b><br><span class="small mut">Leituras: ${q.n} de ${q.N} · Desafio Final: ${q.qf?'feito':'não feito'}</span></div>
+  <div class="jreq">${q.perf?'✅':'⬜'} <b>Fazer o teste "Meu perfil de investidor"</b></div></div>`,
+  [[q.bib?'🧭 Fazer o teste de perfil':'📚 Ir para a Biblioteca',()=>{if(!q.bib)biblioteca();else perfil()}],['Fechar',()=>{}]])}
+function jogosHTML(a){const q=rodReq(a),ok=rodOk(a),staff=U.tipo!=='aluno';
+  return`<div class="jogos"><h2 class="sec" style="margin-top:0">🎮 Jogos do Investidor</h2><p class="small" style="margin:-4px 0 10px">Comece pelo seu perfil de investidor. Depois, coloque em prática tudo o que aprendeu na Biblioteca.</p>
+  <div class="mods">
+  <button class="mod jmod" id="perfb"><span class="mh"><span class="ic">🧭</span><span class="n">INTRODUÇÃO</span></span><b>Meu perfil de investidor</b><span>Descubra quanto risco combina com você.</span><span class="tr jst">${a.perfil?'✅ '+PERFIS[a.perfil.p].ic+' '+PERFIS[a.perfil.p].n:'▶️ Fazer o teste'}</span></button>
+  <button class="mod jmod ${ok?'':'lock'}" id="rodb"><span class="mh"><span class="ic">🎲</span><span class="n">JOGO 1${ok?'':' · 🔒'}</span></span><b>Rodadas do Investidor</b><span>Invista R$ 10.000 fictícios em 10 rodadas.</span><span class="tr jst">${ok?(staff&&!(q.bib&&q.perf)?'🔓 Acesso '+(U.tipo==='adm'?'do ADM':'do professor'):rodHome(a)):`${q.bib?'✅':'⬜'} Biblioteca<br>${q.perf?'✅':'⬜'} Meu perfil`}</span></button>
+  </div><div class="jbreve">🚧 Novos jogos em breve</div></div>`}
+function rodadas(){if(!rodOk(me()))return rodTrava();rodLoad();if(!ROD)rodNovo();RSEL=[];RPCT=50;rodTela();show('rod')}
 function rodTopo(){const a=me();return`<h2 class="sec" style="margin-top:4px">🎲 Rodadas do Investidor</h2>
   <div class="card rtop"><div class="rtl"><span class="small mut">${ROD.fase==='fim'?'Fim de jogo':'Rodada '+ROD.r+' de '+ROD_N}</span><b>${brlR(ROD.s)}</b><span class="small mut">dinheiro fictício</span></div><div class="pbar"><i style="width:${Math.round((ROD.fase==='fim'?ROD_N:ROD.r-1)/ROD_N*100)}%"></i></div>${a.perfil&&ROD.fase==='esc'?`<div class="small" style="margin-top:6px">🧭 Seu perfil: <b>${PERFIS[a.perfil.p].n}</b>. ${PERFIS[a.perfil.p].dica}</div>`:''}</div>`}
 function rodTela(){const b=$('#rodbody');
@@ -1032,7 +1049,7 @@ function perfil(){const a=me();
   const res=p=>{const P=PERFIS[p];modal(`<div class="big">${P.ic}</div><h2>Perfil ${P.n}</h2><p style="text-align:left">${P.x}</p>
     <div class="card" style="text-align:left;margin:8px 0"><b>Exemplo de carteira para esse perfil</b>${P.cart.map(([n,v])=>`<div class="pcb"><span>${n}</span><span class="pbar"><i style="width:${v}%"></i></span><b>${v}%</b></div>`).join('')}</div>
     <p class="small" style="text-align:left">🎰 Apostas não aparecem em nenhum perfil: não são investimento.</p>
-    <p class="small mut" style="text-align:left">O exemplo é apenas educativo, não é uma recomendação de investimento. Nas corretoras, a avaliação do perfil é obrigatória antes de investir. Menores de 18 anos precisam de um responsável legal.</p>`,[['🎲 Testar nas Rodadas do Investidor',()=>rodadas()],['Fechar',()=>{if(CUR==='home')home()}]])};
+    <p class="small mut" style="text-align:left">O exemplo é apenas educativo, não é uma recomendação de investimento. Nas corretoras, a avaliação do perfil é obrigatória antes de investir. Menores de 18 anos precisam de um responsável legal.</p>`,rodOk(a)?[['🎲 Testar nas Rodadas do Investidor',()=>rodadas()],['Fechar',()=>{if(CUR==='home')home()}]]:[['Fechar',()=>{if(CUR==='home')home()}]])};
   intro()}
 
 /* ===== Carta do dia ===== */
@@ -1085,10 +1102,10 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   <p class="tip">🐷 <b>Dica na Moral:</b> ${esc(pick(TIPS))}</p>
   <button class="bibcard bibdest" id="bibb">📚 <b>Biblioteca do Poupa<small>Leia para ganhar medalhas!</small></b><span>${Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length}/${Object.keys(LEIT).length} ✅</span></button>
   <div class="row2"><button class="bibcard" id="metab" style="background:#fff6d6;border-left-color:#e0a800">🎯 <b>Minha meta</b><span>${(()=>{const m=getMeta(a);if(!m)return'';const n=semanasMeta(m.p,m.w,0.01);return n>520?'':n+' sem.'})()}</span></button><button class="bibcard" id="certb" style="background:#f1e8ff;border-left-color:#7c3aed">📃 <b>Certificados</b><span>${TORD.filter(k=>certOk(a,k)).length+(bibOk(a)?1:0)}/4</span></button></div>
-  <div class="row2"><button class="bibcard bc2" id="rodb" style="background:#e3f6ff;border-left-color:#0284c7"><b>🎲 Rodadas do Investidor</b><span class="small">${rodHome(a)}</span></button><button class="bibcard bc2" id="perfb" style="background:#ecfdf3;border-left-color:#16a34a"><b>🧭 Meu perfil de investidor</b><span class="small">${a.perfil?PERFIS[a.perfil.p].ic+' '+PERFIS[a.perfil.p].n:'Faça o teste'}</span></button></div>
   ${casaHTML(a)}
   <h2 class="sec">Módulos</h2>
   <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="mh"><span class="ic">${x.ic}</span><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span></span><b>${x.nome}</b><span>${x.desc}</span>${(()=>{const t=trophy(s)+(s&&s.max&&!s.done?'Nível '+s.max+'/5':'');return t?'<span class="tr">'+t+'</span>':''})()}</button>`}).join('')}</div>
+  ${jogosHTML(a)}
   ${ajustesHTML()}
   ${U.tipo!=='adm'?'<button class="btn ghost" id="relb" style="width:100%;margin-top:12px">🚩 Relatar um problema</button>':''}
   <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.<br><a href="privacidade.html" style="color:var(--g)">Política de privacidade</a></p>`;
@@ -1561,7 +1578,7 @@ L_divers:{ic:'🧺',titulo:'Diversificar os investimentos',resumo:'Por que não 
  ['🏛️','Um caso real: 1990','Até investimentos considerados muito seguros podem passar por situações inesperadas. Em março de 1990, no Plano Collor, o governo limitou os saques das contas correntes e da poupança a 50 mil cruzados novos. O valor acima desse limite ficou retido no Banco Central por cerca de 18 meses e depois foi devolvido em parcelas mensais.','Desde 2001, a Constituição proíbe que uma medida provisória bloqueie a poupança popular. Ainda assim, o episódio mostra que nenhum investimento é totalmente livre de riscos.'],
  ['⚖️','Quando um cai, outro pode subir','Os investimentos reagem de forma diferente aos acontecimentos. Quando os juros sobem, a renda fixa passa a render mais, mas as ações costumam cair. Quando as empresas lucram, as ações tendem a subir. Com uma carteira diversificada, o investidor aproveita várias oportunidades ao mesmo tempo.','Diversificar não elimina o risco, mas reduz o impacto de um problema isolado.'],
  ['🏦','Dividir também entre bancos','O Fundo Garantidor de Créditos (FGC) protege aplicações como poupança, CDB, LCI e LCA até R$ 250 mil por pessoa em cada instituição ou conglomerado financeiro, com limite total de R$ 1 milhão a cada quatro anos. Por isso, quem tem valores altos costuma distribuí-los entre bancos diferentes.','Títulos do Tesouro Direto, ações, fundos imobiliários e criptomoedas não têm a garantia do FGC.'],
- ['🧭','Diversificar conforme o perfil','A divisão ideal depende do perfil do investidor. O conservador prefere mais renda fixa; o moderado combina renda fixa com uma parte em renda variável; o arrojado aceita uma parte maior em ações e em outros investimentos de risco. Antes de tudo, vale formar uma reserva de emergência em um investimento seguro e de fácil resgate.','Apostas não fazem parte de nenhuma carteira: não são investimento. Faça o teste "Meu perfil de investidor" na tela inicial.'],
+ ['🧭','Diversificar conforme o perfil','A divisão ideal depende do perfil do investidor. O conservador prefere mais renda fixa; o moderado combina renda fixa com uma parte em renda variável; o arrojado aceita uma parte maior em ações e em outros investimentos de risco. Antes de tudo, vale formar uma reserva de emergência em um investimento seguro e de fácil resgate.','Apostas não fazem parte de nenhuma carteira: não são investimento. Faça o teste "Meu perfil de investidor", na seção Jogos do Investidor da tela inicial.'],
  ['🔗','Para saber mais','No Portal do Investidor, mantido pela CVM, há explicações sobre os tipos de investimento e os seus riscos.','']],
  fontes:[['Senado Federal: 15 anos do confisco','https://www2.senado.leg.br/jspui/bitstream/id/388393/1/noticia.htm'],['Politize!: o Plano Collor','https://www.politize.com.br/plano-collor/'],['Constituição Federal, art. 62 (Planalto)','https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'],['Portal do Investidor (CVM): títulos bancários e FGC','https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/titulos-bancarios'],['B3 Bora Investir: o que muda no FGC a partir de 2026','https://borainvestir.b3.com.br/colunistas/professor-mira/o-que-muda-no-fgc-a-partir-de-2026-e-como-isso-afeta-seus-investimentos/']],
  quiz:[['O que significa diversificar os investimentos?','Dividir o dinheiro entre investimentos diferentes',['Colocar tudo no investimento que mais rendeu','Trocar de banco todo mês']],
