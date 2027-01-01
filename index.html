@@ -53,8 +53,10 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .awarn{margin:8px 0 0;padding:8px 10px;background:#fff8e1;border-left:6px solid #e0a800}
 .afor{text-align:center}.afx{font-size:20px;font-weight:800;margin:6px 0;display:flex;align-items:center;justify-content:center;gap:6px}
 .frac{display:inline-flex;flex-direction:column;align-items:center;font-size:16px;line-height:1.15}.frac i{font-style:normal}.frac i:first-child{border-bottom:2px solid var(--ink);padding:0 4px}
+.lval{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;padding:6px 8px;border-radius:10px;background:#fff8e1;font-size:15px}
+.ltot{border:3px solid #e0a800}.ltotg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ltotg>div{background:#f1f8f4;border-radius:12px;padding:8px;text-align:center;display:flex;flex-direction:column}.ltotg b{font-size:20px}
 .lith{display:flex;align-items:center;gap:6px}.lith .lnome{flex:1}.lrem{flex:none;min-height:40px;padding:4px 10px}
-.lcalc{margin-top:6px;background:#f1f8f4;border-radius:10px;padding:0 8px}.lcalc:not(:empty){padding:6px 8px}
+.lcalc{margin-top:6px}
 .atot td{border-top:2px solid var(--ink)}.agraf{width:100%;max-width:360px;display:block;margin:6px auto 0}
 .oli{display:grid;grid-template-columns:1fr 112px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #e6ecf2}.oli:has(.lrem){grid-template-columns:1fr 100px auto}
 .oln{display:flex;flex-direction:column;gap:2px;min-width:0}.oli .oln:has(select){gap:6px}#ativbody .oln select{width:100%;flex:none}
@@ -1342,13 +1344,16 @@ function luzLista(){const D=LZD,tar=+D.tar||0,L=[];
   LUZ_IT.forEach(([k,ic,n])=>{const v=D.v[k]||{};if(v.p>0)L.push({k,ic,n,p:v.p,t:v.t||0,...luzCalc(v.p,v.t||0,k,D.dias,tar)})});
   D.x.forEach((v,i)=>{if(v.p>0)L.push({k:'x'+i,ic:'🔌',n:v.n||'Outro aparelho',p:v.p,t:v.t||0,...luzCalc(v.p,v.t||0,'',D.dias,tar)})});return L}
 function luzUpd(){luzLer();const D=LZD,tar=+D.tar||0,L=luzLista(),b=$('#ativbody');
-  b.querySelectorAll('.lcalc').forEach(e=>e.innerHTML='');
-  L.forEach(x=>{const e=$('#lc_'+x.k);if(!e)return;e.innerHTML=`<div class="small">C = ${nBR(x.p,0)}/1000 × ${nBR(x.t,x.t%1?1:0)}/60 × 30${x.f===3?' × 3':x.f!==1?' ÷ 5':''} = <b>${nBR(x.m,2)} kWh por mês</b></div>${tar?`<div class="small">Valor no mês: ${nBR(x.m,2)} × ${nBR(tar,2)} = <b>${brlR(x.r)}</b></div>`:''}`});
-  luzFun(tar,L.reduce((s,x)=>s+x.m,0));
-  const r=$('#lres');if(!L.length){r.innerHTML='';return}
+  const byK={};L.forEach(x=>byK[x.k]=x);
+  b.querySelectorAll('.lcalc').forEach(e=>{const x=byK[e.id.slice(3)];
+    e.innerHTML=(x?`<div class="small">C = ${nBR(x.p,0)}/1000 × ${nBR(x.t,x.t%1?1:0)}/60 × 30${x.f===3?' × 3':x.f!==1?' ÷ 5':''} = <b>${nBR(x.m,2)} kWh</b>${tar?` · ${nBR(x.m,2)} × ${nBR(tar,2)} = <b>${brlR(x.r)}</b>`:''}</div>`:'<div class="small mut">Preencha a potência e o tempo de uso.</div>')
+    +`<div class="lval"><span>⚡ <b>${nBR(x?x.m:0,2)} kWh</b> no mês</span><span>💰 <b>${tar?brlR(x?x.r:0):'R$ —'}</b> no mês</span></div>`});
   const tk=L.reduce((s,x)=>s+x.m,0),tr=L.reduce((s,x)=>s+x.r,0),top=L.slice().sort((a,b)=>b.m-a.m)[0],ch=L.find(x=>x.k==='chu');
-  let h=`<div class="card"><b>📊 Resultado</b><table class="stab" style="margin-top:6px"><thead><tr><th>Aparelho</th><th>kWh/mês</th><th>R$/mês</th></tr></thead><tbody>${L.map(x=>`<tr><td>${x.ic} ${esc(x.n)}</td><td>${nBR(x.m,2)}</td><td>${tar?brlR(x.r):'—'}</td></tr>`).join('')}<tr class="atot"><td><b>TOTAL</b></td><td><b>${nBR(tk,2)}</b></td><td><b>${tar?brlR(tr):'—'}</b></td></tr></tbody></table>
-  ${tar?'':'<p class="small mut">Informe o valor do kWh para ver os valores em reais.</p>'}</div>`;
+  luzFun(tar,tk);
+  const r=$('#lres');
+  let h=`<div class="card ltot"><b>🧾 Totais do mês</b><div class="ltotg"><div><span class="small">Consumo total</span><b>${nBR(tk,2)} kWh</b></div><div><span class="small">Valor total</span><b>${tar?brlR(tr):'R$ —'}</b></div></div>
+  ${tar?'':'<p class="small mut" style="margin:6px 0 0">Informe o valor do kWh, no início da atividade, para ver os valores em reais.</p>'}
+  ${L.length?`<table class="stab" style="margin-top:8px"><thead><tr><th>Aparelho</th><th>kWh/mês</th><th>R$/mês</th></tr></thead><tbody>${L.map(x=>`<tr><td>${x.ic} ${esc(x.n)}</td><td>${nBR(x.m,2)}</td><td>${tar?brlR(x.r):'—'}</td></tr>`).join('')}<tr class="atot"><td><b>TOTAL</b></td><td><b>${nBR(tk,2)}</b></td><td><b>${tar?brlR(tr):'—'}</b></td></tr></tbody></table>`:''}</div>`;
   if(tk>0)h+=`<div class="card"><b>🏆 Quem mais gasta</b><p class="small" style="margin:6px 0 0">${top.ic} <b>${esc(top.n)}</b>: ${nBR(top.m/tk*100,0)}% do consumo desses aparelhos.</p>${ch&&ch.t>5?(()=>{const e=ch.p/1000*5/60*D.dias;return`<p class="small" style="margin:6px 0 0">🚿 Com um banho <b>5 minutos mais curto</b>, você economizaria <b>${nBR(e,2)} kWh</b> por mês${tar?` (<b>${brlR(e*tar)}</b>)`:''}.</p>`})():''}</div>`;
   r.innerHTML=h}
 function luzGraf(tar,tk,bb){bb=bb||0;const X=Math.max(100,Math.ceil(tk*1.4/50)*50),Y=tar*X+bb,W=300,H=150,l=44,bt=24,px=x=>l+(x/X)*(W-l-10),py=y=>H-bt-(y/Y)*(H-bt-10);
@@ -1357,10 +1362,11 @@ function luzGraf(tar,tk,bb){bb=bb||0;const X=Math.max(100,Math.ceil(tk*1.4/50)*5
   ${tk>0?`<line x1="${px(tk)}" y1="${py(tar*tk+bb)}" x2="${px(tk)}" y2="${H-bt}" stroke="#e0a800" stroke-dasharray="4 3"/><circle cx="${px(tk)}" cy="${py(tar*tk+bb)}" r="5" fill="#e0a800"/>`:''}
   <text x="${W-6}" y="${H-6}" text-anchor="end" font-size="11" fill="#34475c">x (kWh) · até ${X}</text><text x="${l+6}" y="14" font-size="11" fill="#34475c">R$</text><text x="${l-4}" y="${py(Y)+4}" text-anchor="end" font-size="10" fill="#34475c">${nBR(Y,0)}</text>${bb&&py(0)-py(bb)<12?'':`<text x="${l-4}" y="${H-bt}" text-anchor="end" font-size="10" fill="#34475c">0</text>`}</svg>`}
 function luzFun(tar,tk){const b=$('#ativbody'),e=$('#lfres');if(!e)return;const fa=b.querySelector('#lfa').value,fb=b.querySelector('#lfb').value,fx=b.querySelector('#lfx').value;
-  const A=fa===''?tar:atvNum(fa),B=atvNum(fb),X=fx===''?Math.round(tk*100)/100:atvNum(fx);
-  if(!A){e.innerHTML='<p class="small mut" style="margin:8px 0 0">Informe o valor do kWh para ver a função.</p>';return}
+  const A=fa===''?tar:atvNum(fa),B=atvNum(fb),X=fx===''?Math.round(tk*100)/100:atvNum(fx);b.querySelector('#lfx').placeholder='total do mês: '+nBR(tk,2);b.querySelector('#lfa').placeholder=tar?'da conta: '+nBR(tar,2):'valor do kWh';
+  const nota=`<p class="small mut" style="margin:6px 0 0">Se deixar <b>x</b> em branco, o app usa o consumo total do mês: <b>${nBR(tk,2)} kWh</b>. Se deixar <b>a</b> em branco, usa o valor do kWh da sua conta.</p>`;
+  if(!A){e.innerHTML=nota+'<p class="small mut" style="margin:8px 0 0">Informe o valor do kWh para ver a função.</p>';return}
   const f=`V(x) = ${nBR(A,2)}x${B?' + '+nBR(B,2):''}`;
-  e.innerHTML=`<div class="afx" style="margin-top:10px">${f}</div><p class="small" style="margin:0;text-align:center">a = ${nBR(A,2)} (taxa de variação) · b = ${nBR(B,2)} (valor inicial)</p>
+  e.innerHTML=nota+`<div class="afx" style="margin-top:10px">${f}</div><p class="small" style="margin:0;text-align:center">a = ${nBR(A,2)} (taxa de variação) · b = ${nBR(B,2)} (valor inicial)</p>
   ${X?`<div class="orenda" style="margin-top:8px"><span class="small">V(${nBR(X,X%1?2:0)}) = ${nBR(A,2)} × ${nBR(X,X%1?2:0)}${B?' + '+nBR(B,2):''} = <b>${brlR(A*X+B)}</b></span></div>`:''}
   ${luzGraf(A,X,B)}
   <table class="stab" style="margin-top:6px"><thead><tr><th>x (kWh)</th><th>V(x)</th></tr></thead><tbody>${[0,50,100,200].map(x=>`<tr><td>${x}</td><td>${brlR(A*x+B)}</td></tr>`).join('')}</tbody></table>
