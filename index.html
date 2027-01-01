@@ -916,7 +916,7 @@ function show(id){CUR=id;for(const s of ['login','home','game','rank','medals','
   const nv=$('#nav');nv.hidden=id==='login'||id==='game';if(!nv.hidden)renderNav();window.scrollTo(0,0)}
 function renderNav(){const it=[['home','🏠','Início'],['rank','🏆','Ranking'],['medals','🏅','Medalhas'],['loja','🛍️','Loja']];if(U.tipo!=='aluno')it.push(['painel','🧑‍🏫','Painel']);it.push(['sair','🚪','Sair']);
   $('#nav').innerHTML=it.map(x=>`<button data-go="${x[0]}" class="${CUR===x[0]?'on':''}"><i>${x[1]}</i>${x[2]}</button>`).join('')}
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(CUR==='ativ'&&ATV_K){atvRascunho();ATV_K=null}
   if(g==='sair')return modal('<h2>Sair?</h2><p>Seu progresso fica guardado.</p>',[['Sair',logout],['Ficar',()=>{}]]);
   ({home,rank:ranking,medals:medalhas,loja,painel})[g]()});
 
@@ -1325,7 +1325,7 @@ function luzLinha(k,ic,n,dica,v,ext,i){v=v||{};return`<div class="card lit"><div
   <div class="agr"><div><label class="alab">Potência (W)</label><input type="number" inputmode="decimal" min="0" ${ext?`data-xp="${i}"`:`data-lp="${k}"`} value="${v.p||''}" placeholder="W"></div><div><label class="alab">Uso por dia (min)</label><input type="number" inputmode="decimal" min="0" ${ext?`data-xt="${i}"`:`data-lt="${k}"`} value="${v.t===undefined?'':v.t}" placeholder="min"></div></div>
   <div class="lcalc" id="lc_${ext?'x'+i:k}"></div></div>`}
 function luzTela(){const D=LZD,b=$('#ativbody');
-  b.innerHTML=`<h2 class="sec" style="margin-top:4px">⚡ Conta de luz</h2><p class="small mut" style="margin:-6px 0 8px">Atividade 1 · consumo de energia elétrica</p>
+  b.innerHTML=`<div class="lhead"><button class="btn ghost" data-av="voltar">← Início</button></div><h2 class="sec" style="margin-top:12px">⚡ Conta de luz</h2><p class="small mut" style="margin:-6px 0 8px">Atividade 1 · consumo de energia elétrica</p>
   <div class="card"><b>📋 O que fazer</b><p class="small" style="margin:6px 0">Verifique, no manual, na etiqueta do aparelho ou na ficha técnica na internet, a <b>potência</b> (em watts) de cada aparelho e o <b>tempo médio que você usa por dia</b> (em minutos). O app calcula o consumo e o valor.</p>
   <div class="card rwarn" style="margin:8px 0 0;padding:8px 10px"><span class="small">⚠️ Faça a verificação com segurança e com a supervisão dos seus pais ou responsáveis. Não abra aparelhos nem mexa em fios ou tomadas.</span></div>
   <div class="card awarn"><span class="small">🔌 Não confunda <b>potência</b> (watts, W) com <b>tensão</b> (volts, V). Uma geladeira de 450 W pode funcionar em rede de 110 V ou de 220 V.</span></div></div>
@@ -1399,7 +1399,7 @@ function orcTot(D){const r=orcRenda(D),v=D.v||{};let ob=0,no=0;ORC_IT.forEach(([
   const inv=+v.inv||0,res=+v.res||0,tot=ob+no+inv+res;return{r,ob,no,inv,res,tot,s:r-tot}}
 function orcTabs(){return`<div class="ctabs">${[['orc','📋 Orçamento'],['ana','📊 Análise'],['prev','📈 Previsão']].map(([k,n])=>`<button class="${ORT===k?'on':''}" data-ot="${k}">${n}</button>`).join('')}</div>`}
 function orcTela(){const b=$('#ativbody'),D=ORD;
-  let h=`<h2 class="sec" style="margin-top:4px">🏠 Orçamento da família</h2><p class="small mut" style="margin:-6px 0 0">Atividade 2 · receitas, despesas e saldo</p>${orcTabs()}`;
+  let h=`<div class="lhead"><button class="btn ghost" data-av="voltar">← Início</button></div><h2 class="sec" style="margin-top:12px">🏠 Orçamento da família</h2><p class="small mut" style="margin:-6px 0 0">Atividade 2 · receitas, despesas e saldo</p>${orcTabs()}`;
   if(ORT==='orc')h+=orcForm(D);else if(ORT==='ana')h+=orcAna(D);else h+=orcPrev(D);
   h+=`<button class="btn" id="osave" style="width:100%;margin-top:12px">💾 Salvar minha atividade</button>`;
   b.innerHTML=h;if(ORT==='orc')orcUpd();if(ORT==='prev')orcPrevUpd()}
@@ -1459,6 +1459,12 @@ function orcSalvar(){if(ORT==='orc')orcLer();if(ORT==='prev')orcPrevLer();const 
   if(ok)modal(`<div class="big">🏠</div><h2>Atividade concluída!</h2><p>Renda da família: <b>${brlR(T.r)}</b><br>Saldo: <b>${T.s<-0.004?'− ':''}${brlR(Math.abs(T.s))}</b></p>${pri&&atvPt(a)?'<p><b>+10 pontos</b></p>':''}<p class="small mut">Confira a aba 📊 Análise e experimente a aba 📈 Previsão.</p>`,[['OK',()=>{}]]);
   else modal(`<div class="big">💾</div><h2>Atividade salva</h2><p>Para concluir, falta:</p><ul style="text-align:left">${falta.map(n=>`<li>${n}</li>`).join('')}</ul>`,[['OK',()=>{}]])}
 
+function atvRascunho(){const a=me();
+  if(ATV_K==='luz'){luzLer();const D=LZD,L=luzLista();if(D.tar||LUZ_IT.some(([k])=>D.v[k]&&(D.v[k].p||D.v[k].t!==undefined))||D.x.length){a.luz={tar:D.tar,dias:30,fa:D.fa,fb:D.fb,fx:D.fx,v:D.v,x:D.x,kwh:Math.round(L.reduce((s,x)=>s+x.m,0)*100)/100,rs:Math.round(L.reduce((s,x)=>s+x.r,0)*100)/100,d:today(),ok:!!(a.luz&&a.luz.ok)};save()}}
+  else if(ATV_K==='orc'){if(ORT==='orc')orcLer();if(ORT==='prev')orcPrevLer();const D=ORD,T=orcTot(D);if(T.r||Object.keys(D.v||{}).length||(D.x||[]).length||D.mun){a.orc=Object.assign({},D,{d:today(),ok:!!(a.orc&&a.orc.ok),s:Math.round(T.s*100)/100,r:Math.round(T.r*100)/100});save()}}
+  else if(ATV_K==='selic'&&SLD&&!SLD.ent){clearTimeout(SL_T);if($('#stxt').value.trim()||$('#sconv').checked)selGuardar()}
+}
+function atvVoltar(){atvRascunho();ATV_K=null;home();const x=document.querySelector('.ativs');if(x)x.scrollIntoView({block:'start'})}
 /* --- Atividade 3: Taxa Selic --- */
 const SEL_MIN=120,SEL_SALTO=30;let SLD=null,SL_T=null,SL_ULT=0,SL_LEN=0;
 const selPal=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
@@ -1467,7 +1473,7 @@ function selRitmo(x){const p=selPal(x.txt),m=(x.tempo||0)/60;return m>0?p/m:0}
 function selAlerta(x){const p=selPal(x.txt),r=selRitmo(x),al=[];if(p>=40&&r>40)al.push('ritmo de escrita muito rápido ('+nBR(r,0)+' palavras por minuto)');if(p>=SEL_MIN&&(x.tempo||0)<180)al.push('texto longo escrito em menos de 3 minutos');if(x.cola)al.push(x.cola+' tentativa'+(x.cola>1?'s':'')+' de colar texto');return al}
 function selAbrir(){const a=me();ATV_K='selic';SLD=JSON.parse(JSON.stringify(a.selic||{txt:'',conv:false,tempo:0,cola:0,tec:0}));SL_ULT=0;selTela();show('ativ');window.scrollTo(0,0)}
 function selTela(){const D=SLD,b=$('#ativbody'),ent=!!D.ent;
-  b.innerHTML=`<h2 class="sec" style="margin-top:4px">📈 Taxa Selic</h2><p class="small mut" style="margin:-6px 0 8px">Atividade 3 · pesquisa e produção de texto</p>
+  b.innerHTML=`<div class="lhead"><button class="btn ghost" data-av="voltar">← Início</button></div><h2 class="sec" style="margin-top:12px">📈 Taxa Selic</h2><p class="small mut" style="margin:-6px 0 8px">Atividade 3 · pesquisa e produção de texto</p>
   <div class="card"><b>📋 O que fazer</b><p class="small" style="margin:6px 0 0">Faça uma pesquisa sobre o que é a <b>taxa Selic</b> em sites confiáveis. Depois, converse sobre o assunto com seus pais ou responsáveis e escreva um texto de, <b>no mínimo, dez linhas</b>, com a definição, os aspectos mais importantes e os impactos na economia e na vida das famílias.</p></div>
   <div class="card"><b>1️⃣ Pesquise</b><p class="small" style="margin:6px 0">Sugestão de site confiável:</p><a class="btn ghost" href="https://www.bcb.gov.br/controleinflacao/taxaselic" target="_blank" rel="noopener" style="width:100%;display:block;text-align:center;text-decoration:none">🏦 Banco Central: Taxa Selic</a>
   <p class="small" style="margin:8px 0 6px">Na Biblioteca do Poupa:</p><div class="agr"><button class="btn ghost" data-sl="L_selic">📊 Taxa Selic</button><button class="btn ghost" data-sl="L_copom">👥 Copom</button></div></div>
@@ -1510,6 +1516,7 @@ function atvPainel(){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];const L=a
 $('#ativbody').addEventListener('input',e=>{if(ATV_K==='selic')return;if(ATV_K==='luz')luzUpd();else if(ORT==='orc')orcUpd();else if(ORT==='prev')orcPrevUpd()});
 $('#ativbody').addEventListener('change',e=>{if(ATV_K==='orc'&&ORT==='orc'&&e.target.matches('select'))orcUpd()});
 $('#ativbody').addEventListener('click',e=>{const t=e.target;
+  if(t.closest('[data-av=voltar]'))return atvVoltar();
   if(ATV_K==='selic'){const l=t.closest('[data-sl]');if(l){selGuardar();PG=null;return ler(l.dataset.sl,0)}if(t.closest('#sent'))return selEntregar();if(t.closest('#ssave')){selGuardar();return toast('💾 Rascunho salvo')}if(t.id==='sconv')selGuardar();return}
   if(ATV_K==='luz'){if(t.closest('#lxadd')){luzLer();LZD.x.push({n:'',p:0,t:0});luzTela();return}const r=t.closest('[data-xr]');if(r){luzLer();LZD.x.splice(+r.dataset.xr,1);luzTela();return}if(t.closest('#lfsm'))return luzSaiba();if(t.closest('#lsave'))return luzSalvar();return}
   const ot=t.closest('[data-ot]');if(ot){if(ORT==='orc')orcLer();if(ORT==='prev')orcPrevLer();ORT=ot.dataset.ot;orcTela();window.scrollTo(0,0);return}
