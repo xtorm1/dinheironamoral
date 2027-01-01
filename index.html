@@ -975,12 +975,13 @@ function rodTrava(){const a=me(),q=rodReq(a);
   <div class="jreq">${q.perf?'✅':'⬜'} <b>Fazer o teste "Meu perfil de investidor"</b></div></div>`,
   [[q.bib?'🧭 Fazer o teste de perfil':'📚 Ir para a Biblioteca',()=>{if(!q.bib)biblioteca();else perfil()}],['Fechar',()=>{}]])}
 function jogosHTML(a){const q=rodReq(a),ok=rodOk(a),staff=U.tipo!=='aluno';
-  return`<div class="jogos"><h2 class="sec" style="margin-top:0">🎮 Jogos do Investidor</h2><p class="small" style="margin:-4px 0 10px">Comece pelo seu perfil de investidor. Depois, coloque em prática tudo o que aprendeu na Biblioteca.</p>
+  return`<div class="jogos"><h2 class="sec" style="margin-top:0">🎮 Jogos do Investidor</h2><p class="small" style="margin:-4px 0 10px">Comece pelo Glossário do investidor e pelo seu perfil de investidor. Depois, coloque em prática tudo o que aprendeu na Biblioteca.</p>
+  <button class="btn ghost" id="glob" style="width:100%;margin:0 0 10px">📖 Glossário do investidor${a.glo?' ✅':''}</button>
   <div class="mods">
-  <button class="mod jmod" id="perfb"><span class="mh"><span class="ic">🧭</span><span class="n">INTRODUÇÃO</span></span><b>Meu perfil de investidor</b><span>Descubra quanto risco combina com você.</span><span class="tr jst">${a.perfil?'✅ '+PERFIS[a.perfil.p].ic+' '+PERFIS[a.perfil.p].n:'▶️ Fazer o teste'}</span></button>
+  <button class="mod jmod ${a.glo?'':'lock'}" id="perfb"><span class="mh"><span class="ic">🧭</span><span class="n">INTRODUÇÃO${a.glo?'':' · 🔒'}</span></span><b>Meu perfil de investidor</b><span>Descubra quanto risco combina com você.</span><span class="tr jst">${a.perfil?'✅ '+PERFIS[a.perfil.p].ic+' '+PERFIS[a.perfil.p].n:a.glo?'▶️ Fazer o teste':'⬜ Glossário do investidor'}</span></button>
   <button class="mod jmod ${ok?'':'lock'}" id="rodb"><span class="mh"><span class="ic">🎲</span><span class="n">JOGO 1${ok?'':' · 🔒'}</span></span><b>Rodadas do Investidor</b><span>Invista R$ 10.000 fictícios em 10 rodadas.</span><span class="tr jst">${ok?(staff&&!(q.bib&&q.perf)?'🔓 Acesso '+(U.tipo==='adm'?'do ADM':'do professor'):rodHome(a)):`${q.bib?'✅':'⬜'} Biblioteca<br>${q.perf?'✅':'⬜'} Meu perfil`}</span></button>
  ${(()=>{const co=cartOk(a),n=cartDiasOk(a);return`<button class="mod jmod ${co?'':'lock'}" id="cartb"><span class="mh"><span class="ic">💼</span><span class="n">JOGO 2${co?'':' · 🔒'}</span></span><b>Carteira na Moral</b><span>Invista com preços reais, no fim de semana.</span><span class="tr jst">${co?(staff&&n<CART_DIAS?'🔓 Acesso '+(U.tipo==='adm'?'do ADM':'do professor'):'▶️ Abrir a carteira'):'🎲 Rodadas em '+Math.min(n,CART_DIAS)+' de '+CART_DIAS+' dias'}</span></button>`})()}
-  </div><button class="btn ghost" id="glob" style="width:100%;margin-top:10px">📖 Glossário do investidor</button><div class="jbreve">🚧 Novos jogos em breve</div></div>`}
+  </div><div class="jbreve">🚧 Novos jogos em breve</div></div>`}
 function rodadas(){if(!rodOk(me()))return rodTrava();rodLoad();if(!ROD)rodNovo();RSEL=[];RPCT=50;rodTela();show('rod')}
 function rodTopo(){const a=me();return`<h2 class="sec" style="margin-top:4px">🎲 Rodadas do Investidor</h2>
   <div class="card rtop"><div class="rtl"><span class="small mut">${ROD.fase==='fim'?'Fim de jogo':'Rodada '+ROD.r+' de '+ROD_N}</span><b>${brlR(ROD.s)}</b><span class="small mut">dinheiro fictício</span></div><div class="pbar"><i style="width:${Math.round((ROD.fase==='fim'?ROD_N:ROD.r-1)/ROD_N*100)}%"></i></div>${a.perfil&&ROD.fase==='esc'?`<div class="small" style="margin-top:6px">🧭 Seu perfil: <b>${PERFIS[a.perfil.p].n}</b>. ${PERFIS[a.perfil.p].dica}</div>`:''}</div>`}
@@ -1079,8 +1080,9 @@ const GLOS=[
 const gloK=()=>'dnm_glo_'+me().nick;
 function glossario(i,teste){i=Math.max(0,Math.min(GLOS.length-1,i||0));const g=GLOS[i],ult=i===GLOS.length-1,a=me();
   if(ult&&!a.glo){a.glo=1;save()}
-  const btns=[];if(!ult)btns.push(['Próximo ▶',()=>glossario(i+1,teste)]);else btns.push([teste?'✅ Entendi, quero fazer o teste':'Fechar',()=>{if(teste)perfilTeste()}]);
-  if(i>0)btns.push(['◀ Anterior',()=>glossario(i-1,teste)]);btns.push([teste?'Sair':'Fechar',()=>{}]);
+  const fech=()=>{if(a.glo&&$('#home')&&!$('#home').hidden)home()},semPerf=!a.perfil;
+  const btns=[];if(!ult)btns.push(['Próximo ▶',()=>glossario(i+1,teste)]);else if(teste||semPerf)btns.push([teste?'✅ Entendi, quero fazer o teste':'🧭 Fazer o teste de perfil',()=>{fech();perfilTeste()}]);else btns.push(['Fechar',fech]);
+  if(i>0)btns.push(['◀ Anterior',()=>glossario(i-1,teste)]);if(!(ult&&!teste&&!semPerf))btns.push([teste?'Sair':'Fechar',fech]);
   modal(`<p class="small mut" style="margin:0 0 4px">📖 Glossário do investidor · ${i+1} de ${GLOS.length}</p><div class="pbar" style="margin:0 0 8px"><i style="width:${Math.round((i+1)/GLOS.length*100)}%"></i></div>
   <div class="big" style="font-size:48px">${g[0]}</div><h2 style="margin:0 0 6px">${g[1]}</h2><p class="gtx">${g[2]}</p>
   <div class="gap"><b>O que você aprende</b><ul>${g[3].map(t=>`<li>${t}</li>`).join('')}</ul></div>${g[4]?`<p class="small mut" style="text-align:left;margin:6px 0 0">📚 ${g[4]}</p>`:''}`,btns);const mb=document.querySelector('#modal .mbox');if(mb){mb.querySelector('button')?.focus({preventScroll:true});mb.scrollTop=0}}
@@ -1304,7 +1306,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   ${U.tipo!=='adm'?'<button class="btn ghost" id="relb" style="width:100%;margin-top:12px">🚩 Relatar um problema</button>':''}
   <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.<br><a href="privacidade.html" style="color:var(--g)">Política de privacidade</a></p>`;
   show('home')}
-$('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();if(e.target.closest('#rodb'))return rodadas();if(e.target.closest('#cartb'))return carteira();if(e.target.closest('#perfb'))return perfil();if(e.target.closest('#glob'))return glossario(0,false);const cb=e.target.closest('[data-carta]');if(cb)return cartaResp(cb.dataset.carta);if(e.target.closest('#metab'))return meta();if(e.target.closest('#certb'))return certs();if(e.target.closest('#casab'))return casaFeita();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
+$('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();if(e.target.closest('#rodb'))return rodadas();if(e.target.closest('#cartb'))return carteira();if(e.target.closest('#perfb'))return me().glo?perfil():modal(`<div class="big">📖</div><h2>Comece pelo glossário</h2><p>Antes de traçar o seu perfil de investidor, passe pelo <b>Glossário do investidor</b>. Ele explica os termos que aparecem no teste e nos jogos.</p>`,[['📖 Abrir o glossário',()=>glossario(0,false)],['Agora não',()=>{}]]);if(e.target.closest('#glob'))return glossario(0,false);const cb=e.target.closest('[data-carta]');if(cb)return cartaResp(cb.dataset.carta);if(e.target.closest('#metab'))return meta();if(e.target.closest('#certb'))return certs();if(e.target.closest('#casab'))return casaFeita();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
   if(!x.ok)return toast('🚧 Esse módulo chega nas próximas etapas!');
   const s=modS(me(),x.id),a=me();const abre=()=>modulo(x,s);
   if(!(a.apr&&a.apr[x.id]))return aula(x.id,abre);abre()});
