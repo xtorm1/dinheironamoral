@@ -49,6 +49,33 @@ async function sgs(serie) {
   return x ? { v: parseFloat(String(x.valor).replace(',', '.')), d: x.data } : null;
 }
 
+// Histórico do rendimento da poupança (Banco Central, SGS), guardado por mês: taxa da data de aniversário dia 10.
+// Série 25: depósitos até 03/05/2012 (regra antiga). Série 195: depósitos a partir de 04/05/2012 (regra atual).
+const brData = iso => iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4);
+async function sgsFaixa(serie, ini, fim) {
+  const j = await json('https://api.bcb.gov.br/dados/serie/bcdata.sgs.' + serie + '/dados?formato=json&dataInicial=' + brData(ini) + '&dataFinal=' + brData(fim));
+  return Array.isArray(j) ? j : [];
+}
+export function poupDia10(lista, h = {}) {
+  for (const x of lista || []) {
+    const [d, m, a] = String(x.data || '').split('/');
+    const v = parseFloat(String(x.valor).replace(',', '.'));
+    if (d === '10' && a && isFinite(v) && v > -1 && v < 5) h[a + '-' + m] = v;
+  }
+  return h;
+}
+export async function poupHist(hoje) {
+  const ano = +hoje.slice(0, 4), h = {};
+  poupDia10(await sgsFaixa(25, (ano - 16) + '-01-01', '2012-05-03'), h);
+  for (let y = 2012; y <= ano; y += 5) {
+    const ini = y === 2012 ? '2012-05-04' : y + '-01-01';
+    let fim = Math.min(y + 4, ano) + '-12-31';
+    if (fim > hoje) fim = hoje;
+    poupDia10(await sgsFaixa(195, ini, fim), h);
+  }
+  return h;
+}
+
 async function main() {
   let ant = {};
   try { ant = JSON.parse(await fs.readFile(ARQ, 'utf8')); } catch (e) {}
@@ -80,6 +107,10 @@ async function main() {
   for (const [k, s] of Object.entries(series)) {
     try { const r = await sgs(s); if (r && isFinite(r.v) && r.v > 0) tx[k] = r; } catch (e) { erros.push('BC ' + k + ': ' + e.message); }
   }
+  try {
+    const h = await poupHist(hoje);
+    if (Object.keys(h).length >= 24) tx.poupHist = h; else erros.push('BC poupança histórico: poucos dados');
+  } catch (e) { erros.push('BC poupança histórico: ' + e.message); }
   if (tx.usd && tx.usd.v) p.USD = tx.usd.v;
 
   const out = {
