@@ -45,6 +45,25 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .trih{margin:6px 0 0;background:#fff8e1;border-radius:10px;padding:8px 10px;line-height:1.35}
 .rtop .rtl{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.rtop .rtl b{font-size:26px;font-family:'Baloo 2',sans-serif}.rtop .pbar{margin-top:6px}
 .rtop .pbar,.pcb .pbar,.mbox .pbar{background:#e6ecf2}
+.ativs{margin-top:22px;background:linear-gradient(135deg,#dff1ff,#e3f7ea);border-radius:22px;padding:14px 12px 12px;box-shadow:0 3px 0 #6cb9d9}
+.amod{border:3px solid #6cb9d9}.mod.amod .jst{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35}
+#ativbody input{width:100%;text-align:left;font-size:16px;min-height:44px;padding:8px 10px;margin:0}
+#ativbody select{font-size:14px;min-height:40px;padding:6px 8px;width:auto;flex:1}
+.agr{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}.alab{font-size:13px;margin:8px 0 4px}
+.awarn{margin:8px 0 0;padding:8px 10px;background:#fff8e1;border-left:6px solid #e0a800}
+.afor{text-align:center}.afx{font-size:20px;font-weight:800;margin:6px 0;display:flex;align-items:center;justify-content:center;gap:6px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;font-size:16px;line-height:1.15}.frac i{font-style:normal}.frac i:first-child{border-bottom:2px solid var(--ink);padding:0 4px}
+.lith{display:flex;align-items:center;gap:6px}.lith .lnome{flex:1}.lrem{flex:none;min-height:40px;padding:4px 10px}
+.lcalc{margin-top:6px;background:#f1f8f4;border-radius:10px;padding:0 8px}.lcalc:not(:empty){padding:6px 8px}
+.atot td{border-top:2px solid var(--ink)}.agraf{width:100%;max-width:360px;display:block;margin:6px auto 0}
+.oli{display:grid;grid-template-columns:1fr 112px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #e6ecf2}.oli:has(.lrem){grid-template-columns:1fr 100px auto}
+.oln{display:flex;flex-direction:column;gap:2px;min-width:0}.oli .oln:has(select){gap:6px}#ativbody .oln select{width:100%;flex:none}
+.otp{align-self:flex-start;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px}.tpf{background:#dbeafe;color:#1e3a8a}.tpv{background:#e3f7ea;color:#0b6e4f}.tpn{background:#fff1c2;color:#7a5300}
+.orenda{margin-top:8px;background:#f1f8f4;border-radius:10px;padding:6px 8px}
+.osal{margin-top:8px;border-radius:12px;padding:8px 10px}.osal.pos{background:#e3f7ea}.osal.neg{background:#fde2e4}.osal.zer{background:#fff3c4}
+.apie{display:flex;gap:12px;align-items:center;margin-top:6px}.apie svg{width:130px;flex:none}.apie i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ocmp{margin-top:8px}.obar{position:relative;height:12px;background:#e6ecf2;border-radius:6px;margin-top:3px}.obar i{position:absolute;left:0;top:0;bottom:0;background:var(--g);border-radius:6px}.obar s{position:absolute;top:-3px;bottom:-3px;width:3px;background:#e0a800;margin-left:-1px}
+.opli{display:grid;grid-template-columns:0 1fr 1fr 1fr;gap:6px}.opcab{font-size:12px;font-weight:800;text-align:center;color:#556}.opit{padding:6px 0;border-bottom:1px solid #e6ecf2}
 .jogos{margin-top:22px;background:linear-gradient(135deg,#fff3c4,#ffe4f0);border-radius:22px;padding:14px 12px 12px;box-shadow:0 3px 0 #f2c94c}
 .jmod{border:3px solid #f2c94c}.jmod.lock{border-color:#c9d6cf}.mod.jmod .jst{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35}
 .jbreve{margin-top:10px;text-align:center;font-size:14px;font-weight:700;color:var(--mut);border:2px dashed #d9b64a;border-radius:14px;padding:8px}
@@ -350,6 +369,7 @@ th{font-size:13px;color:var(--mut)}
 <section id="painel" hidden><div class="scr" id="painelbody"></div></section>
 <section id="rod" hidden><div class="scr" id="rodbody"></div></section>
 <section id="cart" hidden><div class="scr" id="cartbody"></div></section>
+<section id="ativ" hidden><div class="scr" id="ativbody"></div></section>
 
 <!-- NAV / MODAL / TOAST -->
 <style>
@@ -439,7 +459,7 @@ MEDALS.push(['camp1','🥇','Campeão do Ciclo','1º lugar geral num ciclo'],['c
 MEDALS.push(['leitor','📚','Leitor da Biblioteca','Concluiu a primeira leitura'],['bibli','🎓','Biblioteca Completa','Leu todas as leituras da Biblioteca']);
 MEDALS.push(['final','🏆','Desafio Final','Fez o Desafio Final da Biblioteca'],['final40','🧠','Mestre da Biblioteca','Acertou 88% ou mais no Desafio Final']);
 MEDALS.push(['cart1','💼','Primeira Carteira','Confirmou a primeira Carteira na Moral']);
-MEDALS.push(['rodadas','🎲','Investidor de Rodadas','Concluiu as Rodadas do Investidor'],['diversif','🧺','Ovos em Várias Cestas','Diversificou nas Rodadas, sem apostas nem criptomoedas'],['perfil','🧭','Conheço Meu Perfil','Fez o teste de perfil de investidor'],['carta5','🃏','Leitor de Cenários','Acertou 5 Cartas do dia']);
+MEDALS.push(['rodadas','🎲','Investidor de Rodadas','Concluiu as Rodadas do Investidor'],['diversif','🧺','Ovos em Várias Cestas','Diversificou nas Rodadas, sem apostas nem criptomoedas'],['perfil','🧭','Conheço Meu Perfil','Fez o teste de perfil de investidor'],['carta5','🃏','Leitor de Cenários','Acertou 5 Cartas do dia'],['luz','⚡','Detetive da Energia','Concluiu a atividade Conta de luz'],['orc','🏠','Orçamento na Ponta do Lápis','Concluiu a atividade Orçamento da família']);
 MEDALS.push(['plan','🎯','Planejador','Salvou um plano em Minha meta'],['cert','📃','Certificado na Mão','Conquistou um certificado'],['familia','🏠','Missão em Família','Fez uma Missão para casa'],['familia5','👨‍👩‍👧','Família na Moral','Fez 5 Missões para casa']);
 MEDALS.push(['todos','👑','Magnata Completo','Conquistou os 15 módulos']);
 const PAT=[[0,'Moedinha'],[500,'Poupador'],[2000,'Esperto'],[5000,'Investidor'],[10000,'Magnata na Moral']];
@@ -886,7 +906,7 @@ const tipHTML=()=>`<div class="poupa" style="text-align:left;margin-top:10px"><s
 
 /* ===== telas ===== */
 let CUR='login';
-function show(id){CUR=id;for(const s of ['login','home','game','rank','medals','loja','leit','painel','rod','cart'])$('#'+s).hidden=s!==id;
+function show(id){CUR=id;for(const s of ['login','home','game','rank','medals','loja','leit','painel','rod','cart','ativ'])$('#'+s).hidden=s!==id;
   const nv=$('#nav');nv.hidden=id==='login'||id==='game';if(!nv.hidden)renderNav();window.scrollTo(0,0)}
 function renderNav(){const it=[['home','🏠','Início'],['rank','🏆','Ranking'],['medals','🏅','Medalhas'],['loja','🛍️','Loja']];if(U.tipo!=='aluno')it.push(['painel','🧑‍🏫','Painel']);it.push(['sair','🚪','Sair']);
   $('#nav').innerHTML=it.map(x=>`<button data-go="${x[0]}" class="${CUR===x[0]?'on':''}"><i>${x[1]}</i>${x[2]}</button>`).join('')}
@@ -1278,6 +1298,149 @@ $('#cartbody').addEventListener('click',e=>{const t=e.target.closest('[data-ct]'
   const q=e.target.closest('[data-cq]');if(q){const k=q.dataset.cq,d=+q.dataset.d,st=porValor(k)?100:1;CDR[k]=Math.max(0,(CDR[k]||0)+d*st);if(!CDR[k])delete CDR[k];const y=window.scrollY;cartMontar();window.scrollTo(0,y)}});
 $('#cartbody').addEventListener('change',e=>{const i=e.target.closest('[data-ci]');if(!i)return;const k=i.dataset.ci;let v=parseFloat(i.value)||0;v=porValor(k)?Math.max(0,Math.round(v*100)/100):Math.max(0,Math.floor(v));if(v)CDR[k]=v;else delete CDR[k];const y=window.scrollY;cartMontar();window.scrollTo(0,y)});
 
+/* ====== ATIVIDADES ====== */
+let ATV_K=null,LZD=null,ORD=null,ORT='orc';
+const atvNum=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>0?n:0};
+const atvVal=(s,k)=>{const e=s.querySelector(k);return e?atvNum(e.value):0};
+const atvPt=a=>U.tipo==='aluno';
+function atvHTML(a){const L=a.luz,O=a.orc;
+  return`<div class="ativs"><h2 class="sec" style="margin-top:0">📝 Atividades</h2><p class="small" style="margin:-4px 0 10px">Use dados reais da sua casa para praticar o que aprendeu. Peça ajuda aos seus pais ou responsáveis.</p>
+  <div class="mods">
+  <button class="mod amod" id="luzb"><span class="mh"><span class="ic">⚡</span><span class="n">ATIVIDADE 1</span></span><b>Conta de luz</b><span>Calcule quanto seus aparelhos gastam de energia.</span><span class="tr jst">${L&&L.ok?'✅ '+brlR(L.rs)+' por mês':L?'✏️ Continuar':'▶️ Começar'}</span></button>
+  <button class="mod amod" id="orcb"><span class="mh"><span class="ic">🏠</span><span class="n">ATIVIDADE 2</span></span><b>Orçamento da família</b><span>Monte o orçamento mensal de uma família.</span><span class="tr jst">${O&&O.ok?'✅ Concluída':O?'✏️ Continuar':'▶️ Começar'}</span></button>
+  </div></div>`}
+function atvAbrir(k){ATV_K=k;if(k==='luz'){LZD=JSON.parse(JSON.stringify(me().luz||{tar:'',dias:30,v:{},x:[]}));luzTela()}else{ORD=JSON.parse(JSON.stringify(me().orc||{mun:'',sm:'',smv:'',ad:2,dt:today(),v:{},x:[],p:{}}));ORT='orc';orcTela()}show('ativ');window.scrollTo(0,0)}
+
+/* --- Atividade 1: Conta de luz --- */
+const LUZ_IT=[['chu','🚿','Chuveiro','Típico: 4.500 a 7.500 W'],['tv','📺','Televisor, PC ou videogame','Típico: TV 100 W · PC 300 W · videogame 150 W'],['ar','❄️','Ar-condicionado ou ventilador','Típico: ar 1.000 a 1.500 W · ventilador 100 W'],['gel','🧊','Geladeira','Típico: 150 a 450 W. Informe o tempo com a porta aberta: o app multiplica por 3.'],['lam','💡','Lâmpada','Típico: LED 9 W · incandescente 60 W']];
+function luzCalc(p,t,gel,dias,tar){const te=gel?t*3:t,d=p/1000*te/60,m=d*dias;return{te,d,m,r:m*tar}}
+function luzLinha(k,ic,n,dica,v,ext,i){v=v||{};return`<div class="card lit"><div class="lith">${ext?`<span>${ic}</span><input class="lnome" data-xn="${i}" maxlength="24" placeholder="Nome do aparelho" value="${esc(v.n||'')}"><button class="btn ghost lrem" data-xr="${i}" aria-label="Remover aparelho">✖</button>`:`<b>${ic} ${n}</b>`}</div>${dica?`<p class="small mut" style="margin:2px 0 0">${dica}</p>`:''}
+  <div class="agr"><div><label class="alab">Potência (W)</label><input type="number" inputmode="decimal" min="0" ${ext?`data-xp="${i}"`:`data-lp="${k}"`} value="${v.p||''}" placeholder="W"></div><div><label class="alab">Uso por dia (min)</label><input type="number" inputmode="decimal" min="0" ${ext?`data-xt="${i}"`:`data-lt="${k}"`} value="${v.t===undefined?'':v.t}" placeholder="min"></div></div>
+  <div class="lcalc" id="lc_${ext?'x'+i:k}"></div></div>`}
+function luzTela(){const D=LZD,b=$('#ativbody');
+  b.innerHTML=`<h2 class="sec" style="margin-top:4px">⚡ Conta de luz</h2><p class="small mut" style="margin:-6px 0 8px">Atividade 1 · consumo de energia elétrica</p>
+  <div class="card"><b>📋 O que fazer</b><p class="small" style="margin:6px 0">Verifique, no manual, na etiqueta do aparelho ou na ficha técnica na internet, a <b>potência</b> (em watts) de cada aparelho e o <b>tempo médio que você usa por dia</b> (em minutos). O app calcula o consumo e o valor.</p>
+  <div class="card rwarn" style="margin:8px 0 0;padding:8px 10px"><span class="small">⚠️ Faça a verificação com segurança e com a supervisão dos seus pais ou responsáveis. Não abra aparelhos nem mexa em fios ou tomadas.</span></div>
+  <div class="card awarn"><span class="small">🔌 Não confunda <b>potência</b> (watts, W) com <b>tensão</b> (volts, V). Uma geladeira de 450 W pode funcionar em rede de 110 V ou de 220 V.</span></div></div>
+  <div class="card"><b>🧾 Dados da conta de luz</b><div class="agr"><div><label class="alab" for="ltar">Valor do kWh (R$)</label><input id="ltar" type="number" inputmode="decimal" min="0" step="0.01" value="${D.tar||''}" placeholder="Ex.: 0,85"></div><div><label class="alab" for="ldias">Dias no mês</label><input id="ldias" type="number" inputmode="numeric" min="1" max="31" value="${D.dias||30}"></div></div>
+  <p class="small mut" style="margin:6px 0 0">Na conta de luz da sua casa, divida o valor total pelo consumo em kWh (quilowatt-hora).</p></div>
+  <div class="card afor"><b>🧮 Fórmula do consumo diário</b><div class="afx">C = <span class="frac"><i>P</i><i>1000</i></span> × <span class="frac"><i>t</i><i>60</i></span></div><p class="small mut" style="margin:0">C: consumo (kWh) · P: potência (W) · t: tempo de uso (min)</p></div>
+  ${LUZ_IT.map(([k,ic,n,d])=>luzLinha(k,ic,n,d,D.v[k])).join('')}
+  ${D.x.map((v,i)=>luzLinha('',(v&&v.n)?'🔌':'🔌','','',v,1,i)).join('')}
+  ${D.x.length<3?'<button class="btn ghost" id="lxadd" style="width:100%;margin-top:6px">➕ Outro aparelho</button>':''}
+  <div id="lres"></div>
+  <button class="btn" id="lsave" style="width:100%;margin-top:12px">💾 Salvar minha atividade</button>`;
+  luzUpd()}
+function luzLer(){const D=LZD,b=$('#ativbody');D.tar=atvVal(b,'#ltar')||'';D.dias=Math.min(31,Math.max(1,Math.round(atvVal(b,'#ldias')||30)));
+  LUZ_IT.forEach(([k])=>{const p=b.querySelector(`[data-lp="${k}"]`).value,t=b.querySelector(`[data-lt="${k}"]`).value;D.v[k]={p:atvNum(p),t:t===''?undefined:atvNum(t)}});
+  D.x=D.x.map((v,i)=>({n:(b.querySelector(`[data-xn="${i}"]`).value||'').trim().slice(0,24),p:atvNum(b.querySelector(`[data-xp="${i}"]`).value),t:atvNum(b.querySelector(`[data-xt="${i}"]`).value)}))}
+function luzLista(){const D=LZD,tar=+D.tar||0,L=[];
+  LUZ_IT.forEach(([k,ic,n])=>{const v=D.v[k]||{};if(v.p>0)L.push({k,ic,n,p:v.p,t:v.t||0,...luzCalc(v.p,v.t||0,k==='gel',D.dias,tar)})});
+  D.x.forEach((v,i)=>{if(v.p>0)L.push({k:'x'+i,ic:'🔌',n:v.n||'Outro aparelho',p:v.p,t:v.t||0,...luzCalc(v.p,v.t||0,false,D.dias,tar)})});return L}
+function luzUpd(){luzLer();const D=LZD,tar=+D.tar||0,L=luzLista(),b=$('#ativbody');
+  b.querySelectorAll('.lcalc').forEach(e=>e.innerHTML='');
+  L.forEach(x=>{const e=$('#lc_'+x.k);if(!e)return;e.innerHTML=`${x.k==='gel'?`<div class="small">Tempo considerado: ${nBR(x.t,0)} × 3 = <b>${nBR(x.te,0)} min</b></div>`:''}<div class="small">C = ${nBR(x.p,0)}/1000 × ${nBR(x.te,0)}/60 = <b>${nBR(x.d,3)} kWh por dia</b></div><div class="small">No mês: ${nBR(x.d,3)} × ${D.dias} = <b>${nBR(x.m,2)} kWh</b>${tar?` · ${nBR(x.m,2)} × ${nBR(tar,2)} = <b>${brlR(x.r)}</b>`:''}</div>`});
+  const r=$('#lres');if(!L.length){r.innerHTML='';return}
+  const tk=L.reduce((s,x)=>s+x.m,0),tr=L.reduce((s,x)=>s+x.r,0),top=L.slice().sort((a,b)=>b.m-a.m)[0],ch=L.find(x=>x.k==='chu');
+  let h=`<div class="card"><b>📊 Resultado</b><table class="stab" style="margin-top:6px"><thead><tr><th>Aparelho</th><th>kWh/mês</th><th>R$/mês</th></tr></thead><tbody>${L.map(x=>`<tr><td>${x.ic} ${esc(x.n)}</td><td>${nBR(x.m,2)}</td><td>${tar?brlR(x.r):'—'}</td></tr>`).join('')}<tr class="atot"><td><b>TOTAL</b></td><td><b>${nBR(tk,2)}</b></td><td><b>${tar?brlR(tr):'—'}</b></td></tr></tbody></table>
+  ${tar?'':'<p class="small mut">Informe o valor do kWh para ver os valores em reais.</p>'}</div>`;
+  if(tk>0)h+=`<div class="card"><b>🏆 Quem mais gasta</b><p class="small" style="margin:6px 0 0">${top.ic} <b>${esc(top.n)}</b>: ${nBR(top.m/tk*100,0)}% do consumo desses aparelhos.</p>${ch&&ch.t>5?(()=>{const e=ch.p/1000*5/60*D.dias;return`<p class="small" style="margin:6px 0 0">🚿 Com um banho <b>5 minutos mais curto</b>, você economizaria <b>${nBR(e,2)} kWh</b> por mês${tar?` (<b>${brlR(e*tar)}</b>)`:''}.</p>`})():''}</div>`;
+  if(tar)h+=`<div class="card"><b>📈 A função do valor a pagar</b><p class="small" style="margin:6px 0">O valor <b>V</b> a pagar depende da quantidade <b>x</b> de kWh consumida:</p><div class="afx">V(x) = ${nBR(tar,2)} · x</div>${luzGraf(tar,tk)}
+  <table class="stab" style="margin-top:6px"><thead><tr><th>x (kWh)</th><th>V(x)</th></tr></thead><tbody>${[50,100,200,Math.round(tk*100)/100].map(x=>`<tr><td>${nBR(x,x%1?2:0)}${x===Math.round(tk*100)/100?' (seu consumo)':''}</td><td>${brlR(tar*x)}</td></tr>`).join('')}</tbody></table>
+  <p class="small mut" style="margin:6px 0 0">Na conta real ainda entram impostos, bandeira tarifária e a contribuição de iluminação pública. Por isso, o valor final costuma ser maior.</p></div>`;
+  r.innerHTML=h}
+function luzGraf(tar,tk){const X=Math.max(100,Math.ceil(tk*1.4/50)*50),Y=tar*X,W=300,H=150,l=44,bt=24,px=x=>l+(x/X)*(W-l-10),py=y=>H-bt-(y/Y)*(H-bt-10);
+  return`<svg viewBox="0 0 ${W} ${H}" class="agraf" role="img" aria-label="Gráfico da função V(x)"><line x1="${l}" y1="${H-bt}" x2="${W-6}" y2="${H-bt}" stroke="#8fae9d"/><line x1="${l}" y1="8" x2="${l}" y2="${H-bt}" stroke="#8fae9d"/>
+  <line x1="${px(0)}" y1="${py(0)}" x2="${px(X)}" y2="${py(Y)}" stroke="#0b6e4f" stroke-width="3"/>
+  ${tk>0?`<line x1="${px(tk)}" y1="${py(tar*tk)}" x2="${px(tk)}" y2="${H-bt}" stroke="#e0a800" stroke-dasharray="4 3"/><circle cx="${px(tk)}" cy="${py(tar*tk)}" r="5" fill="#e0a800"/>`:''}
+  <text x="${W-6}" y="${H-6}" text-anchor="end" font-size="11" fill="#34475c">x (kWh) · até ${X}</text><text x="${l+6}" y="14" font-size="11" fill="#34475c">R$</text><text x="${l-4}" y="${py(Y)+4}" text-anchor="end" font-size="10" fill="#34475c">${nBR(Y,0)}</text><text x="${l-4}" y="${H-bt}" text-anchor="end" font-size="10" fill="#34475c">0</text></svg>`}
+function luzSalvar(){luzUpd();const D=LZD,a=me(),L=luzLista(),falta=LUZ_IT.filter(([k])=>!(D.v[k]&&D.v[k].p>0&&D.v[k].t!==undefined)).map(x=>x[2]);
+  const ok=!falta.length&&D.tar>0,pri=ok&&!(a.luz&&a.luz.ok);
+  a.luz={tar:D.tar,dias:D.dias,v:D.v,x:D.x,kwh:Math.round(L.reduce((s,x)=>s+x.m,0)*100)/100,rs:Math.round(L.reduce((s,x)=>s+x.r,0)*100)/100,d:today(),ok:ok||!!(a.luz&&a.luz.ok)};
+  if(pri){medal(a,'luz');if(atvPt(a))gain(a,10)}save();
+  if(ok)modal(`<div class="big">⚡</div><h2>Atividade concluída!</h2><p>Seus aparelhos consomem <b>${nBR(a.luz.kwh,2)} kWh</b> por mês, cerca de <b>${brlR(a.luz.rs)}</b>.</p>${pri&&atvPt(a)?'<p><b>+10 pontos</b></p>':''}`,[['OK',()=>{}]]);
+  else modal(`<div class="big">💾</div><h2>Atividade salva</h2><p>Para concluir, falta preencher:</p><ul style="text-align:left">${falta.map(n=>`<li>${n} (potência e tempo)</li>`).join('')}${D.tar>0?'':'<li>Valor do kWh</li>'}</ul><p class="small mut">Se você não usa um aparelho, coloque 0 no tempo.</p>`,[['OK',()=>{}]])}
+
+/* --- Atividade 2: Orçamento da família --- */
+const ORC_IT=[['mor','🏠','Moradia','aluguel ou financiamento + condomínio + IPTU','F'],['ene','⚡','Energia elétrica','','V'],['agu','🚰','Água e saneamento','','V'],['ali','🛒','Alimentação','supermercado + gás de cozinha','V'],['loc','🚌','Locomoção','aplicativo, ônibus ou veículo próprio','V'],['sau','💊','Saúde','farmácia + plano de saúde + dentista','V'],['cel','📱','Celular, internet e TV por assinatura','','F'],['ves','👕','Vestuário','média mensal estimada','V'],
+  ['cui','💇','Cuidados pessoais','salão de beleza + barbeiro','N'],['laz','🎬','Cinema ou outra atividade de lazer','média mensal estimada','N'],['liv','📚','Livraria','média mensal estimada','N'],['clu','🏊','Clube','','N'],['pet','🐶','Pet shop','','N']];
+const ORC_TP={F:['Fixa','tpf'],V:['Variável','tpv'],N:['Não obrigatória','tpn']};
+const ORC_INV=0.15,ORC_RES=0.05;
+function orcRenda(D){return (+D.ad||0)*(+D.sm||0)*(+D.smv||0)}
+function orcTot(D){const r=orcRenda(D),v=D.v||{};let ob=0,no=0;ORC_IT.forEach(([k,,,,t])=>{const x=+v[k]||0;if(t==='N')no+=x;else ob+=x});(D.x||[]).forEach(x=>{const y=+x.v||0;if(x.t==='N')no+=y;else ob+=y});
+  const inv=+v.inv||0,res=+v.res||0,tot=ob+no+inv+res;return{r,ob,no,inv,res,tot,s:r-tot}}
+function orcTabs(){return`<div class="ctabs">${[['orc','📋 Orçamento'],['ana','📊 Análise'],['prev','📈 Previsão']].map(([k,n])=>`<button class="${ORT===k?'on':''}" data-ot="${k}">${n}</button>`).join('')}</div>`}
+function orcTela(){const b=$('#ativbody'),D=ORD;
+  let h=`<h2 class="sec" style="margin-top:4px">🏠 Orçamento da família</h2><p class="small mut" style="margin:-6px 0 0">Atividade 2 · receitas, despesas e saldo</p>${orcTabs()}`;
+  if(ORT==='orc')h+=orcForm(D);else if(ORT==='ana')h+=orcAna(D);else h+=orcPrev(D);
+  h+=`<button class="btn" id="osave" style="width:100%;margin-top:12px">💾 Salvar minha atividade</button>`;
+  b.innerHTML=h;if(ORT==='orc')orcUpd();if(ORT==='prev')orcPrevUpd()}
+function orcForm(D){const v=D.v||{};
+  const lin=([k,ic,n,d,t])=>`<div class="oli"><div class="oln"><span>${ic} <b>${n}</b>${t==='N'?' *':''}</span>${d?`<span class="small mut">${d}</span>`:''}<span class="otp ${ORC_TP[t][1]}">${ORC_TP[t][0]}</span></div><input type="number" inputmode="decimal" min="0" step="0.01" data-ov="${k}" value="${v[k]||''}" placeholder="R$"></div>`;
+  return`<div class="card"><b>📋 O que fazer</b><p class="small" style="margin:6px 0 0">Pesquise, no site do IBGE, a renda média do seu município e monte o orçamento mensal de uma família de <b>três pessoas</b>: dois adultos que trabalham e um(a) adolescente estudante. Use a sua visão ou experiência sobre as despesas. Se precisar, peça ajuda aos seus responsáveis.</p></div>
+  <div class="card"><b>🔎 Pesquisa no IBGE</b>
+  <label class="alab" for="omun">Município</label><input id="omun" class="otxt" maxlength="40" value="${esc(D.mun||'')}" placeholder="Ex.: Dourados-MS">
+  <div class="agr"><div><label class="alab" for="osm">Renda média (salários mínimos)</label><input id="osm" type="number" inputmode="decimal" min="0" step="0.1" value="${D.sm||''}" placeholder="Ex.: 2,8"></div><div><label class="alab" for="osmv">Salário mínimo (R$)</label><input id="osmv" type="number" inputmode="decimal" min="0" step="0.01" value="${D.smv||''}" placeholder="R$"></div></div>
+  <div class="agr"><div><label class="alab" for="oad">Adultos que trabalham</label><input id="oad" type="number" inputmode="numeric" min="1" max="6" value="${D.ad||2}"></div><div><label class="alab" for="odt">Data da pesquisa</label><input id="odt" type="date" value="${D.dt||today()}"></div></div>
+  <div id="orenda" class="orenda"></div></div>
+  <div class="card"><b>💸 Despesas do mês</b><p class="small mut" style="margin:4px 0 6px">* Despesas não obrigatórias</p>${ORC_IT.map(lin).join('')}
+  ${(D.x||[]).map((x,i)=>`<div class="oli"><div class="oln"><input class="otxt" data-oxn="${i}" maxlength="30" value="${esc(x.n||'')}" placeholder="Outra despesa"><select data-oxt="${i}" aria-label="Tipo da despesa">${Object.entries(ORC_TP).map(([t,[n]])=>`<option value="${t}" ${x.t===t?'selected':''}>${n}</option>`).join('')}</select></div><input type="number" inputmode="decimal" min="0" step="0.01" data-oxv="${i}" value="${x.v||''}" placeholder="R$"><button class="btn ghost lrem" data-oxr="${i}" aria-label="Remover despesa">✖</button></div>`).join('')}
+  ${(D.x||[]).length<3?'<button class="btn ghost" id="oxadd" style="width:100%;margin-top:6px">➕ Outras despesas</button>':''}</div>
+  <div class="card"><b>📈 Investimentos e reserva</b>
+  <div class="oli"><div class="oln"><span>📈 <b>Investimento em renda fixa ou variável</b></span><span class="small mut" id="oinvm">mínimo: 15% da renda líquida</span></div><input type="number" inputmode="decimal" min="0" step="0.01" data-ov="inv" value="${v.inv||''}" placeholder="R$"></div>
+  <div class="oli"><div class="oln"><span>🛟 <b>Reserva para imprevistos</b></span><span class="small mut" id="oresm">sugestão: 5% da renda</span></div><input type="number" inputmode="decimal" min="0" step="0.01" data-ov="res" value="${v.res||''}" placeholder="R$"></div></div>
+  <div id="ores"></div>`}
+function orcLer(){const b=$('#ativbody'),D=ORD;if(!b.querySelector('#omun'))return;D.mun=b.querySelector('#omun').value.trim().slice(0,40);D.sm=atvVal(b,'#osm')||'';D.smv=atvVal(b,'#osmv')||'';D.ad=Math.min(6,Math.max(1,Math.round(atvVal(b,'#oad')||2)));D.dt=b.querySelector('#odt').value||today();
+  b.querySelectorAll('[data-ov]').forEach(e=>{const n=atvNum(e.value);if(n)D.v[e.dataset.ov]=Math.round(n*100)/100;else delete D.v[e.dataset.ov]});
+  D.x=(D.x||[]).map((x,i)=>({n:(b.querySelector(`[data-oxn="${i}"]`).value||'').trim().slice(0,30),t:b.querySelector(`[data-oxt="${i}"]`).value,v:Math.round(atvNum(b.querySelector(`[data-oxv="${i}"]`).value)*100)/100}))}
+function orcSaldo(T){return T.s>0.004?['pos','✅ Saldo positivo','Sobra dinheiro no fim do mês. Essa sobra pode reforçar a reserva ou os investimentos.']:T.s<-0.004?['neg','🔴 Saldo negativo (devedor)','A família gasta mais do que ganha. É preciso cortar despesas, começando pelas não obrigatórias.']:['zer','⚖️ Saldo zero','Tudo o que entra é usado. Não sobra nada para emergências que não estejam previstas.']}
+function orcUpd(){orcLer();const D=ORD,T=orcTot(D),rm=D.sm&&D.smv?D.sm*D.smv:0;
+  $('#orenda').innerHTML=rm?`<div class="small">Renda média: ${nBR(+D.sm,1)} × ${brlR(+D.smv)} = <b>${brlR(rm)}</b> por pessoa</div><div class="small">Renda da família: ${D.ad} × ${brlR(rm)} = <b>${brlR(T.r)}</b></div>`:'<div class="small mut">Preencha a renda média e o salário mínimo para calcular a renda da família.</div>';
+  if(T.r){$('#oinvm').innerHTML=`mínimo: 15% da renda = <b>${brlR(T.r*ORC_INV)}</b>`;$('#oresm').innerHTML=`sugestão: 5% da renda = <b>${brlR(T.r*ORC_RES)}</b>`}
+  const S=orcSaldo(T);$('#ores').innerHTML=`<div class="card"><b>🧮 Resumo</b><table class="stab" style="margin-top:6px"><tbody>
+  <tr><td>Renda líquida da família</td><td><b>${brlR(T.r)}</b></td></tr><tr><td>Despesas obrigatórias</td><td>${brlR(T.ob)}</td></tr><tr><td>Despesas não obrigatórias</td><td>${brlR(T.no)}</td></tr><tr><td>Investimentos</td><td>${brlR(T.inv)}</td></tr><tr><td>Reserva para imprevistos</td><td>${brlR(T.res)}</td></tr><tr class="atot"><td><b>TOTAL</b></td><td><b>${brlR(T.tot)}</b></td></tr><tr><td><b>SALDO</b> (renda − total)</td><td class="${T.s<-0.004?'rneg':T.s>0.004?'rpos':''}"><b>${T.s<-0.004?'− ':''}${brlR(Math.abs(T.s))}</b></td></tr></tbody></table>
+  ${T.r?`<div class="osal ${S[0]}"><b>${S[1]}</b><br><span class="small">${S[2]}</span></div>`:''}</div>`}
+function atvPie(D){const tot=D.reduce((s,x)=>s+x[1],0);if(!tot)return'';let a0=-Math.PI/2;const R=62,c=70;
+  const seg=D.filter(x=>x[1]>0).map(([n,v,cor])=>{const f=v/tot,a1=a0+f*2*Math.PI;let p;if(f>0.9999)p=`<circle cx="${c}" cy="${c}" r="${R}" fill="${cor}"/>`;else{const l=f>0.5?1:0;p=`<path d="M${c},${c} L${c+R*Math.cos(a0)},${c+R*Math.sin(a0)} A${R},${R} 0 ${l} 1 ${c+R*Math.cos(a1)},${c+R*Math.sin(a1)} Z" fill="${cor}"/>`}a0=a1;return p}).join('');
+  return`<div class="apie"><svg viewBox="0 0 140 140" role="img" aria-label="Gráfico de setores do orçamento">${seg}</svg><div>${D.filter(x=>x[1]>0).map(([n,v,cor])=>`<div class="small"><i style="background:${cor}"></i>${n}: <b>${nBR(v/tot*100,0)}%</b></div>`).join('')}</div></div>`}
+function orcAna(D){const T=orcTot(D);if(!T.r)return`<div class="card"><p>Preencha primeiro a <b>renda</b> e as <b>despesas</b> na aba 📋 Orçamento.</p></div>`;
+  const S=orcSaldo(T),p=x=>x/T.r*100,REF=[['Despesas gerais (obrigatórias)',T.ob,70],['Diversão (não obrigatórias)',T.no,15],['Poupança e investimentos',T.inv,10],['Imprevistos (reserva)',T.res,5]];
+  const chk=[[T.inv>=T.r*ORC_INV-0.005,`Investimento de pelo menos 15% da renda (${brlR(T.r*ORC_INV)})`],[T.s>=-0.004,'Saldo não negativo'],[T.res>0,'Reserva para imprevistos']];
+  return`<div class="card"><b>⚖️ Saldo do mês</b><div class="osal ${S[0]}"><b>${S[1]}: ${T.s<-0.004?'− ':''}${brlR(Math.abs(T.s))}</b><br><span class="small">${S[2]}</span></div></div>
+  <div class="card"><b>🥧 Para onde vai a renda</b>${atvPie([['Obrigatórias',T.ob,'#0b6e4f'],['Não obrigatórias',T.no,'#e0a800'],['Investimentos',T.inv,'#2563eb'],['Reserva',T.res,'#7c3aed'],['Sobra',Math.max(0,T.s),'#9ca3af']])}${T.s<-0.004?'<p class="small rneg" style="margin:6px 0 0">As despesas passam da renda: o gráfico mostra a divisão do que foi gasto.</p>':''}</div>
+  <div class="card"><b>📐 Comparação com uma sugestão de economista</b><p class="small" style="margin:6px 0">Um economista sugere distribuir a renda assim: 70% em despesas gerais, 15% em diversão, 10% em poupança e 5% em imprevistos. É uma referência, não uma regra.</p>
+  ${REF.map(([n,v,r])=>`<div class="ocmp"><div class="small"><b>${n}</b>: ${nBR(p(v),1)}% <span class="mut">(sugestão: ${r}%)</span></div><div class="obar"><i style="width:${Math.min(100,p(v))}%"></i><s style="left:${r}%"></s></div></div>`).join('')}</div>
+  <div class="card"><b>✅ Conferência da atividade</b>${chk.map(([o,t])=>`<div class="small" style="margin-top:4px">${o?'✅':'⬜'} ${t}</div>`).join('')}</div>
+  <div class="card"><b>💬 Para pensar e conversar em casa</b><ul class="small" style="margin:6px 0 0;padding-left:18px"><li>Por quem você acha que o orçamento familiar deveria ser elaborado?</li><li>Se você ajudasse sua família no orçamento, quais seriam os 5 pontos mais importantes a considerar?</li><li>Quais itens do orçamento poderiam diminuir para melhorar o saldo?</li></ul></div>`}
+function orcPrevIt(D){return ORC_IT.map(([k,ic,n])=>[k,ic,n]).concat((D.x||[]).map((x,i)=>['x'+i,'➕',x.n||'Outra despesa']))}
+function orcPrev(D){D.p=D.p||{};
+  return`<div class="card"><b>📈 Previsão para o próximo mês</b><p class="small" style="margin:6px 0 0">Anote as despesas de <b>três meses</b>. A previsão de cada item é a <b>média aritmética</b> dos três meses: some os valores e divida por 3 (um mês em branco conta como zero). Ela mostra quanto a família deve planejar gastar no mês seguinte.</p>
+  <button class="btn ghost" id="opcopy" style="width:100%;margin-top:8px">📋 Usar meu orçamento como mês 3</button></div>
+  <div class="card"><div class="opli opcab"><span></span><span>Mês 1</span><span>Mês 2</span><span>Mês 3</span></div>
+  ${orcPrevIt(D).map(([k,ic,n])=>{const m=D.p[k]||[];return`<div class="opit"><div class="small"><b>${ic} ${esc(n)}</b> <span class="mut" id="opm_${k}"></span></div><div class="opli"><span></span>${[0,1,2].map(j=>`<input type="number" inputmode="decimal" min="0" step="0.01" data-op="${k}" data-oj="${j}" value="${m[j]||''}" placeholder="R$" aria-label="${esc(n)}, mês ${j+1}">`).join('')}</div></div>`}).join('')}</div>
+  <div id="opres"></div>
+  <div class="card"><b>💬 Para pensar</b><ul class="small" style="margin:6px 0 0;padding-left:18px"><li>Para que serve fazer a previsão? Ela pode ser usada como guia para o próximo mês?</li><li>Vale a pena colocar o que sobrou no mês em uma reserva de emergência? Por quê?</li></ul></div>`}
+function orcPrevLer(){const b=$('#ativbody'),D=ORD;D.p=D.p||{};b.querySelectorAll('[data-op]').forEach(e=>{const k=e.dataset.op,j=+e.dataset.oj;(D.p[k]=D.p[k]||[0,0,0])[j]=Math.round(atvNum(e.value)*100)/100})}
+function orcPrevUpd(){orcPrevLer();const D=ORD,T=orcTot(D);let tot=0,n=0;
+  orcPrevIt(D).forEach(([k])=>{const m=D.p[k]||[0,0,0],s=m[0]+m[1]+m[2],e=$('#opm_'+k);if(s>0){n++;tot+=s/3;if(e)e.innerHTML=`· previsão: <b>${brlR(s/3)}</b>`}else if(e)e.innerHTML=''});
+  $('#opres').innerHTML=n?`<div class="card"><b>🧮 Previsão do mês seguinte</b><table class="stab" style="margin-top:6px"><tbody><tr><td>Total previsto de despesas</td><td><b>${brlR(tot)}</b></td></tr>${T.r?`<tr><td>Renda líquida da família</td><td>${brlR(T.r)}</td></tr><tr><td><b>Sobra prevista</b> (antes de investir)</td><td class="${T.r-tot<0?'rneg':'rpos'}"><b>${T.r-tot<0?'− ':''}${brlR(Math.abs(T.r-tot))}</b></td></tr>`:''}</tbody></table>${T.r&&T.r-tot>=T.r*ORC_INV?'<p class="small" style="margin:6px 0 0">✅ A sobra prevista permite investir 15% da renda.</p>':T.r?'<p class="small rneg" style="margin:6px 0 0">A sobra prevista não cobre os 15% de investimento. Quais despesas podem diminuir?</p>':''}</div>`:''}
+function orcSalvar(){if(ORT==='orc')orcLer();if(ORT==='prev')orcPrevLer();const D=ORD,a=me(),T=orcTot(D),obN=ORC_IT.filter(([k,,,,t])=>t!=='N'&&(+D.v[k]||0)>0).length;
+  const falta=[];if(!T.r)falta.push('Renda média e salário mínimo');if(obN<6)falta.push('Pelo menos 6 despesas obrigatórias (faltam '+(6-obN)+')');if(T.inv<T.r*ORC_INV-0.005)falta.push('Investimento de pelo menos 15% da renda');
+  const ok=!falta.length,pri=ok&&!(a.orc&&a.orc.ok);a.orc=Object.assign({},D,{d:today(),ok:ok||!!(a.orc&&a.orc.ok),s:Math.round(T.s*100)/100,r:Math.round(T.r*100)/100});
+  if(pri){medal(a,'orc');if(atvPt(a))gain(a,10)}save();
+  if(ok)modal(`<div class="big">🏠</div><h2>Atividade concluída!</h2><p>Renda da família: <b>${brlR(T.r)}</b><br>Saldo: <b>${T.s<-0.004?'− ':''}${brlR(Math.abs(T.s))}</b></p>${pri&&atvPt(a)?'<p><b>+10 pontos</b></p>':''}<p class="small mut">Confira a aba 📊 Análise e experimente a aba 📈 Previsão.</p>`,[['OK',()=>{}]]);
+  else modal(`<div class="big">💾</div><h2>Atividade salva</h2><p>Para concluir, falta:</p><ul style="text-align:left">${falta.map(n=>`<li>${n}</li>`).join('')}</ul>`,[['OK',()=>{}]])}
+
+$('#ativbody').addEventListener('input',e=>{if(ATV_K==='luz')luzUpd();else if(ORT==='orc')orcUpd();else if(ORT==='prev')orcPrevUpd()});
+$('#ativbody').addEventListener('change',e=>{if(ATV_K==='orc'&&ORT==='orc'&&e.target.matches('select'))orcUpd()});
+$('#ativbody').addEventListener('click',e=>{const t=e.target;
+  if(ATV_K==='luz'){if(t.closest('#lxadd')){luzLer();LZD.x.push({n:'',p:0,t:0});luzTela();return}const r=t.closest('[data-xr]');if(r){luzLer();LZD.x.splice(+r.dataset.xr,1);luzTela();return}if(t.closest('#lsave'))return luzSalvar();return}
+  const ot=t.closest('[data-ot]');if(ot){if(ORT==='orc')orcLer();if(ORT==='prev')orcPrevLer();ORT=ot.dataset.ot;orcTela();window.scrollTo(0,0);return}
+  if(t.closest('#oxadd')){orcLer();ORD.x=ORD.x||[];ORD.x.push({n:'',t:'V',v:0});const y=window.scrollY;orcTela();window.scrollTo(0,y);return}
+  const xr=t.closest('[data-oxr]');if(xr){orcLer();ORD.x.splice(+xr.dataset.oxr,1);const y=window.scrollY;orcTela();window.scrollTo(0,y);return}
+  if(t.closest('#opcopy')){orcPrevLer();orcPrevIt(ORD).forEach(([k])=>{const v=k[0]==='x'?((ORD.x[+k.slice(1)]||{}).v||0):(+ORD.v[k]||0);(ORD.p[k]=ORD.p[k]||[0,0,0])[2]=v});const y=window.scrollY;orcTela();window.scrollTo(0,y);toast('📋 Orçamento copiado para o mês 3');return}
+  if(t.closest('#osave'))return orcSalvar()});
+
 function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);save();
   bancoRende(a);const {p,nx}=pat(a.total);const prog=nx?Math.round((a.total-p[0])/(nx[0]-p[0])*100):100;const tr=TRILHAS[a.trilha];
   $('#topbar').innerHTML=`${avHTML(a,'av')}<div class="info"><h2>${esc(a.nick)}</h2>${a.eq.tit?`<div class="tit">${esc(titOf(a))}</div>`:''}<div class="small">${U.tipo==='aluno'?'Turma '+esc(a.turma)+' · ':''}${tr.ic} ${tr.nome}${U.tipo==='prof'?' · Professor(a)':U.tipo==='adm'?' · Administrador':''}</div><div class="small">🎖️ ${p[1]}${nx?` → ${nx[1]}`:''}</div><div class="pbar"><i style="width:${prog}%"></i></div></div><div class="wal"><b>${a.moral}</b><span class="small">Moralzinhas</span><span>🏆 ${a.total} pontos</span></div>`;
@@ -1301,12 +1464,13 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   ${casaHTML(a)}
   <h2 class="sec">Módulos</h2>
   <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="mh"><span class="ic">${x.ic}</span><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span></span><b>${x.nome}</b><span>${x.desc}</span>${(()=>{const t=trophy(s)+(s&&s.max&&!s.done?'Nível '+s.max+'/5':'');return t?'<span class="tr">'+t+'</span>':''})()}</button>`}).join('')}</div>
+  ${atvHTML(a)}
   ${jogosHTML(a)}
   ${ajustesHTML()}
   ${U.tipo!=='adm'?'<button class="btn ghost" id="relb" style="width:100%;margin-top:12px">🚩 Relatar um problema</button>':''}
   <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.<br><a href="privacidade.html" style="color:var(--g)">Política de privacidade</a></p>`;
   show('home')}
-$('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();if(e.target.closest('#rodb'))return rodadas();if(e.target.closest('#cartb'))return carteira();if(e.target.closest('#perfb'))return me().glo?perfil():modal(`<div class="big">📖</div><h2>Comece pelo glossário</h2><p>Antes de traçar o seu perfil de investidor, passe pelo <b>Glossário do investidor</b>. Ele explica os termos que aparecem no teste e nos jogos.</p>`,[['📖 Abrir o glossário',()=>glossario(0,false)],['Agora não',()=>{}]]);if(e.target.closest('#glob'))return glossario(0,false);const cb=e.target.closest('[data-carta]');if(cb)return cartaResp(cb.dataset.carta);if(e.target.closest('#metab'))return meta();if(e.target.closest('#certb'))return certs();if(e.target.closest('#casab'))return casaFeita();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
+$('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();if(e.target.closest('#rodb'))return rodadas();if(e.target.closest('#cartb'))return carteira();if(e.target.closest('#luzb'))return atvAbrir('luz');if(e.target.closest('#orcb'))return atvAbrir('orc');if(e.target.closest('#perfb'))return me().glo?perfil():modal(`<div class="big">📖</div><h2>Comece pelo glossário</h2><p>Antes de traçar o seu perfil de investidor, passe pelo <b>Glossário do investidor</b>. Ele explica os termos que aparecem no teste e nos jogos.</p>`,[['📖 Abrir o glossário',()=>glossario(0,false)],['Agora não',()=>{}]]);if(e.target.closest('#glob'))return glossario(0,false);const cb=e.target.closest('[data-carta]');if(cb)return cartaResp(cb.dataset.carta);if(e.target.closest('#metab'))return meta();if(e.target.closest('#certb'))return certs();if(e.target.closest('#casab'))return casaFeita();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
   if(!x.ok)return toast('🚧 Esse módulo chega nas próximas etapas!');
   const s=modS(me(),x.id),a=me();const abre=()=>modulo(x,s);
   if(!(a.apr&&a.apr[x.id]))return aula(x.id,abre);abre()});
