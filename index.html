@@ -43,6 +43,21 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .card.casa #casab{flex:none;width:auto;padding:5px 10px;min-height:0;font-size:13px;margin:0}
 .irt td{padding:5px 8px}.irt tr.irl td{background:#ebfbee;color:#14532d;font-size:1.05em}
 .trih{margin:6px 0 0;background:#fff8e1;border-radius:10px;padding:8px 10px;line-height:1.35}
+.rtop .rtl{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.rtop .rtl b{font-size:26px;font-family:'Baloo 2',sans-serif}.rtop .pbar{margin-top:6px}
+.rtop .pbar,.pcb .pbar,.mbox .pbar{background:#e6ecf2}
+.rev{background:#fff4e5;border-left:6px solid #f59e0b}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ropt{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.ropt i{font-style:normal;font-size:28px;line-height:1}.ropt b{font-size:15px}.ropt span{font-size:12.5px;color:var(--mut);line-height:1.25}
+.ropt.on{border-color:var(--g);background:#e6f6ee;box-shadow:0 0 0 2px var(--g) inset}
+.rtab td,.rtab th{font-size:13px;padding:4px 3px;white-space:nowrap}.rtab td:first-child{white-space:normal}
+.bibcard.bc2{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left}.bibcard.bc2 b{font-size:15px;line-height:1.2}.bibcard.bc2 span{font-size:13px;font-weight:600;color:var(--mut)}.rpos{color:#15803d;font-weight:800}.rneg{color:#c0262d;font-weight:800}
+.rleg{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}.rleg i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.popt{width:100%;text-align:left;white-space:normal;line-height:1.25}
+.pcb{display:grid;grid-template-columns:1fr 80px 40px;gap:6px;align-items:center;font-size:14px;margin-top:6px}.pcb .pbar{margin:0}.pcb b{text-align:right}
+.carta{border-left:6px solid #7c3aed;background:#faf5ff}.carta .cev{margin-top:6px;font-weight:700}.carta .cq{margin-top:4px}
+.copts{display:grid;gap:6px;margin-top:8px}.copts .btn{width:100%;text-align:left;white-space:normal;line-height:1.25;min-height:40px;font-size:15px}
+.cfb{margin-top:8px;border-radius:12px;padding:8px 10px}.cfb.ok{background:#ebfbee}.cfb.no{background:#fff1f2}
 .mres{background:#f4f7fb;border-radius:12px;padding:10px;margin-top:10px;display:grid;gap:6px;text-align:left}
 #cert{position:fixed;inset:0;z-index:999;background:#fff;overflow:auto;padding:16px}#cert .cbox{max-width:760px;margin:0 auto;border:6px double #e0a800;border-radius:16px;padding:24px 20px;text-align:center;color:#13233a;background:#fffdf5}
 #cert h1{font-size:40px;margin:4px 0;color:#b5174f;letter-spacing:2px}#cert .ctop{font-weight:800;color:#2f9e44}#cert .cname{font-size:32px;font-weight:900;margin:6px 0;border-bottom:2px solid #e0a800;display:inline-block;padding:0 16px}
@@ -317,6 +332,7 @@ th{font-size:13px;color:var(--mut)}
 <section id="leit" hidden><div class="scr" id="leitbody"></div></section>
 <section id="loja" hidden><div class="scr" id="lojabody"></div></section>
 <section id="painel" hidden><div class="scr" id="painelbody"></div></section>
+<section id="rod" hidden><div class="scr" id="rodbody"></div></section>
 
 <!-- NAV / MODAL / TOAST -->
 <style>
@@ -405,6 +421,7 @@ MEDALS.push(['compra1','🛍️','Primeira Compra','Comprou na lojinha'],['colec
 MEDALS.push(['camp1','🥇','Campeão do Ciclo','1º lugar geral num ciclo'],['camp2','🥈','Vice do Ciclo','2º lugar geral num ciclo'],['camp3','🥉','Pódio do Ciclo','3º lugar geral num ciclo'],['desafio','🔥','Desafio Cumprido','Cumpriu um Desafio da semana']);
 MEDALS.push(['leitor','📚','Leitor da Biblioteca','Concluiu a primeira leitura'],['bibli','🎓','Biblioteca Completa','Leu todas as leituras da Biblioteca']);
 MEDALS.push(['final','🏆','Desafio Final','Fez o Desafio Final da Biblioteca'],['final40','🧠','Mestre da Biblioteca','Acertou 88% ou mais no Desafio Final']);
+MEDALS.push(['rodadas','🎲','Investidor de Rodadas','Concluiu as Rodadas do Investidor'],['diversif','🧺','Ovos em Várias Cestas','Diversificou nas Rodadas, sem apostar'],['perfil','🧭','Conheço Meu Perfil','Fez o teste de perfil de investidor'],['carta5','🃏','Leitor de Cenários','Acertou 5 Cartas do dia']);
 MEDALS.push(['plan','🎯','Planejador','Salvou um plano em Minha meta'],['cert','📃','Certificado na Mão','Conquistou um certificado'],['familia','🏠','Missão em Família','Fez uma Missão para casa'],['familia5','👨‍👩‍👧','Família na Moral','Fez 5 Missões para casa']);
 MEDALS.push(['todos','👑','Magnata Completo','Conquistou os 15 módulos']);
 const PAT=[[0,'Moedinha'],[500,'Poupador'],[2000,'Esperto'],[5000,'Investidor'],[10000,'Magnata na Moral']];
@@ -851,7 +868,7 @@ const tipHTML=()=>`<div class="poupa" style="text-align:left;margin-top:10px"><s
 
 /* ===== telas ===== */
 let CUR='login';
-function show(id){CUR=id;for(const s of ['login','home','game','rank','medals','loja','leit','painel'])$('#'+s).hidden=s!==id;
+function show(id){CUR=id;for(const s of ['login','home','game','rank','medals','loja','leit','painel','rod'])$('#'+s).hidden=s!==id;
   const nv=$('#nav');nv.hidden=id==='login'||id==='game';if(!nv.hidden)renderNav();window.scrollTo(0,0)}
 function renderNav(){const it=[['home','🏠','Início'],['rank','🏆','Ranking'],['medals','🏅','Medalhas'],['loja','🛍️','Loja']];if(U.tipo!=='aluno')it.push(['painel','🧑‍🏫','Painel']);it.push(['sair','🚪','Sair']);
   $('#nav').innerHTML=it.map(x=>`<button data-go="${x[0]}" class="${CUR===x[0]?'on':''}"><i>${x[1]}</i>${x[2]}</button>`).join('')}
@@ -898,6 +915,156 @@ $('#enta').addEventListener('click',()=>{
 function logout(){if(FS)pushAll();U=null;try{localStorage.removeItem(KEY+'_s')}catch(e){}renderLogin()}
 
 /* ===== início ===== */
+/* ===== Rodadas do Investidor (jogo de decisões com dinheiro fictício) ===== */
+const ROD_N=10,ROD_INI=10000,ROD_INFL=0.4;
+const ROPT={
+ rf:{ic:'🏦',n:'Renda Fixa',d:'Rende pouco, mas sempre. Segue a Selic.'},
+ fii:{ic:'🏢',n:'Fundos Imobiliários',d:'Pagam "aluguel" todo mês; a cota oscila um pouco.'},
+ acoes:{ic:'📊',n:'Ações',d:'Podem subir ou cair bastante.'},
+ cripto:{ic:'🪙',n:'Criptomoedas',d:'Sobem e despencam muito. Risco altíssimo.'},
+ apostas:{ic:'🎰',n:'Apostas',d:'Não é investimento: a casa sempre vence.'},
+ parado:{ic:'💤',n:'Dinheiro parado',d:'Não rende nada e perde para a inflação.'}};
+const RORD=['rf','fii','acoes','cripto','apostas','parado'];
+const REV=[
+ {id:'selic_up',ic:'📈',t:'A Selic subiu!',x:'O Copom aumentou os juros. A renda fixa passa a render mais a partir de agora. As ações costumam sofrer nesta rodada.',rf:0.3,fx:{acoes:-6}},
+ {id:'selic_dn',ic:'📉',t:'A Selic caiu!',x:'O Copom reduziu os juros. A renda fixa passa a render menos a partir de agora. As ações costumam se animar nesta rodada.',rf:-0.3,fx:{acoes:6}},
+ {id:'crise',ic:'🌪️',t:'Crise no mercado!',x:'Uma crise assustou os investidores. Nesta rodada, ações, fundos imobiliários e criptomoedas caem. A renda fixa continua rendendo.',fx:{acoes:-20,fii:-6,cripto:-35}},
+ {id:'lucro',ic:'🚀',t:'Empresas com lucro recorde!',x:'As grandes empresas divulgaram bons resultados. Nesta rodada, as ações sobem.',fx:{acoes:12}},
+ {id:'euforia',ic:'🤑',t:'Euforia das criptomoedas!',x:'Todo mundo quer comprar criptomoedas. Nesta rodada, elas sobem muito. Cuidado: a euforia costuma acabar.',fx:{cripto:50}},
+ {id:'moda',ic:'💨',t:'A moda das criptomoedas passou!',x:'Pouca gente quer comprar. Nesta rodada, as criptomoedas despencam.',fx:{cripto:-55}},
+ {id:'vazio',ic:'🏚️',t:'Imóveis vazios!',x:'Vários inquilinos saíram dos prédios dos fundos. Nesta rodada, os fundos imobiliários rendem menos e a cota cai.',fx:{fii:-5}},
+ {id:'infl',ic:'🎈',t:'Inflação em alta!',x:'Os preços subiram mais que o normal. Nesta rodada, o dinheiro parado perde mais poder de compra.',infl:1.5},
+ {id:'influ',ic:'📱',t:'Influenciador promete "ganho fácil" nas apostas!',x:'Um influenciador diz que ganhou muito apostando. As chances continuam as mesmas: a casa sempre vence.'}];
+let ROD=null,RSEL=[],RPCT=50;
+const rodK=()=>'dnm_rod_'+me().nick;
+function rodLoad(){try{ROD=JSON.parse(localStorage.getItem(rodK())||'null')}catch(e){ROD=null}}
+function rodSave(){try{if(ROD)localStorage.setItem(rodK(),JSON.stringify(ROD))}catch(e){}}
+function rodNovo(){ROD={r:1,s:ROD_INI,rf:1,h:[ROD_INI],so:[ROD_INI],pc:[ROD_INI],pi:1,ap:0,apg:0,us:[],ev:null,res:null,fase:'esc'};rodEvento();RSEL=[];RPCT=50;rodSave()}
+function rodEvento(){ROD.ev=ROD.r%3===0?pick(REV).id:null;const ev=rodEv();if(ev&&ev.rf)ROD.rf=Math.max(0.4,Math.min(2,+(ROD.rf+ev.rf).toFixed(2)))}
+const rodEv=()=>ROD.ev?REV.find(e=>e.id===ROD.ev):null;
+function rodRet(k,ev){const f=ev&&ev.fx&&ev.fx[k]!=null?ev.fx[k]:null;
+  if(k==='rf')return ROD.rf;if(k==='parado')return 0;
+  if(k==='fii')return 0.6+(f!=null?f:pick([-3,-2,-1,0,1,2,3]));
+  if(k==='acoes')return f!=null?f:pick([-12,-8,-4,-2,2,4,6,8,12,15]);
+  if(k==='cripto')return f!=null?f:pick([-45,-30,-15,-5,10,25,60]);
+  if(k==='apostas'){const x=Math.random();return x<0.8?-100:x<0.95?50:150}return 0}
+const rodTxt=(k,p)=>k==='apostas'?(p<0?'A casa venceu: você perdeu tudo o que apostou.':'Desta vez você ganhou, mas na maioria das vezes a aposta perde tudo.'):k==='parado'?'Parado, o dinheiro não rendeu e ainda perdeu para a inflação.':k==='rf'?'A renda fixa rendeu o combinado, sem surpresas.':k==='fii'?'O fundo pagou o "aluguel" do mês, e a cota '+(p>=0.6?'subiu ou ficou estável.':'caiu.'):k==='acoes'?(p>=0?'As ações subiram nesta rodada.':'As ações caíram nesta rodada.'):(p>=0?'A criptomoeda subiu, mas pode despencar na próxima rodada.':'A criptomoeda caiu: o risco é altíssimo.');
+function rodadas(){rodLoad();if(!ROD)rodNovo();RSEL=[];RPCT=50;rodTela();show('rod')}
+function rodTopo(){const a=me();return`<h2 class="sec" style="margin-top:4px">🎲 Rodadas do Investidor</h2>
+  <div class="card rtop"><div class="rtl"><span class="small mut">${ROD.fase==='fim'?'Fim de jogo':'Rodada '+ROD.r+' de '+ROD_N}</span><b>${brlR(ROD.s)}</b><span class="small mut">dinheiro fictício</span></div><div class="pbar"><i style="width:${Math.round((ROD.fase==='fim'?ROD_N:ROD.r-1)/ROD_N*100)}%"></i></div>${a.perfil&&ROD.fase==='esc'?`<div class="small" style="margin-top:6px">🧭 Seu perfil: <b>${PERFIS[a.perfil.p].n}</b>. ${PERFIS[a.perfil.p].dica}</div>`:''}</div>`}
+function rodTela(){const b=$('#rodbody');
+  if(ROD.fase==='fim')return rodFim();
+  if(ROD.fase==='res'){const R=ROD.res;b.innerHTML=rodTopo()+`<div class="card"><b>📋 Resultado da rodada ${ROD.r}</b>
+    <table class="stab rtab"><thead><tr><th>Investimento</th><th>Aplicado</th><th>Rendeu</th><th>Ficou</th></tr></thead><tbody>${R.it.map(x=>`<tr><td>${ROPT[x.k].ic} ${ROPT[x.k].n}</td><td>${brlR(x.v)}</td><td class="${x.p>0?'rpos':x.p<0?'rneg':''}">${x.p>0?'+':''}${nBR(x.p,1)}%</td><td><b>${brlR(x.f)}</b></td></tr>`).join('')}</tbody></table>
+    ${R.it.map(x=>`<p class="small" style="margin:6px 0 0">${ROPT[x.k].ic} ${rodTxt(x.k,x.p)}</p>`).join('')}
+    <div class="mres"><div>Saldo antes: ${brlR(R.antes)}</div><div>Saldo agora: <b>${brlR(ROD.s)}</b> <span class="${ROD.s>=R.antes?'rpos':'rneg'}">(${ROD.s>=R.antes?'+':'−'}${brlR(Math.abs(ROD.s-R.antes))})</span></div></div></div>
+    <button class="btn gold" id="rnext" style="width:100%">${ROD.r>=ROD_N?'🏁 Ver o resultado final':'Próxima rodada ➜'}</button>
+    <button class="btn ghost" id="rsair" style="width:100%;margin-top:8px">Voltar ao início (o jogo fica salvo)</button>`;return}
+  const ev=rodEv(),sel=RSEL;
+  b.innerHTML=rodTopo()+`${ev?`<div class="card rev"><b>${ev.ic} Evento: ${ev.t}</b><p class="small" style="margin:4px 0 0">${ev.x}</p></div>`:ROD.r%3===2?'<p class="small mut">📣 Na próxima rodada, vai acontecer um evento na economia.</p>':''}
+  <p class="small" style="margin:8px 0">Escolha <b>até 2</b> opções para aplicar o seu dinheiro nesta rodada. Agora, a renda fixa rende <b>${nBR(ROD.rf,1)}%</b> por rodada.</p>
+  <div class="rgrid">${RORD.map(k=>`<button class="ropt${sel.includes(k)?' on':''}" data-ro="${k}"><i>${ROPT[k].ic}</i><b>${ROPT[k].n}</b><span>${ROPT[k].d}</span></button>`).join('')}</div>
+  ${sel.length===2?`<div class="card"><label for="rpct">Como dividir o dinheiro</label><input id="rpct" type="range" min="10" max="90" step="10" value="${RPCT}" style="width:100%"><div id="rdiv" class="small"></div></div>`:''}
+  <button class="btn gold" id="rgo" style="width:100%;margin-top:10px" ${sel.length?'':'disabled'}>${sel.length?'Aplicar nesta rodada':'Escolha uma opção'}</button>
+  <div class="row2" style="margin-top:8px"><button class="btn ghost" id="rsair">Voltar ao início</button><button class="btn ghost" id="rnovo">Recomeçar</button></div>
+  <p class="small mut" style="margin-top:10px">Jogo com dinheiro fictício, para aprender como cada tipo de investimento se comporta. Os resultados são sorteados e não representam rendimentos reais.</p>`;
+  rodDiv()}
+function rodDiv(){const e=$('#rdiv');if(!e||RSEL.length<2)return;const v1=ROD.s*RPCT/100;e.innerHTML=`${ROPT[RSEL[0]].ic} ${RPCT}% em ${ROPT[RSEL[0]].n}: <b>${brlR(v1)}</b><br>${ROPT[RSEL[1]].ic} ${100-RPCT}% em ${ROPT[RSEL[1]].n}: <b>${brlR(ROD.s-v1)}</b>`}
+function rodAplicar(){if(!RSEL.length||ROD.fase!=='esc')return;const ev=rodEv(),antes=ROD.s;
+  const parts=RSEL.length===1?[[RSEL[0],antes]]:[[RSEL[0],antes*RPCT/100],[RSEL[1],antes-antes*RPCT/100]];
+  const it=parts.map(([k,v])=>{const p=rodRet(k,ev),f=Math.max(0,v*(1+p/100));return{k,v,p,f}});
+  ROD.s=Math.round(it.reduce((t,x)=>t+x.f,0)*100)/100;
+  it.forEach(x=>{if(!ROD.us.includes(x.k))ROD.us.push(x.k);if(x.k==='apostas'){ROD.ap+=x.v;ROD.apg+=x.f}});
+  ROD.so.push(Math.round(ROD.so[ROD.so.length-1]*(1+ROD.rf/100)*100)/100);
+  ROD.pi*=1+((ev&&ev.infl)||ROD_INFL)/100;ROD.pc.push(Math.round(ROD_INI/ROD.pi*100)/100);ROD.h.push(ROD.s);
+  ROD.res={antes,it};ROD.fase='res';rodSave();rodTela();window.scrollTo(0,0)}
+function rodProx(){if(ROD.r>=ROD_N){ROD.fase='fim';rodPremio()}else{ROD.r++;ROD.fase='esc';ROD.res=null;rodEvento();RSEL=[];RPCT=50}rodSave();rodTela();window.scrollTo(0,0)}
+function rodPremio(){const a=me();if(ROD.pago)return;ROD.pago=1;a.rod=a.rod||{n:0,best:0};a.rod.n=(a.rod.n||0)+1;a.rod.best=Math.max(a.rod.best||0,Math.round(ROD.s));
+  medal(a,'rodadas');if(ROD.us.filter(k=>k!=='parado'&&k!=='apostas').length>=3&&!ROD.us.includes('apostas'))medal(a,'diversif');
+  if(a.rodd!==today()){a.rodd=today();gain(a,15);toast('🎲 Rodadas concluídas! +15')}save()}
+function rodGraf(){const W=320,H=150,P=34,S=[ROD.h,ROD.so,ROD.pc],all=S.flat(),mx=Math.max(...all,ROD_INI),mn=Math.min(...all,ROD_INI);
+  const x=i=>P+(W-P-6)*i/ROD_N,y=v=>8+(H-26)*(1-(v-mn)/((mx-mn)||1));
+  const L=(a,c,d)=>`<polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" ${d?'stroke-dasharray="5 4"':''} points="${a.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/>`;
+  const k=v=>nBR(v/1000,1)+' mil';
+  return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px" role="img" aria-label="Evolução do dinheiro nas 10 rodadas"><line x1="${P}" y1="${y(ROD_INI)}" x2="${W-6}" y2="${y(ROD_INI)}" stroke="#c9d3dc" stroke-dasharray="2 3"/>
+   <text x="0" y="${y(mx)+4}" font-size="9" fill="#556">${k(mx)}</text><text x="0" y="${y(mn)}" font-size="9" fill="#556">${k(mn)}</text>
+   ${L(ROD.pc,'#9aa5b1',1)}${L(ROD.so,'#1e66f5')}${L(ROD.h,'#0b6e4f')}<text x="${P}" y="${H-2}" font-size="9" fill="#556">início</text><text x="${W-52}" y="${H-2}" font-size="9" fill="#556">rodada 10</text></svg>
+   <div class="rleg small"><span><i style="background:#0b6e4f"></i>Sua carteira</span><span><i style="background:#1e66f5"></i>Só renda fixa</span><span><i style="background:#9aa5b1"></i>Dinheiro parado*</span></div>`}
+function rodFim(){const s=ROD.s,so=ROD.so[ROD.so.length-1],pc=ROD.pc[ROD.pc.length-1],g=(s/ROD_INI-1)*100,lic=[],div=ROD.us.filter(k=>k!=='parado'&&k!=='apostas').length>=3;
+  if(ROD.ap>0)lic.push(`🎰 Você colocou <b>${brlR(ROD.ap)}</b> nas apostas e recebeu de volta <b>${brlR(ROD.apg)}</b>. ${ROD.apg<ROD.ap?'A casa venceu, como quase sempre acontece.':'Desta vez deu sorte, mas a chance de perder era muito maior.'}`);
+  if(ROD.us.includes('parado'))lic.push('💤 O dinheiro parado não rende e perde valor com a inflação.');
+  if(ROD.us.includes('cripto'))lic.push('🪙 As criptomoedas podem subir muito em uma rodada e despencar na seguinte.');
+  lic.push(s>=so?'🏆 Você terminou com mais dinheiro do que teria só na renda fixa. Lembre-se: na vida real, quem corre mais risco também pode perder mais.':'🏦 Só na renda fixa, você teria terminado com mais dinheiro. Investimentos arriscados nem sempre compensam.');
+  lic.push(div?'🧺 Você diversificou: usou três ou mais tipos de investimento.':'🧺 Diversificar, ou seja, dividir o dinheiro entre tipos diferentes de investimento, ajuda a reduzir o risco.');
+  $('#rodbody').innerHTML=rodTopo()+`<div class="card"><b>🏁 Resultado final</b>${rodGraf()}
+   <table class="stab" style="margin-top:6px"><tbody><tr><td>Sua carteira</td><td><b>${brlR(s)}</b> <span class="${g>=0?'rpos':'rneg'}">(${g>=0?'+':''}${nBR(g,1)}%)</span></td></tr><tr><td>Só na renda fixa</td><td>${brlR(so)}</td></tr><tr><td>Dinheiro parado*</td><td>${brlR(pc)}</td></tr></tbody></table>
+   <p class="small mut" style="margin:4px 0 0">* Quanto os R$ 10.000 parados valeriam em poder de compra, depois da inflação.</p></div>
+   <div class="card"><b>💡 O que aprendemos</b>${lic.map(t=>`<p class="small" style="margin:6px 0 0">${t}</p>`).join('')}</div>
+   <button class="btn gold" id="rnovo" style="width:100%">🎲 Jogar de novo</button><button class="btn ghost" id="rsair" style="width:100%;margin-top:8px">Voltar ao início</button>`}
+$('#rodbody').addEventListener('click',e=>{const o=e.target.closest('[data-ro]');
+  if(o){const k=o.dataset.ro;if(RSEL.includes(k))RSEL=RSEL.filter(x=>x!==k);else{RSEL.push(k);if(RSEL.length>2)RSEL.shift()}RPCT=50;return rodTela()}
+  if(e.target.closest('#rgo'))return rodAplicar();if(e.target.closest('#rnext'))return rodProx();if(e.target.closest('#rsair'))return home();
+  if(e.target.closest('#rnovo')){if(ROD.fase==='fim'||(ROD.r===1&&ROD.fase==='esc')){rodNovo();return rodTela()}
+    return modal('<div class="big">🎲</div><h2>Recomeçar?</h2><p>O jogo atual será apagado, e você voltará aos R$ 10.000.</p>',[['Recomeçar',()=>{rodNovo();rodTela()}],['Continuar jogando',()=>{}]])}});
+$('#rodbody').addEventListener('input',e=>{if(e.target.id==='rpct'){RPCT=+e.target.value;rodDiv()}});
+function rodHome(a){let t='10 rodadas';try{const r=JSON.parse(localStorage.getItem('dnm_rod_'+a.nick)||'null');if(r&&r.fase!=='fim'&&(r.r>1||r.fase!=='esc'))t='Rodada '+r.r+'/'+ROD_N;else if(a.rod&&a.rod.best)t='Recorde: '+brlR(a.rod.best)}catch(e){}return t}
+
+/* ===== Teste: qual é o seu perfil de investidor ===== */
+const PERFIS={
+ conservador:{ic:'🛡️',n:'Conservador',x:'Você prefere segurança e não gosta de ver o dinheiro diminuir, nem por pouco tempo. Combinam com você investimentos de baixo risco, como a renda fixa: Tesouro Selic, CDB e poupança.',cart:[['🏦 Renda fixa',85],['🏢 Fundos imobiliários',15]],dica:'Combina com você manter a maior parte na renda fixa.'},
+ moderado:{ic:'⚖️',n:'Moderado',x:'Você aceita algum risco para ganhar um pouco mais, mas sem exageros. Combina com você uma carteira equilibrada: a maior parte em renda fixa e uma parte em renda variável, como fundos imobiliários e ações.',cart:[['🏦 Renda fixa',60],['🏢 Fundos imobiliários',20],['📊 Ações',20]],dica:'Combina com você dividir entre renda fixa, fundos imobiliários e ações.'},
+ arrojado:{ic:'🚀',n:'Arrojado',x:'Você aceita oscilações fortes em busca de ganhos maiores no longo prazo. Mesmo assim, é importante manter uma parte em renda fixa, como reserva, e diversificar.',cart:[['🏦 Renda fixa',35],['🏢 Fundos imobiliários',20],['📊 Ações',40],['🪙 Criptomoedas',5]],dica:'Você aceita mais risco, mas lembre-se de diversificar e manter uma reserva.'}};
+const PQ=[
+ ['Você ganhou R$ 100 de presente. O que faz?',['Guardo tudo em um lugar seguro','Guardo uma parte e arrisco uma parte pequena','Arrisco quase tudo para tentar ganhar mais']],
+ ['O seu investimento caiu 20% em um mês. E agora?',['Retiro o dinheiro na hora','Espero com calma para ver se recupera','Aproveito e coloco mais dinheiro']],
+ ['Quando você vai precisar desse dinheiro?',['Em menos de 1 ano','Entre 1 e 5 anos','Daqui a mais de 5 anos']],
+ ['O que é mais importante para você?',['Não perder nada','Equilíbrio entre segurança e ganho','Ganhar o máximo, mesmo com risco']],
+ ['Quanto você conhece sobre investimentos?',['Quase nada','O básico','Conheço bem vários tipos']],
+ ['Qual destas opções você prefere?',['Ganhar R$ 5 com certeza','Ganhar R$ 8, mas podendo receber só R$ 3','Ganhar R$ 20, mas podendo perder R$ 5']],
+ ['Você tem uma reserva para emergências?',['Não tenho','Tenho uma reserva pequena','Tenho o suficiente para vários meses']]];
+const perfOf=n=>n<=11?'conservador':n<=16?'moderado':'arrojado';
+function perfil(){const a=me();
+  const intro=()=>modal(`<div class="big">🧭</div><h2>Qual é o seu perfil de investidor?</h2><p>O perfil de investidor mostra quanto risco você está disposto e preparado para correr. São ${PQ.length} perguntas rápidas. Não existe resposta certa ou errada.</p>${a.perfil?`<p class="small">Seu último resultado: <b>${PERFIS[a.perfil.p].ic} ${PERFIS[a.perfil.p].n}</b> (${fdate(a.perfil.d)}).</p>`:''}`,[['Começar o teste',()=>perg(0,0)],[a.perfil?'Ver meu resultado':'Agora não',()=>{if(a.perfil)res(a.perfil.p)}]]);
+  const perg=(i,s)=>{if(i>=PQ.length)return fim(s);const q=PQ[i];
+    modal(`<p class="small mut" style="margin:0 0 4px">Pergunta ${i+1} de ${PQ.length}</p><div class="pbar" style="margin:0 0 10px"><i style="width:${Math.round(i/PQ.length*100)}%"></i></div><h2 style="font-size:20px">${q[0]}</h2>`,q[1].map((t,j)=>[t,()=>perg(i+1,s+j+1)]).concat([['Cancelar',()=>{}]]));
+    document.querySelectorAll('#modal .mbtns .btn').forEach((b,j)=>{if(j<3){b.classList.remove('gold');b.classList.add('ghost','popt')}})};
+  const fim=s=>{const p=perfOf(s),pri=!a.perfil;a.perfil={p,d:today()};medal(a,'perfil');if(pri){gain(a,10);toast('🧭 Teste concluído! +10')}save();res(p)};
+  const res=p=>{const P=PERFIS[p];modal(`<div class="big">${P.ic}</div><h2>Perfil ${P.n}</h2><p style="text-align:left">${P.x}</p>
+    <div class="card" style="text-align:left;margin:8px 0"><b>Exemplo de carteira para esse perfil</b>${P.cart.map(([n,v])=>`<div class="pcb"><span>${n}</span><span class="pbar"><i style="width:${v}%"></i></span><b>${v}%</b></div>`).join('')}</div>
+    <p class="small" style="text-align:left">🎰 Apostas não aparecem em nenhum perfil: não são investimento.</p>
+    <p class="small mut" style="text-align:left">O exemplo é apenas educativo, não é uma recomendação de investimento. Nas corretoras, a avaliação do perfil é obrigatória antes de investir. Menores de 18 anos precisam de um responsável legal.</p>`,[['🎲 Testar nas Rodadas do Investidor',()=>rodadas()],['Fechar',()=>{if(CUR==='home')home()}]])};
+  intro()}
+
+/* ===== Carta do dia ===== */
+const CARTAS=[
+ ['📈','O Copom aumentou a taxa Selic.','O que acontece com o rendimento da renda fixa?','Tende a aumentar',['Tende a diminuir','Deixa de existir'],'A renda fixa acompanha os juros: com a Selic mais alta, aplicações como o Tesouro Selic e o CDB passam a render mais.'],
+ ['📉','O Copom reduziu a taxa Selic.','O que acontece com os juros dos empréstimos?','Tendem a ficar mais baratos',['Tendem a ficar mais caros','Ficam proibidos'],'A Selic é a referência para os juros do país. Quando ela cai, empréstimos e financiamentos tendem a ficar mais baratos.'],
+ ['🎈','A inflação do ano foi de 5%.','Quem deixou R$ 100 parados em casa o ano todo...','Consegue comprar menos coisas com eles',['Consegue comprar mais coisas','Não perdeu nada'],'Com a inflação, os preços sobem. O dinheiro parado continua com o mesmo valor escrito, mas compra menos.'],
+ ['🏢','Um fundo imobiliário perdeu o principal inquilino.','O que deve acontecer com o rendimento mensal do fundo?','Diminuir',['Aumentar','Dobrar'],'Sem o aluguel do inquilino, o fundo recebe menos e distribui menos aos cotistas.'],
+ ['🌪️','A bolsa caiu 10% em uma semana.','Quem investe pensando no longo prazo deve...','Manter a calma e lembrar que a bolsa oscila',['Vender tudo no desespero','Pegar um empréstimo para apostar'],'Ações sobem e descem. Quem investe com calma e no longo prazo sofre menos com as quedas de curto prazo.'],
+ ['🤑','Um amigo diz que uma criptomoeda nova vai "multiplicar por 100".','Qual é a atitude mais prudente?','Desconfiar: promessa de lucro garantido é sinal de golpe',['Investir todas as economias','Pegar dinheiro emprestado para investir'],'Ninguém consegue garantir lucro. Promessas assim são um dos principais sinais de golpe.'],
+ ['🎰','Um site de apostas oferece bônus para novos jogadores.','O que é verdade sobre as apostas?','No conjunto, a casa sempre ganha',['É uma forma segura de investir','Quem aposta mais sempre ganha mais'],'Os jogos de aposta são feitos para dar lucro a quem os organiza. Apostar não é investir.'],
+ ['🧺','Joana colocou todo o dinheiro em uma única empresa.','Que conselho você daria?','Diversificar: dividir entre investimentos diferentes',['Colocar mais dinheiro na mesma empresa','Sacar tudo e guardar no colchão'],'Diversificar reduz o risco: se um investimento vai mal, os outros podem compensar.'],
+ ['🏦','O banco em que Pedro tem um CDB quebrou.','Até quanto o FGC devolve por pessoa nessa instituição?','Até R$ 250 mil',['Até R$ 1 mil','Nada'],'O FGC protege poupança, CDB, LCI e LCA até R$ 250 mil por pessoa em cada instituição financeira.'],
+ ['🏆','Uma empresa teve lucro recorde e dividiu parte dele com os acionistas.','Como se chama esse dinheiro pago aos acionistas?','Dividendos',['Impostos','Juros do cartão'],'Quando a empresa lucra, pode distribuir parte do lucro aos acionistas, na forma de dividendos.'],
+ ['💵','O dólar subiu muito.','O que tende a acontecer com o preço dos produtos importados?','Subir',['Cair','Ficar de graça'],'Produtos importados são pagos em dólar. Com o dólar mais caro, eles ficam mais caros em reais.'],
+ ['🛡️','Ana quer investir, mas tem muito medo de perder dinheiro.','Qual é o provável perfil de investidor dela?','Conservador',['Arrojado','Apostador'],'Quem prioriza a segurança e não tolera perdas tem perfil conservador e prefere a renda fixa.'],
+ ['⏳','Carlos guarda R$ 50 por mês desde os 15 anos.','O que mais ajuda o dinheiro dele a crescer?','O tempo e os juros compostos',['Gastar tudo no fim do ano','Guardar apenas quando sobra'],'Com os juros compostos, os juros rendem juros. Quanto mais cedo e com mais constância, melhor.'],
+ ['🧾','Um CDB promete render "100% do CDI".','Esse investimento é...','Pós-fixado: acompanha uma taxa do mercado',['Prefixado: a taxa nunca muda','Uma aposta'],'No pós-fixado, o rendimento acompanha um índice, como o CDI ou a Selic.'],
+ ['📜','Lucas comprou um título do Tesouro Direto.','Na prática, o que ele fez?','Emprestou dinheiro ao governo',['Comprou uma parte de uma empresa','Fez uma aposta'],'Quem compra um título público empresta dinheiro ao governo e recebe de volta com juros.'],
+ ['🚨','Um perfil nas redes oferece "renda de R$ 1.000 por dia" com um robô de investimentos.','O que fazer?','Não entrar: é sinal de golpe',['Depositar só um pouco para testar','Indicar para a família'],'Ganhos altos, rápidos e garantidos são a principal característica dos golpes financeiros.'],
+ ['🐖','Sobrou dinheiro no fim do mês.','Qual é uma boa primeira atitude?','Começar uma reserva de emergência',['Gastar antes que acabe','Apostar para multiplicar'],'A reserva de emergência protege contra imprevistos e deve ficar em um investimento seguro e de fácil resgate.'],
+ ['🍎','Muitas pessoas querem comprar uma criptomoeda e poucas querem vender.','O que tende a acontecer com o preço?','Subir',['Cair','Ficar igual para sempre'],'Quando há mais compradores que vendedores, o preço sobe. Quando ninguém quer comprar, o preço despenca.'],
+ ['🏛️','Em 1990, o governo bloqueou parte do dinheiro da poupança.','Que lição esse episódio deixou?','Nenhum investimento é totalmente livre de riscos',['A poupança sempre rende mais','Guardar dinheiro é proibido'],'O bloqueio do Plano Collor mostrou que eventos inesperados acontecem. Por isso, diversificar é importante.'],
+ ['📊','Uma ação subiu 30% no ano passado.','Isso garante que ela vai subir de novo este ano?','Não: resultados passados não garantem ganhos futuros',['Sim, sempre se repete','Sim, se muita gente comprar'],'O passado não garante o futuro. Ações podem subir ou cair em qualquer ano.'],
+ ['💳','A fatura do cartão chegou e não dá para pagar tudo.','Qual é a pior opção?','Pagar só o mínimo e cair no rotativo',['Negociar o parcelamento da fatura com o banco','Cortar gastos para quitar a dívida'],'Os juros do rotativo do cartão estão entre os mais altos do país. Evitá-lo é fundamental.']];
+const diaN=()=>Math.floor(Date.parse(today()+'T12:00:00')/864e5);
+const cartaHoje=()=>CARTAS[(diaN()*7)%CARTAS.length];
+function cartaHTML(a){const c=cartaHoje(),f=a.carta&&a.carta.d===today()?a.carta:null,ops=[c[3]].concat(c[4]),ord=[[0,1,2],[1,0,2],[2,0,1],[1,2,0],[0,2,1],[2,1,0]][diaN()%6];
+  return`<div class="card carta"><b>🃏 Carta do dia</b><span class="small mut">${f?' · amanhã tem outra':' · acerte e ganhe +5'}</span><div class="cev">${c[0]} ${c[1]}</div><div class="cq">${c[2]}</div>
+  ${f?`<div class="cfb ${f.r?'ok':'no'}">${f.r?'✅ Você acertou!':'❌ Não foi dessa vez. Resposta: <b>'+esc(c[3])+'</b>'}<br><span class="small">${c[5]}</span></div>`:`<div class="copts">${ord.map(i=>`<button class="btn ghost" data-carta="${i}">${esc(ops[i])}</button>`).join('')}</div>`}</div>`}
+function cartaResp(i){const a=me();if(a.carta&&a.carta.d===today())return;const r=+i===0?1:0;a.carta={d:today(),r};if(r){a.cartaN=(a.cartaN||0)+1;gain(a,5);toast('🃏 Resposta certa! +5');if(a.cartaN>=5)medal(a,'carta5')}save();home()}
+
 function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);save();
   bancoRende(a);const {p,nx}=pat(a.total);const prog=nx?Math.round((a.total-p[0])/(nx[0]-p[0])*100):100;const tr=TRILHAS[a.trilha];
   $('#topbar').innerHTML=`${avHTML(a,'av')}<div class="info"><h2>${esc(a.nick)}</h2>${a.eq.tit?`<div class="tit">${esc(titOf(a))}</div>`:''}<div class="small">${U.tipo==='aluno'?'Turma '+esc(a.turma)+' · ':''}${tr.ic} ${tr.nome}${U.tipo==='prof'?' · Professor(a)':U.tipo==='adm'?' · Administrador':''}</div><div class="small">🎖️ ${p[1]}${nx?` → ${nx[1]}`:''}</div><div class="pbar"><i style="width:${prog}%"></i></div></div><div class="wal"><b>${a.moral}</b><span class="small">Moralzinhas</span><span>🏆 ${a.total} pontos</span></div>`;
@@ -914,9 +1081,11 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
     <div class="mt" style="--b:${d.ok?'var(--g)':'var(--gold)'}"><b>🎯 Missão</b><span>${d.ok?'✅ Cumprida!':esc(m.txt)}</span></div>
   </div>
   ${tasks.length?`<div class="card tk"><b>📘 Tarefas da turma</b>${tasks.map(t=>{const ok=feito(t,a);return`<div class="task"><span>${modNome(t.mod)+': '+tkMeta(t)}</span><span class="small">${ok?'✅ Feita':'até '+fdate(t.prazo)}</span></div>`}).join('')}</div>`:''}
+  ${cartaHTML(a)}
   <p class="tip">🐷 <b>Dica na Moral:</b> ${esc(pick(TIPS))}</p>
   <button class="bibcard bibdest" id="bibb">📚 <b>Biblioteca do Poupa<small>Leia para ganhar medalhas!</small></b><span>${Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length}/${Object.keys(LEIT).length} ✅</span></button>
   <div class="row2"><button class="bibcard" id="metab" style="background:#fff6d6;border-left-color:#e0a800">🎯 <b>Minha meta</b><span>${(()=>{const m=getMeta(a);if(!m)return'';const n=semanasMeta(m.p,m.w,0.01);return n>520?'':n+' sem.'})()}</span></button><button class="bibcard" id="certb" style="background:#f1e8ff;border-left-color:#7c3aed">📃 <b>Certificados</b><span>${TORD.filter(k=>certOk(a,k)).length+(bibOk(a)?1:0)}/4</span></button></div>
+  <div class="row2"><button class="bibcard bc2" id="rodb" style="background:#e3f6ff;border-left-color:#0284c7"><b>🎲 Rodadas do Investidor</b><span class="small">${rodHome(a)}</span></button><button class="bibcard bc2" id="perfb" style="background:#ecfdf3;border-left-color:#16a34a"><b>🧭 Meu perfil de investidor</b><span class="small">${a.perfil?PERFIS[a.perfil.p].ic+' '+PERFIS[a.perfil.p].n:'Faça o teste'}</span></button></div>
   ${casaHTML(a)}
   <h2 class="sec">Módulos</h2>
   <div class="mods">${MODS.map((x,i)=>{const s=a.mods[x.id];return`<button class="mod ${x.ok?'':'lock'}" data-m="${x.id}"><span class="mh"><span class="ic">${x.ic}</span><span class="n">MÓDULO ${i+1}${x.ok?'':' · em breve'}</span></span><b>${x.nome}</b><span>${x.desc}</span>${(()=>{const t=trophy(s)+(s&&s.max&&!s.done?'Nível '+s.max+'/5':'');return t?'<span class="tr">'+t+'</span>':''})()}</button>`}).join('')}</div>
@@ -924,7 +1093,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   ${U.tipo!=='adm'?'<button class="btn ghost" id="relb" style="width:100%;margin-top:12px">🚩 Relatar um problema</button>':''}
   <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.<br><a href="privacidade.html" style="color:var(--g)">Política de privacidade</a></p>`;
   show('home')}
-$('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();if(e.target.closest('#metab'))return meta();if(e.target.closest('#certb'))return certs();if(e.target.closest('#casab'))return casaFeita();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
+$('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();if(e.target.closest('#rodb'))return rodadas();if(e.target.closest('#perfb'))return perfil();const cb=e.target.closest('[data-carta]');if(cb)return cartaResp(cb.dataset.carta);if(e.target.closest('#metab'))return meta();if(e.target.closest('#certb'))return certs();if(e.target.closest('#casab'))return casaFeita();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
   if(!x.ok)return toast('🚧 Esse módulo chega nas próximas etapas!');
   const s=modS(me(),x.id),a=me();const abre=()=>modulo(x,s);
   if(!(a.apr&&a.apr[x.id]))return aula(x.id,abre);abre()});
@@ -1292,7 +1461,7 @@ L_selic:{ic:'📊',titulo:'Taxa Selic, o que é?',resumo:'A taxa básica de juro
  quiz:[['O que é a taxa Selic?','A taxa básica de juros da economia',['Um imposto sobre compras','A cotação do dólar']],
   ['Quando a Selic sobe, os juros dos empréstimos...','Tornam-se mais caros',['Tornam-se mais baratos','Deixam de existir']],
   ['Com que finalidade o Banco Central utiliza a Selic?','Controlar a inflação',['Fabricar moedas','Abrir contas']]]},
-L_divida:{ic:'📜',titulo:'Títulos da Dívida Pública',resumo:'O que são, como surgiram e quanto o Brasil deve.',link:'https://www.tesourotransparente.gov.br',ln:'Tesouro Transparente',
+L_divida:{ic:'📜',titulo:'Títulos da Dívida Pública',resumo:'O que são, quanto o Brasil deve e os tipos de renda fixa.',link:'https://www.tesourotransparente.gov.br',ln:'Tesouro Transparente',
  cap:[
  ['📜','O que são títulos da dívida pública','Quando o governo precisa de mais recursos do que arrecada com impostos, ele toma dinheiro emprestado por meio da venda de títulos públicos. Quem adquire um título empresta dinheiro ao governo e, no prazo combinado, recebe o valor de volta acrescido de juros.','A dívida contraída por meio da venda de títulos denomina-se dívida mobiliária. Quando os títulos são emitidos e pagos em reais, ela é classificada como interna.'],
  ['🏰','A origem dos títulos públicos','Na Idade Média, cidades italianas como Veneza e Florença tomavam empréstimos dos próprios cidadãos para financiar guerras. Em Veneza, esses empréstimos, chamados prestiti, rendiam juros e podiam ser vendidos a terceiros: uma das primeiras formas de título público negociável.','Em 1694, a criação do Banco da Inglaterra contribuiu para atrair o capital de investidores para os títulos do governo inglês, modelo posteriormente adotado por muitos países.'],
@@ -1301,8 +1470,10 @@ L_divida:{ic:'📜',titulo:'Títulos da Dívida Pública',resumo:'O que são, co
  ()=>divCap(),
 
  ['⚖️','Por que isso importa','A dívida permite ao governo pagar despesas e realizar investimentos mesmo quando a arrecadação é insuficiente. Contudo, quanto maiores a dívida e os juros, mais recursos são destinados ao pagamento de juros e menos restam para outras áreas. Por isso, o tamanho da dívida é acompanhado de perto por governos, investidores e cidadãos.','Os dados da dívida são divulgados mensalmente pelo Banco Central e pelo Tesouro Nacional.'],
+ ['📌','Prefixado, pós-fixado e híbrido','Os títulos públicos são investimentos de renda fixa e podem render de três maneiras. No prefixado, a taxa é combinada no início, por exemplo, 12% ao ano. No pós-fixado, o rendimento acompanha um índice, como a taxa Selic. No híbrido, há uma taxa fixa somada à inflação, como "IPCA + 6% ao ano".','No Tesouro Direto, os três tipos são o Tesouro Prefixado, o Tesouro Selic e o Tesouro IPCA+.'],
+ ['🏦','A renda fixa dos bancos e das empresas','Além do governo, bancos e empresas também pegam dinheiro emprestado dos investidores. No CDB, na LCI e na LCA, você empresta a um banco; na debênture, a uma empresa. A poupança, o CDB, a LCI e a LCA têm a proteção do FGC até R$ 250 mil por pessoa em cada instituição; as debêntures, não.','A renda fixa é a categoria de investimento mais segura, mas, em troca, costuma render menos que as opções mais arriscadas.'],
  ['🔗','Para saber mais','No Tesouro Transparente, é possível consultar explicações, vídeos e os dados atualizados da dívida pública brasileira.','']],
- fontes:[['Lei de 15 de novembro de 1827 (Planalto)','https://planalto.gov.br/ccivil_03/leis/lim/LIM..-15-11-1827.htm'],['Ipea: Brasil e o primeiro empréstimo externo de 1824','https://ppe.ipea.gov.br/index.php/ppe/article/viewFile/142/77'],['Capital Aberto: a raiz da dívida pública (emissão de 1828)','https://capitalaberto.com.br/temas/captacao-de-recursos/a-raiz-da-divida-publica/'],['Big Think: A Fabulous Debt (os prestiti de Veneza)','https://bigthink.com/books/a-fabulous-debt/'],['A World of Public Debts (Springer): Banco da Inglaterra, 1694','https://www.scribd.com/document/601300459/978-3-030-48794-2-1'],['Tesouro Transparente: o que é a dívida pública','https://www.tesourotransparente.gov.br/videos/a-divida-em-videos/2-o-que-e-a-divida-publica.pdf'],['Banco Central do Brasil: Estatísticas Fiscais','https://www.bcb.gov.br/estatisticas/estatisticasfiscais'],['Banco Central do Brasil: séries 13761 e 13762 (SGS)','https://www3.bcb.gov.br/sgspub']],
+ fontes:[['Lei de 15 de novembro de 1827 (Planalto)','https://planalto.gov.br/ccivil_03/leis/lim/LIM..-15-11-1827.htm'],['Ipea: Brasil e o primeiro empréstimo externo de 1824','https://ppe.ipea.gov.br/index.php/ppe/article/viewFile/142/77'],['Capital Aberto: a raiz da dívida pública (emissão de 1828)','https://capitalaberto.com.br/temas/captacao-de-recursos/a-raiz-da-divida-publica/'],['Big Think: A Fabulous Debt (os prestiti de Veneza)','https://bigthink.com/books/a-fabulous-debt/'],['A World of Public Debts (Springer): Banco da Inglaterra, 1694','https://www.scribd.com/document/601300459/978-3-030-48794-2-1'],['Tesouro Transparente: o que é a dívida pública','https://www.tesourotransparente.gov.br/videos/a-divida-em-videos/2-o-que-e-a-divida-publica.pdf'],['Banco Central do Brasil: Estatísticas Fiscais','https://www.bcb.gov.br/estatisticas/estatisticasfiscais'],['Banco Central do Brasil: séries 13761 e 13762 (SGS)','https://www3.bcb.gov.br/sgspub'],['Portal do Investidor (CVM): títulos bancários e FGC','https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/titulos-bancarios'],['gov.br: Comprar Títulos Públicos Federais (Tesouro Direto)','https://www.gov.br/pt-br/servicos/comprar-titulos-publicos-federais']],
  quiz:[['O que acontece quando alguém adquire um título público?','Empresta dinheiro ao governo e recebe o valor de volta com juros',['Torna-se dono de uma empresa','Paga um imposto']],
   ['Em que ano o Brasil contraiu seu primeiro empréstimo externo?','1824',['1964','2002']],
   ['Segundo o Banco Central, a dívida bruta do Brasil está próxima de...','83% do PIB, mais de R$ 11 trilhões',['10% do PIB, cerca de R$ 1 trilhão','200% do PIB, cerca de R$ 50 trilhões']]]},
@@ -1346,10 +1517,23 @@ L_bolsa:{ic:'🏢',titulo:'Bolsa de valores',resumo:'O que são ações e por qu
   ['Qual é o nome da bolsa de valores do Brasil?','B3',['IBGE','Copom']],
   ['Qual é a função da CVM?','Regular e fiscalizar o mercado de investimentos',['Imprimir dinheiro','Definir a taxa Selic']],
   ['Uma corretora estrangeira oferece Forex pelo Instagram. Como avaliar essa oferta?','É irregular no Brasil e de altíssimo risco',['É uma forma segura de ganhar dinheiro','É vantajosa se o influenciador garantir o lucro']]]},
+L_fii:{ic:'🏢',titulo:'Fundos Imobiliários',resumo:'Como investir em imóveis com pouco dinheiro.',link:'https://borainvestir.b3.com.br/tipos-de-investimentos/renda-variavel/fundos-investimento/o-que-sao-fiis-veja-como-investir-no-setor-de-imoveis/',ln:'B3 Bora Investir',
+ cap:[
+ ['🏢','O que é um fundo imobiliário','Um fundo imobiliário (FII) reúne o dinheiro de muitas pessoas para investir em imóveis, como shoppings, galpões logísticos, hospitais e prédios de escritórios, ou em títulos ligados ao setor imobiliário. Cada investidor compra cotas, que são pequenas partes do fundo.','É como ser dono de um pedacinho de um shopping sem precisar comprar o prédio inteiro.'],
+ ['💰','O "aluguel" todo mês','Os imóveis do fundo são alugados, e parte desse dinheiro é repassada aos cotistas. Por lei, os fundos imobiliários devem distribuir pelo menos 95% do lucro de cada semestre, e a maioria faz pagamentos mensais, proporcionais à quantidade de cotas de cada investidor.','Esses rendimentos podem ser isentos de Imposto de Renda para pessoas físicas, desde que sejam cumpridas as regras da Receita Federal.'],
+ ['🏚️','Imóvel vazio, rendimento menor','O valor pago depende de quanto os imóveis estão alugados. Se um inquilino sai e o espaço fica vazio, situação chamada de vacância, o fundo recebe menos e o rendimento cai. O mesmo acontece quando um inquilino atrasa o aluguel.','Fundos com muitos imóveis e muitos inquilinos diferentes sofrem menos quando um deles sai.'],
+ ['📉','A cota sobe e desce','As cotas são compradas e vendidas na B3, como as ações. Por isso, o preço muda todos os dias, conforme o mercado avalia se o fundo vai bem ou mal. Quando os juros sobem, por exemplo, muitas cotas caem, porque a renda fixa fica mais atraente.','O risco é maior que o da renda fixa e, em geral, menor que o das ações. Os fundos imobiliários não têm a garantia do FGC.'],
+ ['🔍','Como acompanhar','O IFIX, índice da B3, mostra o desempenho médio dos principais fundos imobiliários. No site da B3, é possível consultar a lista dos fundos e o regulamento de cada um. Os fundos são fiscalizados pela CVM.','Para investir, é preciso ter conta em uma corretora. Menores de idade precisam de um responsável legal.'],
+ ['🔗','Para saber mais','No portal Bora Investir, da B3, há explicações sobre os tipos de fundos imobiliários e o seu funcionamento.','']],
+ fontes:[['B3: Fundos de Investimento Imobiliário (FIIs)','https://www.b3.com.br/pt/para-voce/tipos-de-investimentos/renda-variavel/fiis'],['B3 Bora Investir: o que são FIIs','https://borainvestir.b3.com.br/tipos-de-investimentos/renda-variavel/fundos-investimento/o-que-sao-fiis-veja-como-investir-no-setor-de-imoveis/'],['InfoMoney: guia dos fundos imobiliários','https://www.infomoney.com.br/guias/fundos-imobiliarios/'],['Portal do Investidor (CVM): títulos bancários e FGC','https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/titulos-bancarios']],
+ quiz:[['O que o investidor compra em um fundo imobiliário?','Cotas, que são pequenas partes do fundo',['O prédio inteiro','Um terreno no próprio nome']],
+  ['O que acontece com o rendimento quando os imóveis do fundo ficam vazios?','Diminui',['Aumenta','Não muda']],
+  ['O preço da cota de um fundo imobiliário...','Varia todos os dias na bolsa',['É sempre o mesmo','É garantido pelo FGC']]]},
 L_cripto:{ic:'🪙',titulo:'Criptomoedas',resumo:'As mais conhecidas e os elevados riscos.',link:'https://www.bcb.gov.br',ln:'Banco Central do Brasil',
  cap:[
  ['🪙','O que são criptomoedas','Criptomoedas são moedas exclusivamente digitais. As transações são registradas em uma espécie de livro-caixa público e digital, denominado blockchain. Elas não são emitidas nem garantidas por nenhum governo ou banco central.','Diferentemente do real, o valor de uma criptomoeda não tem garantia: depende exclusivamente de quanto as pessoas estão dispostas a pagar por ela.'],
  ['⭐','As mais conhecidas','• Bitcoin: a primeira, criada em 2009, com quantidade máxima limitada a 21 milhões de unidades.\n• Ethereum: lançada em 2015, funciona também como plataforma para contratos e aplicativos digitais.\n• Stablecoins, como USDT e USDC: buscam manter o mesmo valor do dólar.','Existem milhares de outras criptomoedas, muitas criadas apenas para especulação, que desaparecem pouco tempo depois.'],
+ ['🍎','Por que o preço muda tanto','Imagine que você tem 1 maçã e 10 pessoas querem comprá-la: você pode pedir um preço alto. Agora imagine 10 maçãs e apenas 1 comprador: o preço precisa cair. Com as criptomoedas acontece o mesmo: o preço depende apenas de quanto as pessoas estão dispostas a pagar por elas.','Se ninguém mais quiser comprar uma criptomoeda, ela pode perder todo o valor. Isso já aconteceu com muitas delas.'],
  ['🎢','Risco muito elevado','O preço das criptomoedas oscila de forma intensa. O Bitcoin atingiu seu recorde, próximo de US$ 126 mil, em outubro de 2025, e caiu para cerca de US$ 61 mil no início de junho de 2026: perdeu mais da metade do valor em poucos meses. Somente em 6 de fevereiro de 2026, recuou 13% em um único dia.','Na poupança e no Tesouro Direto, existem garantias. Nas criptomoedas, não: se a corretora falir ou se você perder o acesso à sua carteira, o dinheiro pode ser perdido definitivamente.'],
  ['🏴‍☠️','Corretoras clandestinas','Desde fevereiro de 2026, as empresas que compram, vendem ou custodiam criptomoedas para clientes no Brasil precisam de autorização do Banco Central e devem seguir regras de proteção ao cliente. Ainda assim, muitas plataformas atuam sem autorização, frequentemente a partir de outros países. A CVM já determinou a suspensão de várias delas, algumas das quais aceitavam até Pix.','Se uma plataforma não autorizada desaparecer com o dinheiro, as chances de recuperá-lo são mínimas.'],
  ['🚩','Sinais de golpe','Desconfie de: lucro garantido ou muito elevado e rápido; "robôs" que investem automaticamente por você; ganhos condicionados à indicação de outras pessoas, o que pode caracterizar pirâmide financeira; pressão para depositar; influenciadores que exibem ganhos fáceis; e pedidos de envio de criptomoedas para a carteira de terceiros.','Nenhum profissional idôneo solicita sua senha ou as palavras secretas da sua carteira digital.'],
@@ -1365,11 +1549,24 @@ L_apostas:{ic:'🎰',titulo:'Apostas on-line, cassinos e jogos de azar',resumo:'
  ['⚖️','O que diz a lei','Os cassinos físicos são proibidos no Brasil desde 1946. As apostas on-line chegaram a ser regulamentadas em 2025, apenas em sites autorizados. Em 25 de setembro de 2026, porém, a Medida Provisória nº 1.394/2026 proibiu em todo o país a oferta, a exploração e a publicidade de apostas esportivas e de jogos de cassino on-line. As loterias tradicionais, como a Mega-Sena, não foram afetadas.','Uma medida provisória tem força de lei, mas precisa ser aprovada pelo Congresso Nacional para continuar valendo. Acompanhe as notícias, pois a situação pode mudar. Para menores de 18 anos, qualquer aposta sempre foi proibida.'],
  ['🐯','Tigrinho, aviãozinho e sites clandestinos','Mesmo com a proibição, sites clandestinos continuam oferecendo jogos como o "tigrinho" e o "aviãozinho", muitas vezes com bônus para atrair novos jogadores. Sem nenhuma fiscalização, esses sites podem não pagar os prêmios, desaparecer com o dinheiro depositado e utilizar indevidamente os dados pessoais dos usuários.','Influenciadores digitais já foram investigados pela divulgação ilegal desses jogos. Ganhos exibidos nas redes sociais podem ser falsos.'],
  ['🧠','Por que esses jogos viciam','Prêmios imprevisíveis, luzes, sons, rodadas muito rápidas e a sensação de "quase ganhar" estimulam o jogador a continuar. Depois de perder, muitos tentam recuperar o prejuízo apostando ainda mais, o que agrava as perdas. O vício em jogos, chamado de transtorno do jogo ou jogo patológico, é reconhecido pela Organização Mundial da Saúde como um problema de saúde.','O transtorno do jogo se caracteriza pela dificuldade em controlar o impulso de apostar, mesmo diante de prejuízos financeiros, familiares e emocionais.'],
+ ['🔁','O ciclo da aposta','Muitas vezes, a história começa com um pequeno ganho. Animada, a pessoa aposta mais para ganhar mais e começa a perder. Depois, aposta de novo para recuperar o que perdeu, e as perdas só aumentam. Nas roletas, nos caça-níqueis e até em muitas máquinas de pegar bichinho de pelúcia, a chance de ganhar é definida por quem controla o jogo e costuma ser baixa.','Nos jogos de aposta, a banca sempre vence: eles são feitos para dar lucro a quem os organiza, e não a quem joga.'],
  ['💸','O impacto no bolso e na família','As apostas comprometem o dinheiro das contas da casa, levam ao endividamento e provocam conflitos familiares. Sinais de alerta: apostar escondido, pedir dinheiro emprestado para jogar, mentir sobre os gastos, ficar irritado quando não pode apostar e apostar para recuperar perdas.','O endividamento das famílias e os danos à saúde mental estão entre as razões apresentadas pelo governo para a proibição.'],
  ['🏥','Onde buscar ajuda pelo SUS','O SUS oferece atendimento gratuito a quem enfrenta problemas com jogos e apostas, e também às suas famílias:\n• nas Unidades Básicas de Saúde (UBS);\n• nos Centros de Atenção Psicossocial (CAPS);\n• por teleatendimento com psicólogos, em sigilo, pelo aplicativo Meu SUS Digital.\nDúvidas sobre o serviço podem ser esclarecidas pelo Disque Saúde 136.','Se você conhece alguém nessa situação, converse com um adulto de confiança. Pedir ajuda é um sinal de coragem.'],
  ['🔗','Para saber mais','No site do Ministério da Saúde, há informações sobre os riscos das apostas e sobre o atendimento oferecido pelo SUS.','']],
  fontes:[['Ministério da Saúde: jogos e apostas','https://www.gov.br/bets'],['Agência Senado: MP proíbe bets e determina encerramento das operações','https://www12.senado.leg.br/noticias/materias/2026/09/28/mp-proibe-bets-e-determina-encerramento-das-operacoes-em-30-dias'],['Congresso Nacional: Medida Provisória nº 1.394, de 2026','https://www.congressonacional.leg.br/materias/pesquisa/-/materia/175871'],['O Povo: site clandestino continua oferecendo o "tigrinho"','https://www.opovo.com.br/trends/?p=27519'],['Agência Gov: teleatendimento gratuito pelo SUS para quem enfrenta problemas com jogos','https://agenciagov.ebc.com.br/noticias/202603/ministerio-da-saude-inicia-teleatendimento-gratuito-pelo-sus-para-quem-enfrenta-problemas-com-jogos-e-apostas'],['Ministério da Saúde: Meu SUS Digital amplia teleatendimentos (agosto de 2026)','https://www.gov.br/saude/pt-br/assuntos/noticias-ms/2026/agosto/meu-sus-digital-oferecera-ate-100-mil-teleatendimentos-mensais-para-pessoas-com-necessidades-relacionadas-a-jogos-e-apostas'],['Agência Gov: campanha do Ministério da Saúde sobre apostas on-line','https://agenciagov.ebc.com.br/noticias/202610/campanha-do-ministerio-da-saude-orienta-sobre-riscos-das-apostas-online-e-atendimento-disponivel-no-sus']],
  quiz:[]},
+L_divers:{ic:'🧺',titulo:'Diversificar os investimentos',resumo:'Por que não colocar todos os ovos na mesma cesta.',link:'https://www.gov.br/investidor/pt-br',ln:'Portal do Investidor (CVM)',
+ cap:[
+ ['🧺','Todos os ovos na mesma cesta','Diversificar é dividir o dinheiro entre investimentos diferentes. Se tudo estiver em um único lugar e algo der errado, a perda pode ser total. Com o dinheiro dividido, a perda em um investimento pode ser compensada pelos ganhos em outros.','O ditado "não coloque todos os ovos na mesma cesta" resume a ideia: se a cesta cair, nem todos os ovos quebram.'],
+ ['🏛️','Um caso real: 1990','Até investimentos considerados muito seguros podem passar por situações inesperadas. Em março de 1990, no Plano Collor, o governo limitou os saques das contas correntes e da poupança a 50 mil cruzados novos. O valor acima desse limite ficou retido no Banco Central por cerca de 18 meses e depois foi devolvido em parcelas mensais.','Desde 2001, a Constituição proíbe que uma medida provisória bloqueie a poupança popular. Ainda assim, o episódio mostra que nenhum investimento é totalmente livre de riscos.'],
+ ['⚖️','Quando um cai, outro pode subir','Os investimentos reagem de forma diferente aos acontecimentos. Quando os juros sobem, a renda fixa passa a render mais, mas as ações costumam cair. Quando as empresas lucram, as ações tendem a subir. Com uma carteira diversificada, o investidor aproveita várias oportunidades ao mesmo tempo.','Diversificar não elimina o risco, mas reduz o impacto de um problema isolado.'],
+ ['🏦','Dividir também entre bancos','O Fundo Garantidor de Créditos (FGC) protege aplicações como poupança, CDB, LCI e LCA até R$ 250 mil por pessoa em cada instituição ou conglomerado financeiro, com limite total de R$ 1 milhão a cada quatro anos. Por isso, quem tem valores altos costuma distribuí-los entre bancos diferentes.','Títulos do Tesouro Direto, ações, fundos imobiliários e criptomoedas não têm a garantia do FGC.'],
+ ['🧭','Diversificar conforme o perfil','A divisão ideal depende do perfil do investidor. O conservador prefere mais renda fixa; o moderado combina renda fixa com uma parte em renda variável; o arrojado aceita uma parte maior em ações e em outros investimentos de risco. Antes de tudo, vale formar uma reserva de emergência em um investimento seguro e de fácil resgate.','Apostas não fazem parte de nenhuma carteira: não são investimento. Faça o teste "Meu perfil de investidor" na tela inicial.'],
+ ['🔗','Para saber mais','No Portal do Investidor, mantido pela CVM, há explicações sobre os tipos de investimento e os seus riscos.','']],
+ fontes:[['Senado Federal: 15 anos do confisco','https://www2.senado.leg.br/jspui/bitstream/id/388393/1/noticia.htm'],['Politize!: o Plano Collor','https://www.politize.com.br/plano-collor/'],['Constituição Federal, art. 62 (Planalto)','https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'],['Portal do Investidor (CVM): títulos bancários e FGC','https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/titulos-bancarios'],['B3 Bora Investir: o que muda no FGC a partir de 2026','https://borainvestir.b3.com.br/colunistas/professor-mira/o-que-muda-no-fgc-a-partir-de-2026-e-como-isso-afeta-seus-investimentos/']],
+ quiz:[['O que significa diversificar os investimentos?','Dividir o dinheiro entre investimentos diferentes',['Colocar tudo no investimento que mais rendeu','Trocar de banco todo mês']],
+  ['Em 1990, no Plano Collor, o que aconteceu com parte do dinheiro da poupança?','Ficou retido no Banco Central por cerca de 18 meses',['Dobrou de valor','Foi convertido em dólares']],
+  ['Até quanto o FGC garante por pessoa em cada instituição financeira?','R$ 250 mil',['R$ 1 mil','Qualquer valor']]]},
 L_golpes:{ic:'🛡️',titulo:'Golpes e segurança no Pix',resumo:'Como reconhecer e evitar fraudes.',link:'https://www.bcb.gov.br/estabilidadefinanceira/pix',ln:'Pix no Banco Central',
  cap:[
  ['🎣','O que é um golpe','Golpista é quem utiliza artifícios para convencer alguém a transferir dinheiro, revelar uma senha ou acessar um link falso. O Pix, em si, é seguro: os golpes funcionam enganando as pessoas, e não violando o sistema.','Quando o golpista manipula a vítima por meio de mentiras, pressão ou medo, a prática recebe o nome de engenharia social.'],
@@ -1629,7 +1826,11 @@ const QFM=[
 ['L_juros','Pagar apenas o mínimo da fatura do cartão faz com que o saldo restante...','Entre no rotativo, com juros altíssimos',['Desapareça no mês seguinte','Fique isento de juros']],
 ['L_saude','Qual é a regra de ouro da saúde financeira?','Gastar menos do que se ganha',['Gastar tudo o que se ganha','Tomar empréstimos todos os meses']],
 ['L_saude','Para que serve a reserva de emergência?','Cobrir imprevistos, como a perda do emprego',['Comprar presentes','Fazer apostas']],
-['L_saude','Onde é possível acompanhar os gastos do governo federal?','No Portal da Transparência',['Em qualquer rede social','Apenas em jornais estrangeiros']]];
+['L_saude','Onde é possível acompanhar os gastos do governo federal?','No Portal da Transparência',['Em qualquer rede social','Apenas em jornais estrangeiros']],
+['L_fii','O que acontece com o rendimento de um fundo imobiliário quando os imóveis ficam vazios?','Diminui',['Aumenta','Fica garantido pelo FGC']],
+['L_fii','Como o investidor participa de um fundo imobiliário?','Comprando cotas, que são pequenas partes do fundo',['Comprando um imóvel inteiro em seu nome','Fazendo um empréstimo para o fundo']],
+['L_divers','Por que diversificar os investimentos?','Para reduzir o risco de perder tudo com um único investimento',['Para garantir lucro em todos os meses','Para pagar menos impostos']],
+['L_divers','O que aconteceu com a poupança no Plano Collor, em 1990?','Parte do dinheiro ficou retida no Banco Central por cerca de 18 meses',['Passou a render o dobro','Foi convertida em dólares']]];
 const QFV=[
 ['L_bc','O Banco Central abre conta para as pessoas, como um banco comum.',false],
 ['L_golpes','O banco pode telefonar pedindo sua senha para proteger a sua conta.',false],
@@ -1646,7 +1847,7 @@ const QFI=QFM.map((_,i)=>'M'+(i+1)).concat(QFV.map((_,i)=>'V'+(i+1)));
 const qfGet=id=>{const n=+id.slice(1)-1;if(id[0]==='M'){const q=QFM[n];return{t:q[0],p:q[1],ok:q[2],op:shuf([q[2],...q[3]])}}const q=QFV[n];return{t:q[0],p:q[1],ok:q[2]?'Verdadeiro':'Falso',op:['Verdadeiro','Falso'],vf:1}};
 const QF_N=25,QF_PTS=4,QF_TENT=3,QF_SEG=15;
 function qfSorteio(){const top=[...new Set(QFM.map(q=>q[0]))];let m=[];
-  top.forEach(t=>{const c=QFM.map((q,i)=>i).filter(i=>QFM[i][0]===t);m.push(shuf(c)[0])});
+  top.forEach(t=>{const c=QFM.map((q,i)=>i).filter(i=>QFM[i][0]===t);m.push(shuf(c)[0])});m=shuf(m).slice(0,20);
   const resto=shuf(QFM.map((_,i)=>i).filter(i=>!m.includes(i)));m=m.concat(resto.slice(0,20-m.length));
   const v=shuf(QFV.map((_,i)=>i)).slice(0,5);
   return shuf(m.map(i=>'M'+(i+1)).concat(v.map(i=>'V'+(i+1))))}
@@ -1756,6 +1957,8 @@ L_tesouro:{o:'Diferenciar as atribuições do Tesouro Nacional e do Banco Centra
 L_dolar:{o:'Compreender a taxa de câmbio e os efeitos da variação do dólar nos preços.',b:[TCT+'Educação Financeira','Geografia: comércio internacional'],d:['Por que o pão pode ficar mais caro quando o dólar sobe?','O dólar alto é bom ou ruim para o Brasil? Para quem?'],a:'Em duplas, os alunos procuram em casa ou na escola 3 produtos importados ou com componentes importados e explicam como a alta do dólar os afetaria.'},
 L_bolsa:{o:'Entender o que é uma ação, o risco da renda variável e o papel fiscalizador da CVM.',b:[TCT+'Educação Financeira','EM13MAT303 (juros e investimentos)'],d:['Por que não existe lucro garantido na bolsa?','Como identificar uma oferta de investimento irregular, como o Forex?'],a:'Simulação: cada grupo "compra" uma ação fictícia; o professor sorteia notícias boas e ruins e os grupos acompanham a variação do valor em 5 rodadas.'},
 L_cripto:{o:'Conhecer as criptomoedas, seus altos riscos e os sinais de golpe ligados a elas.',b:[TCT+'Educação Financeira',TCT+'Ciência e Tecnologia'],d:['Por que uma moeda sem garantia de governo pode valer tanto e, depois, perder metade do valor?','Que frases em um anúncio indicam golpe?'],a:'Os alunos analisam três anúncios fictícios de investimento em criptomoedas e sublinham os sinais de golpe (lucro garantido, pressa, "robô", pirâmide).'},
+L_fii:{o:'Compreender o que são os fundos imobiliários, como geram rendimentos e quais são os seus riscos.',b:[TCT+'Educação Financeira'],d:['Por que o rendimento de um fundo cai quando um imóvel fica vazio?','Qual é a diferença entre comprar um imóvel e comprar cotas de um fundo imobiliário?'],a:'Os grupos "montam" um fundo fictício com três imóveis e calculam o rendimento mensal com todos alugados e com um deles vazio. Depois, a turma joga as Rodadas do Investidor e observa o evento "Imóveis vazios".'},
+L_divers:{o:'Entender o que é diversificar, por que isso reduz o risco e a relação entre diversificação e perfil de investidor.',b:[TCT+'Educação Financeira'],d:['O que o episódio do Plano Collor ensina sobre risco?','Por que não existe investimento totalmente sem risco?'],a:'Cada aluno faz o teste "Meu perfil de investidor" e, depois, joga as Rodadas do Investidor seguindo o exemplo de carteira do seu perfil. A turma compara os resultados de quem diversificou com os de quem concentrou o dinheiro em um só investimento.'},
 L_apostas:{o:'Compreender os riscos das apostas on-line e dos jogos de azar, a situação legal no Brasil e os canais de ajuda do SUS.',b:[TCT+'Educação Financeira',TCT+'Saúde',TCT+'Direitos da Criança e do Adolescente'],d:['Por que, no conjunto das apostas, quem sempre ganha é a empresa?','Que sinais indicam que alguém está perdendo o controle com as apostas? Como ajudar?'],a:'Os grupos analisam anúncios fictícios de jogos de aposta e identificam as promessas enganosas. Ao final, a turma registra no quadro os canais de ajuda do SUS (UBS, CAPS, Meu SUS Digital e Disque Saúde 136).'},
 L_golpes:{o:'Reconhecer os golpes mais comuns com Pix, voz clonada e números falsos, e saber como agir.',b:[TCT+'Educação Financeira',TCT+'Ciência e Tecnologia'],d:['Você ou sua família já receberam uma mensagem suspeita? O que fizeram?','Por que a pressa é a principal arma do golpista?'],a:'Dramatização em duplas: um aluno faz o papel do golpista (falso parente ou falsa central) e o outro pratica a resposta correta (desconfiar, desligar e confirmar). Combinem também a ideia da "palavra secreta" da família.'},
 L_trab:{o:'Conhecer os direitos básicos do trabalhador com carteira assinada e a diferença entre salário bruto e líquido.',b:[TCT+'Trabalho',TCT+'Educação Financeira'],d:['Por que o salário líquido é menor que o bruto?','Que direitos se perdem quando alguém trabalha sem registro?'],a:'A partir de um contracheque fictício, os alunos identificam o salário bruto, os descontos, o salário líquido e o depósito de FGTS.'},
