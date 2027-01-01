@@ -55,6 +55,10 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .frac{display:inline-flex;flex-direction:column;align-items:center;font-size:16px;line-height:1.15}.frac i{font-style:normal}.frac i:first-child{border-bottom:2px solid var(--ink);padding:0 4px}
 .lval{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;padding:6px 8px;border-radius:10px;background:#fff8e1;font-size:15px}
 .ltot{border:3px solid #e0a800}.ltotg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ltotg>div{background:#f1f8f4;border-radius:12px;padding:8px;text-align:center;display:flex;flex-direction:column}.ltotg b{font-size:20px}
+.stxt{width:100%;min-height:260px;font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;border:2px solid #8fae9d;border-radius:12px;resize:vertical;color:var(--ink);background:#fff}.stxt[readonly]{background:#f1f8f4}
+.scont{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:14px}
+.schk{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:15px;margin:8px 0 0}#ativbody .schk input{width:24px;min-height:24px;flex:none;margin-top:2px}
+.stxv{text-align:left;max-height:45vh;overflow:auto;background:#f1f8f4;border-radius:12px;padding:10px;font-size:15px;line-height:1.5;white-space:normal}
 .lith{display:flex;align-items:center;gap:6px}.lith .lnome{flex:1}.lrem{flex:none;min-height:40px;padding:4px 10px}
 .lcalc{margin-top:6px}
 .atot td{border-top:2px solid var(--ink)}.agraf{width:100%;max-width:360px;display:block;margin:6px auto 0}
@@ -461,7 +465,7 @@ MEDALS.push(['camp1','🥇','Campeão do Ciclo','1º lugar geral num ciclo'],['c
 MEDALS.push(['leitor','📚','Leitor da Biblioteca','Concluiu a primeira leitura'],['bibli','🎓','Biblioteca Completa','Leu todas as leituras da Biblioteca']);
 MEDALS.push(['final','🏆','Desafio Final','Fez o Desafio Final da Biblioteca'],['final40','🧠','Mestre da Biblioteca','Acertou 88% ou mais no Desafio Final']);
 MEDALS.push(['cart1','💼','Primeira Carteira','Confirmou a primeira Carteira na Moral']);
-MEDALS.push(['rodadas','🎲','Investidor de Rodadas','Concluiu as Rodadas do Investidor'],['diversif','🧺','Ovos em Várias Cestas','Diversificou nas Rodadas, sem apostas nem criptomoedas'],['perfil','🧭','Conheço Meu Perfil','Fez o teste de perfil de investidor'],['carta5','🃏','Leitor de Cenários','Acertou 5 Cartas do dia'],['luz','⚡','Detetive da Energia','Concluiu a atividade Conta de luz'],['orc','🏠','Orçamento na Ponta do Lápis','Concluiu a atividade Orçamento da família']);
+MEDALS.push(['rodadas','🎲','Investidor de Rodadas','Concluiu as Rodadas do Investidor'],['diversif','🧺','Ovos em Várias Cestas','Diversificou nas Rodadas, sem apostas nem criptomoedas'],['perfil','🧭','Conheço Meu Perfil','Fez o teste de perfil de investidor'],['carta5','🃏','Leitor de Cenários','Acertou 5 Cartas do dia'],['luz','⚡','Detetive da Energia','Concluiu a atividade Conta de luz'],['orc','🏠','Orçamento na Ponta do Lápis','Concluiu a atividade Orçamento da família'],['selic','📈','Analista da Selic','Entregou o texto sobre a taxa Selic']);
 MEDALS.push(['plan','🎯','Planejador','Salvou um plano em Minha meta'],['cert','📃','Certificado na Mão','Conquistou um certificado'],['familia','🏠','Missão em Família','Fez uma Missão para casa'],['familia5','👨‍👩‍👧','Família na Moral','Fez 5 Missões para casa']);
 MEDALS.push(['todos','👑','Magnata Completo','Conquistou os 15 módulos']);
 const PAT=[[0,'Moedinha'],[500,'Poupador'],[2000,'Esperto'],[5000,'Investidor'],[10000,'Magnata na Moral']];
@@ -1305,11 +1309,12 @@ let ATV_K=null,LZD=null,ORD=null,ORT='orc';
 const atvNum=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>0?n:0};
 const atvVal=(s,k)=>{const e=s.querySelector(k);return e?atvNum(e.value):0};
 const atvPt=a=>U.tipo==='aluno';
-function atvHTML(a){const L=a.luz,O=a.orc;
+function atvHTML(a){const L=a.luz,O=a.orc,S=a.selic;
   return`<div class="ativs"><h2 class="sec" style="margin-top:0">📝 Atividades</h2><p class="small" style="margin:-4px 0 10px">Use dados reais da sua casa para praticar o que aprendeu. Peça ajuda aos seus pais ou responsáveis.</p>
   <div class="mods">
   <button class="mod amod" id="luzb"><span class="mh"><span class="ic">⚡</span><span class="n">ATIVIDADE 1</span></span><b>Conta de luz</b><span>Calcule quanto seus aparelhos gastam de energia.</span><span class="tr jst">${L&&L.ok?'✅ '+brlR(L.rs)+' por mês':L?'✏️ Continuar':'▶️ Começar'}</span></button>
   <button class="mod amod" id="orcb"><span class="mh"><span class="ic">🏠</span><span class="n">ATIVIDADE 2</span></span><b>Orçamento da família</b><span>Monte o orçamento mensal de uma família.</span><span class="tr jst">${O&&O.ok?'✅ Concluída':O?'✏️ Continuar':'▶️ Começar'}</span></button>
+  <button class="mod amod" id="selb"><span class="mh"><span class="ic">📈</span><span class="n">ATIVIDADE 3</span></span><b>Taxa Selic</b><span>Pesquise, converse em casa e escreva um texto.</span><span class="tr jst">${S&&S.ent?'✅ Entregue':S&&(S.txt||'').trim()?'✏️ Continuar':'▶️ Começar'}</span></button>
   </div></div>`}
 function atvAbrir(k){ATV_K=k;if(k==='luz'){LZD=JSON.parse(JSON.stringify(me().luz||{tar:'',dias:30,v:{},x:[]}));luzTela()}else{ORD=JSON.parse(JSON.stringify(me().orc||{mun:'',sm:'',smv:'',ad:2,dt:today(),v:{},x:[],p:{}}));ORT='orc';orcTela()}show('ativ');window.scrollTo(0,0)}
 
@@ -1454,9 +1459,58 @@ function orcSalvar(){if(ORT==='orc')orcLer();if(ORT==='prev')orcPrevLer();const 
   if(ok)modal(`<div class="big">🏠</div><h2>Atividade concluída!</h2><p>Renda da família: <b>${brlR(T.r)}</b><br>Saldo: <b>${T.s<-0.004?'− ':''}${brlR(Math.abs(T.s))}</b></p>${pri&&atvPt(a)?'<p><b>+10 pontos</b></p>':''}<p class="small mut">Confira a aba 📊 Análise e experimente a aba 📈 Previsão.</p>`,[['OK',()=>{}]]);
   else modal(`<div class="big">💾</div><h2>Atividade salva</h2><p>Para concluir, falta:</p><ul style="text-align:left">${falta.map(n=>`<li>${n}</li>`).join('')}</ul>`,[['OK',()=>{}]])}
 
-$('#ativbody').addEventListener('input',e=>{if(ATV_K==='luz')luzUpd();else if(ORT==='orc')orcUpd();else if(ORT==='prev')orcPrevUpd()});
+/* --- Atividade 3: Taxa Selic --- */
+const SEL_MIN=120,SEL_SALTO=30;let SLD=null,SL_T=null,SL_ULT=0,SL_LEN=0;
+const selPal=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
+const selTempo=s=>{s=Math.round(s||0);const m=Math.floor(s/60);return m?m+' min'+(s%60?' '+(s%60)+' s':''):s+' s'};
+function selRitmo(x){const p=selPal(x.txt),m=(x.tempo||0)/60;return m>0?p/m:0}
+function selAlerta(x){const p=selPal(x.txt),r=selRitmo(x),al=[];if(p>=40&&r>40)al.push('ritmo de escrita muito rápido ('+nBR(r,0)+' palavras por minuto)');if(p>=SEL_MIN&&(x.tempo||0)<180)al.push('texto longo escrito em menos de 3 minutos');if(x.cola)al.push(x.cola+' tentativa'+(x.cola>1?'s':'')+' de colar texto');return al}
+function selAbrir(){const a=me();ATV_K='selic';SLD=JSON.parse(JSON.stringify(a.selic||{txt:'',conv:false,tempo:0,cola:0,tec:0}));SL_ULT=0;selTela();show('ativ');window.scrollTo(0,0)}
+function selTela(){const D=SLD,b=$('#ativbody'),ent=!!D.ent;
+  b.innerHTML=`<h2 class="sec" style="margin-top:4px">📈 Taxa Selic</h2><p class="small mut" style="margin:-6px 0 8px">Atividade 3 · pesquisa e produção de texto</p>
+  <div class="card"><b>📋 O que fazer</b><p class="small" style="margin:6px 0 0">Faça uma pesquisa sobre o que é a <b>taxa Selic</b> em sites confiáveis. Depois, converse sobre o assunto com seus pais ou responsáveis e escreva um texto de, <b>no mínimo, dez linhas</b>, com a definição, os aspectos mais importantes e os impactos na economia e na vida das famílias.</p></div>
+  <div class="card"><b>1️⃣ Pesquise</b><p class="small" style="margin:6px 0">Sugestão de site confiável:</p><a class="btn ghost" href="https://www.bcb.gov.br/controleinflacao/taxaselic" target="_blank" rel="noopener" style="width:100%;display:block;text-align:center;text-decoration:none">🏦 Banco Central: Taxa Selic</a>
+  <p class="small" style="margin:8px 0 6px">Na Biblioteca do Poupa:</p><div class="agr"><button class="btn ghost" data-sl="L_selic">📊 Taxa Selic</button><button class="btn ghost" data-sl="L_copom">👥 Copom</button></div></div>
+  <div class="card"><b>2️⃣ Converse em casa</b><label class="schk"><input type="checkbox" id="sconv" ${D.conv?'checked':''} ${ent?'disabled':''}> Conversei sobre a taxa Selic com meus pais ou responsáveis.</label></div>
+  <div class="card"><b>3️⃣ Escreva o seu texto</b><p class="small" style="margin:6px 0 4px">Roteiro para ajudar:</p><ul class="small" style="margin:0 0 8px;padding-left:18px"><li>O que é a taxa Selic?</li><li>Quem define a Selic e de quanto em quanto tempo?</li><li>Por que o Banco Central sobe ou baixa a Selic?</li><li>Quais são os impactos na economia, como no crédito, no consumo e na inflação?</li><li>E na vida das famílias, como nos juros do cartão, nos financiamentos e nos investimentos?</li><li>O que a sua família pensa sobre o assunto?</li></ul>
+  <div class="card awarn" style="margin:0 0 8px"><span class="small">✍️ Escreva com as suas palavras. Neste campo, não é possível colar textos copiados.</span></div>
+  <textarea id="stxt" class="stxt" rows="12" ${ent?'readonly':''} placeholder="Comece a escrever aqui..." autocomplete="off" spellcheck="true">${esc(D.txt||'')}</textarea>
+  <div class="scont" id="scont"></div></div>
+  ${ent?`<div class="card osal pos"><b>✅ Texto entregue em ${fdate(D.ent)}</b><br><span class="small">Seu professor poderá ler o texto no painel.</span></div>`:'<button class="btn" id="sent" style="width:100%;margin-top:12px">📤 Entregar meu texto</button><button class="btn ghost" id="ssave" style="width:100%;margin-top:8px">💾 Salvar rascunho</button>'}`;
+  SL_LEN=(D.txt||'').length;selCont()}
+function selCont(){const t=$('#stxt').value,p=selPal(t),l=Math.floor(p/12);$('#scont').innerHTML=`<span><b>${p}</b> palavras</span><span>≈ <b>${l}</b> linha${l===1?'':'s'}</span><span class="${p>=SEL_MIN?'rpos':'mut'}">${p>=SEL_MIN?'✅ mínimo atingido':'mínimo: '+SEL_MIN+' palavras (≈ 10 linhas)'}</span>`}
+function selGuardar(){const a=me();SLD.txt=$('#stxt').value.slice(0,6000);SLD.conv=$('#sconv').checked;a.selic=Object.assign({},SLD,{d:today()});save()}
+function selColou(){SLD.cola=(SLD.cola||0)+1;toast('✍️ Neste campo, escreva com as suas palavras. Não é possível colar.')}
+function selEntregar(){selGuardar();const D=SLD,a=me(),p=selPal(D.txt),falta=[];if(!D.conv)falta.push('Marcar que conversou com seus pais ou responsáveis');if(p<SEL_MIN)falta.push('Escrever pelo menos '+SEL_MIN+' palavras (faltam '+(SEL_MIN-p)+')');
+  if(falta.length)return modal(`<div class="big">📝</div><h2>Ainda falta</h2><ul style="text-align:left">${falta.map(x=>`<li>${x}</li>`).join('')}</ul><p class="small mut">O rascunho foi salvo.</p>`,[['OK',()=>{}]]);
+  modal(`<div class="big">📤</div><h2>Entregar o texto?</h2><p>Depois de entregue, o texto não poderá mais ser alterado.</p>`,[['Entregar',()=>{D.ent=today();a.selic=Object.assign({},D,{d:today()});medal(a,'selic');if(atvPt(a))gain(a,10);save();selTela();modal(`<div class="big">✅</div><h2>Texto entregue!</h2>${atvPt(a)?'<p><b>+10 pontos</b></p>':''}`,[['OK',()=>{}]])}],['Revisar antes',()=>{}]])}
+function selLigar(){const b=$('#ativbody');
+  b.addEventListener('paste',e=>{if(ATV_K==='selic'&&e.target.id==='stxt'){e.preventDefault();selColou()}});
+  b.addEventListener('drop',e=>{if(ATV_K==='selic'&&e.target.id==='stxt'){e.preventDefault();selColou()}});
+  b.addEventListener('beforeinput',e=>{if(ATV_K==='selic'&&e.target.id==='stxt'&&/insertFromPaste|insertFromDrop|insertFromYank/.test(e.inputType||'')){e.preventDefault();selColou()}});
+  b.addEventListener('input',e=>{if(ATV_K!=='selic'||e.target.id!=='stxt')return;const el=e.target,v=el.value;
+    if(v.length-SL_LEN>SEL_SALTO&&!/Composition/.test(e.inputType||'')){const pos=el.selectionStart-(v.length-SL_LEN);el.value=SLD.txt||'';try{el.setSelectionRange(Math.max(0,pos),Math.max(0,pos))}catch(x){}selColou();SL_LEN=el.value.length;return}
+    SLD.txt=v;SL_LEN=v.length;const n=Date.now();if(SL_ULT&&n-SL_ULT<60000)SLD.tempo=(SLD.tempo||0)+(n-SL_ULT)/1000;SL_ULT=n;SLD.tec=(SLD.tec||0)+1;selCont();
+    clearTimeout(SL_T);SL_T=setTimeout(selGuardar,2000)},true)}
+selLigar();
+function selVer(i){const x=ATV_LST[i];if(!x)return;const s=x.selic||{},al=selAlerta(s),p=selPal(s.txt);
+  modal(`<h2 style="margin-bottom:2px">📈 Taxa Selic</h2><p class="small mut" style="margin:0 0 8px">${avT(x.av)} ${esc(x.nick)} · ${s.ent?'entregue em '+fdate(s.ent):'rascunho salvo em '+fdate(s.d)}</p>
+  <div class="stxv">${esc(s.txt||'').replace(/\n/g,'<br>')||'<span class="mut">Sem texto.</span>'}</div>
+  <table class="stab" style="margin-top:8px"><tbody><tr><td>Palavras</td><td><b>${p}</b> (≈ ${Math.floor(p/12)} linhas)</td></tr><tr><td>Tempo de escrita</td><td><b>${selTempo(s.tempo)}</b></td></tr><tr><td>Ritmo</td><td>${nBR(selRitmo(s),0)} palavras/min</td></tr><tr><td>Conversou com a família</td><td>${s.conv?'✅ Sim':'⬜ Não'}</td></tr><tr><td>Tentativas de colar</td><td>${s.cola||0}</td></tr></tbody></table>
+  ${al.length?`<div class="card rwarn" style="margin:8px 0 0;padding:8px 10px;text-align:left"><b class="small">⚠️ Vale conferir</b><ul class="small" style="margin:4px 0 0;padding-left:18px">${al.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
+  <p class="small mut" style="margin:8px 0 0;text-align:left">O tempo conta só os momentos de digitação. Um ritmo acima de 40 palavras por minuto é raro ao digitar no celular.</p>`,[['Fechar',()=>{}]]);const mb=document.querySelector('#modal .mbox');if(mb){mb.querySelector('button')?.focus({preventScroll:true});mb.scrollTop=0}}
+let ATV_LST=[];
+function atvPainel(){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>x.nick.localeCompare(y.nick,'pt'));ATV_LST=L;
+  const st=(o,ok)=>!o?'—':o.ok||o.ent?'✅':'✏️';
+  return`<label for="rt">Turma</label><select id="rt">${ts.map(t=>`<option ${t===RT?'selected':''}>${esc(t)}</option>`).join('')}</select>
+  <div class="card"><b>📝 Atividades da turma</b><p class="small mut" style="margin:4px 0 6px">✅ concluída · ✏️ em andamento · — não iniciada</p>
+  ${L.length?`<table class="stab"><thead><tr><th>Aluno</th><th>⚡ Luz</th><th>🏠 Orçam.</th><th>📈 Selic</th></tr></thead><tbody>${L.map((x,i)=>{const s=x.selic,al=s?selAlerta(s):[];return`<tr><td>${avT(x.av)} ${esc(x.nick)}</td><td>${st(x.luz)}${x.luz&&x.luz.ok?`<br><span class="small">${brlR(x.luz.rs||0)}</span>`:''}</td><td>${st(x.orc)}</td><td>${s&&(s.txt||'').trim()?`<button class="btn ghost" data-a="vsel" data-i="${i}" style="padding:4px 8px;min-height:36px">${s.ent?'✅':'✏️'} Ler${al.length?' ⚠️':''}</button>`:'—'}</td></tr>`}).join('')}</tbody></table>`:'<p class="mut">Nenhum aluno nesta turma.</p>'}
+  <p class="small mut" style="margin:6px 0 0">⚠️ indica texto escrito rápido demais ou com tentativas de colar.</p></div>`}
+
+$('#ativbody').addEventListener('input',e=>{if(ATV_K==='selic')return;if(ATV_K==='luz')luzUpd();else if(ORT==='orc')orcUpd();else if(ORT==='prev')orcPrevUpd()});
 $('#ativbody').addEventListener('change',e=>{if(ATV_K==='orc'&&ORT==='orc'&&e.target.matches('select'))orcUpd()});
 $('#ativbody').addEventListener('click',e=>{const t=e.target;
+  if(ATV_K==='selic'){const l=t.closest('[data-sl]');if(l){selGuardar();PG=null;return ler(l.dataset.sl,0)}if(t.closest('#sent'))return selEntregar();if(t.closest('#ssave')){selGuardar();return toast('💾 Rascunho salvo')}if(t.id==='sconv')selGuardar();return}
   if(ATV_K==='luz'){if(t.closest('#lxadd')){luzLer();LZD.x.push({n:'',p:0,t:0});luzTela();return}const r=t.closest('[data-xr]');if(r){luzLer();LZD.x.splice(+r.dataset.xr,1);luzTela();return}if(t.closest('#lfsm'))return luzSaiba();if(t.closest('#lsave'))return luzSalvar();return}
   const ot=t.closest('[data-ot]');if(ot){if(ORT==='orc')orcLer();if(ORT==='prev')orcPrevLer();ORT=ot.dataset.ot;orcTela();window.scrollTo(0,0);return}
   if(t.closest('#oxadd')){orcLer();ORD.x=ORD.x||[];ORD.x.push({n:'',t:'V',v:0});const y=window.scrollY;orcTela();window.scrollTo(0,y);return}
@@ -1493,7 +1547,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   ${U.tipo!=='adm'?'<button class="btn ghost" id="relb" style="width:100%;margin-top:12px">🚩 Relatar um problema</button>':''}
   <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.<br><a href="privacidade.html" style="color:var(--g)">Política de privacidade</a></p>`;
   show('home')}
-$('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();if(e.target.closest('#rodb'))return rodadas();if(e.target.closest('#cartb'))return carteira();if(e.target.closest('#luzb'))return atvAbrir('luz');if(e.target.closest('#orcb'))return atvAbrir('orc');if(e.target.closest('#perfb'))return me().glo?perfil():modal(`<div class="big">📖</div><h2>Comece pelo glossário</h2><p>Antes de traçar o seu perfil de investidor, passe pelo <b>Glossário do investidor</b>. Ele explica os termos que aparecem no teste e nos jogos.</p>`,[['📖 Abrir o glossário',()=>glossario(0,false)],['Agora não',()=>{}]]);if(e.target.closest('#glob'))return glossario(0,false);const cb=e.target.closest('[data-carta]');if(cb)return cartaResp(cb.dataset.carta);if(e.target.closest('#metab'))return meta();if(e.target.closest('#certb'))return certs();if(e.target.closest('#casab'))return casaFeita();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
+$('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();if(e.target.closest('#rodb'))return rodadas();if(e.target.closest('#cartb'))return carteira();if(e.target.closest('#luzb'))return atvAbrir('luz');if(e.target.closest('#orcb'))return atvAbrir('orc');if(e.target.closest('#selb'))return selAbrir();if(e.target.closest('#perfb'))return me().glo?perfil():modal(`<div class="big">📖</div><h2>Comece pelo glossário</h2><p>Antes de traçar o seu perfil de investidor, passe pelo <b>Glossário do investidor</b>. Ele explica os termos que aparecem no teste e nos jogos.</p>`,[['📖 Abrir o glossário',()=>glossario(0,false)],['Agora não',()=>{}]]);if(e.target.closest('#glob'))return glossario(0,false);const cb=e.target.closest('[data-carta]');if(cb)return cartaResp(cb.dataset.carta);if(e.target.closest('#metab'))return meta();if(e.target.closest('#certb'))return certs();if(e.target.closest('#casab'))return casaFeita();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
   if(!x.ok)return toast('🚧 Esse módulo chega nas próximas etapas!');
   const s=modS(me(),x.id),a=me();const abre=()=>modulo(x,s);
   if(!(a.apr&&a.apr[x.id]))return aula(x.id,abre);abre()});
@@ -2399,7 +2453,7 @@ function guiaTab(){return`<div class="card"><b>📘 Guia do professor</b><p clas
   <div class="card"><b>🎮 Módulos do jogo</b>${MODS.map((m,i)=>`<button class="li gbtn" data-guia="${m.id}"><span>${i+1}) ${m.ic} ${esc(m.nome)}</span><span>›</span></button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-guia]');if(b)guiaVer(b.dataset.guia)});
 
-function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professores']]:[]).concat([['turmas','Turmas'],['tarefas','Tarefas'],['rel','Relatórios'],['hab','Habilidades']].concat(adm?[['rls','Relatos'+(DB.relatos.length?' ('+DB.relatos.length+')':'')]]:[]),[['guia','📘 Guia']]);
+function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professores']]:[]).concat([['turmas','Turmas'],['tarefas','Tarefas'],['rel','Relatórios'],['ativ','📝 Atividades'],['hab','Habilidades']].concat(adm?[['rls','Relatos'+(DB.relatos.length?' ('+DB.relatos.length+')':'')]]:[]),[['guia','📘 Guia']]);
   if(!tabs.some(t=>t[0]===PT))PT=tabs[0][0];let h='';
   if(PT==='profs'){h=`<div class="card"><label for="np">Cadastrar professor</label><div class="row"><input id="np" maxlength="20" placeholder="Ex.: AnaP"><button class="btn" data-a="addp" style="flex:none">Cadastrar</button></div>
     <div style="margin-top:10px">${DB.profs.length?DB.profs.map((p,i)=>`<div class="li"><span>👩‍🏫 ${esc(p)}</span><button class="btn ghost" data-a="delp" data-i="${i}">Remover</button></div>`).join(''):'<p class="mut">Nenhum professor cadastrado.</p>'}</div></div>`}
@@ -2418,6 +2472,7 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
     <div class="card"><b>Tarefas criadas</b>${DB.tarefas.length?DB.tarefas.slice().reverse().map(t=>{const al=alunos().filter(x=>x.turma===t.turma),tot=al.length,fz=al.filter(x=>feito(t,x)).length;return`<div class="li"><span>${t.des?'🔥 Desafio · ':''}${esc(t.turma)} · ${modNome(t.mod)} · ${tkMeta(t)}<br><span class="small mut">até ${fdate(t.prazo)} · ${fz}/${tot} concluíram · por ${esc(t.autor)}</span></span>${adm||t.autor===U.nome?`<button class="btn ghost" data-a="delk" data-id="${t.id}">Excluir</button>`:''}</div>`}).join(''):'<p class="mut">Nenhuma tarefa ainda.</p>'}</div>`}
   if(PT==='hab'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];h=`<label for="rt">Turma</label><select id="rt">${ts.map(t=>`<option ${t===RT?'selected':''}>${esc(t)}</option>`).join('')}</select>${habHTML(RT)}`}
   if(PT==='guia'){h=guiaTab()}
+  if(PT==='ativ'){h=atvPainel()}
   if(PT==='rls'){h=`<div class="card"><b>🚩 Relatos de alunos e professores</b>${DB.relatos.length?DB.relatos.slice().reverse().map(r=>`<div class="li"><span><b>${esc(r.tipo)}</b> · ${esc(r.nick)} (${esc(r.turma)}) · ${fdate(r.data)}<br>${esc(r.txt)}</span><button class="btn ghost" data-a="delr" data-id="${r.id}">Resolvido</button></div>`).join(''):'<p class="mut">Nenhum relato. 🎉</p>'}</div>`}
   if(PT==='rel'){const ts=turmaList();if(!ts.includes(RT))RT=ts[0];const L=alunos().filter(x=>x.turma===RT).sort((x,y)=>y.total-x.total);
     const tk=DB.tarefas.filter(t=>t.turma===RT);
@@ -2434,6 +2489,7 @@ function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professore
 $('#painelbody').addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t){PT=t.dataset.p;return painel()}
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='csv')return csvTurma();
+  if(a==='vsel')return selVer(+b.dataset.i);
   if(a==='csvf')return csvFinal();
   if(a==='addp'){const n=$('#np').value.trim();if(!/^[A-Za-zÀ-ÿ]{2,20}$/.test(n))return toast('Use só letras, sem espaço.');
     if(n.toUpperCase()==='SONI'||DB.profs.some(p=>p.toUpperCase()===n.toUpperCase()))return toast('Esse nome já existe.');DB.profs.push(n);save();toast('Professor cadastrado');painel()}
