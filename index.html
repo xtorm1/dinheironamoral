@@ -49,6 +49,7 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .jmod{border:3px solid #f2c94c}.jmod.lock{border-color:#c9d6cf}.mod.jmod .jst{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35}
 .jbreve{margin-top:10px;text-align:center;font-size:14px;font-weight:700;color:var(--mut);border:2px dashed #d9b64a;border-radius:14px;padding:8px}
 .jreq{margin:6px 0}
+.rwarn{background:#fff1f2;border-left:6px solid #e11d48}
 .rev{background:#fff4e5;border-left:6px solid #f59e0b}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ropt{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
@@ -425,7 +426,7 @@ MEDALS.push(['compra1','🛍️','Primeira Compra','Comprou na lojinha'],['colec
 MEDALS.push(['camp1','🥇','Campeão do Ciclo','1º lugar geral num ciclo'],['camp2','🥈','Vice do Ciclo','2º lugar geral num ciclo'],['camp3','🥉','Pódio do Ciclo','3º lugar geral num ciclo'],['desafio','🔥','Desafio Cumprido','Cumpriu um Desafio da semana']);
 MEDALS.push(['leitor','📚','Leitor da Biblioteca','Concluiu a primeira leitura'],['bibli','🎓','Biblioteca Completa','Leu todas as leituras da Biblioteca']);
 MEDALS.push(['final','🏆','Desafio Final','Fez o Desafio Final da Biblioteca'],['final40','🧠','Mestre da Biblioteca','Acertou 88% ou mais no Desafio Final']);
-MEDALS.push(['rodadas','🎲','Investidor de Rodadas','Concluiu as Rodadas do Investidor'],['diversif','🧺','Ovos em Várias Cestas','Diversificou nas Rodadas, sem apostar'],['perfil','🧭','Conheço Meu Perfil','Fez o teste de perfil de investidor'],['carta5','🃏','Leitor de Cenários','Acertou 5 Cartas do dia']);
+MEDALS.push(['rodadas','🎲','Investidor de Rodadas','Concluiu as Rodadas do Investidor'],['diversif','🧺','Ovos em Várias Cestas','Diversificou nas Rodadas, sem apostas nem criptomoedas'],['perfil','🧭','Conheço Meu Perfil','Fez o teste de perfil de investidor'],['carta5','🃏','Leitor de Cenários','Acertou 5 Cartas do dia']);
 MEDALS.push(['plan','🎯','Planejador','Salvou um plano em Minha meta'],['cert','📃','Certificado na Mão','Conquistou um certificado'],['familia','🏠','Missão em Família','Fez uma Missão para casa'],['familia5','👨‍👩‍👧','Família na Moral','Fez 5 Missões para casa']);
 MEDALS.push(['todos','👑','Magnata Completo','Conquistou os 15 módulos']);
 const PAT=[[0,'Moedinha'],[500,'Poupador'],[2000,'Esperto'],[5000,'Investidor'],[10000,'Magnata na Moral']];
@@ -925,7 +926,7 @@ const ROPT={
  rf:{ic:'🏦',n:'Renda Fixa',d:'Rende pouco, mas sempre. Segue a Selic.'},
  fii:{ic:'🏢',n:'Fundos Imobiliários',d:'Pagam "aluguel" todo mês; a cota oscila um pouco.'},
  acoes:{ic:'📊',n:'Ações',d:'Podem subir ou cair bastante.'},
- cripto:{ic:'🪙',n:'Criptomoedas',d:'Sobem e despencam muito. Risco altíssimo.'},
+ cripto:{ic:'🪙',n:'Criptomoedas',d:'Risco altíssimo: costumam perder valor e há muitos golpes.'},
  apostas:{ic:'🎰',n:'Apostas',d:'Não é investimento: a casa sempre vence.'},
  parado:{ic:'💤',n:'Dinheiro parado',d:'Não rende nada e perde para a inflação.'}};
 const RORD=['rf','fii','acoes','cripto','apostas','parado'];
@@ -934,7 +935,7 @@ const REV=[
  {id:'selic_dn',ic:'📉',t:'A Selic caiu!',x:'O Copom reduziu os juros. A renda fixa passa a render menos a partir de agora. As ações costumam se animar nesta rodada.',rf:-0.3,fx:{acoes:6}},
  {id:'crise',ic:'🌪️',t:'Crise no mercado!',x:'Uma crise assustou os investidores. Nesta rodada, ações, fundos imobiliários e criptomoedas caem. A renda fixa continua rendendo.',fx:{acoes:-20,fii:-6,cripto:-35}},
  {id:'lucro',ic:'🚀',t:'Empresas com lucro recorde!',x:'As grandes empresas divulgaram bons resultados. Nesta rodada, as ações sobem.',fx:{acoes:12}},
- {id:'euforia',ic:'🤑',t:'Euforia das criptomoedas!',x:'Todo mundo quer comprar criptomoedas. Nesta rodada, elas sobem muito. Cuidado: a euforia costuma acabar.',fx:{cripto:50}},
+ {id:'euforia',ic:'🤑',t:'Euforia das criptomoedas!',x:'Todo mundo fala em criptomoedas. Nesta rodada, elas sobem um pouco, mas euforia costuma terminar em tombo: na rodada seguinte, a "bolha" estoura.',fx:{cripto:20},bolha:1},
  {id:'moda',ic:'💨',t:'A moda das criptomoedas passou!',x:'Pouca gente quer comprar. Nesta rodada, as criptomoedas despencam.',fx:{cripto:-55}},
  {id:'vazio',ic:'🏚️',t:'Imóveis vazios!',x:'Vários inquilinos saíram dos prédios dos fundos. Nesta rodada, os fundos imobiliários rendem menos e a cota cai.',fx:{fii:-5}},
  {id:'infl',ic:'🎈',t:'Inflação em alta!',x:'Os preços subiram mais que o normal. Nesta rodada, o dinheiro parado perde mais poder de compra.',infl:1.5},
@@ -950,9 +951,9 @@ function rodRet(k,ev){const f=ev&&ev.fx&&ev.fx[k]!=null?ev.fx[k]:null;
   if(k==='rf')return ROD.rf;if(k==='parado')return 0;
   if(k==='fii')return 0.6+(f!=null?f:pick([-3,-2,-1,0,1,2,3]));
   if(k==='acoes')return f!=null?f:pick([-12,-8,-4,-2,2,4,6,8,12,15]);
-  if(k==='cripto')return f!=null?f:pick([-45,-30,-15,-5,10,25,60]);
+  if(k==='cripto'){if(ROD.bolha)return -50;if(f!=null)return f;return Math.random()<0.08?-100:pick([-60,-45,-30,-20,-10,5,15])}
   if(k==='apostas'){const x=Math.random();return x<0.8?-100:x<0.95?50:150}return 0}
-const rodTxt=(k,p)=>k==='apostas'?(p<0?'A casa venceu: você perdeu tudo o que apostou.':'Desta vez você ganhou, mas na maioria das vezes a aposta perde tudo.'):k==='parado'?'Parado, o dinheiro não rendeu e ainda perdeu para a inflação.':k==='rf'?'A renda fixa rendeu o combinado, sem surpresas.':k==='fii'?'O fundo pagou o "aluguel" do mês, e a cota '+(p>=0.6?'subiu ou ficou estável.':'caiu.'):k==='acoes'?(p>=0?'As ações subiram nesta rodada.':'As ações caíram nesta rodada.'):(p>=0?'A criptomoeda subiu, mas pode despencar na próxima rodada.':'A criptomoeda caiu: o risco é altíssimo.');
+const rodTxt=(k,p)=>k==='apostas'?(p<0?'A casa venceu: você perdeu tudo o que apostou.':'Desta vez você ganhou, mas na maioria das vezes a aposta perde tudo.'):k==='parado'?'Parado, o dinheiro não rendeu e ainda perdeu para a inflação.':k==='rf'?'A renda fixa rendeu o combinado, sem surpresas.':k==='fii'?'O fundo pagou o "aluguel" do mês, e a cota '+(p>=0.6?'subiu ou ficou estável.':'caiu.'):k==='acoes'?(p>=0?'As ações subiram nesta rodada.':'As ações caíram nesta rodada.'):(p<=-100?'A corretora clandestina sumiu com o dinheiro: perda total, sem ninguém para devolver.':p<=-50&&ROD.bolhaV?'A bolha estourou: depois da euforia, o preço despencou.':p>0?'Subiu desta vez, mas cuidado: na maioria das rodadas, as criptomoedas perdem valor.':'A criptomoeda caiu: o risco é altíssimo.');
 const rodReq=a=>{const N=Object.keys(LEIT).length,n=Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length;return{N,n,bib:bibOk(a),perf:!!a.perfil,qf:!!a.qf}};
 const rodOk=a=>U.tipo!=='aluno'||(bibOk(a)&&!!a.perfil);
 function rodTrava(){const a=me(),q=rodReq(a);
@@ -981,6 +982,8 @@ function rodTela(){const b=$('#rodbody');
   b.innerHTML=rodTopo()+`${ev?`<div class="card rev"><b>${ev.ic} Evento: ${ev.t}</b><p class="small" style="margin:4px 0 0">${ev.x}</p></div>`:ROD.r%3===2?'<p class="small mut">📣 Na próxima rodada, vai acontecer um evento na economia.</p>':''}
   <p class="small" style="margin:8px 0">Escolha <b>até 2</b> opções para aplicar o seu dinheiro nesta rodada. Agora, a renda fixa rende <b>${nBR(ROD.rf,1)}%</b> por rodada.</p>
   <div class="rgrid">${RORD.map(k=>`<button class="ropt${sel.includes(k)?' on':''}" data-ro="${k}"><i>${ROPT[k].ic}</i><b>${ROPT[k].n}</b><span>${ROPT[k].d}</span></button>`).join('')}</div>
+  ${ROD.bolha?'<div class="card rev"><b>💥 A bolha das criptomoedas vai estourar!</b><p class="small" style="margin:4px 0 0">Depois da euforia, quem tiver criptomoedas nesta rodada vai perder metade do valor.</p></div>':''}
+  ${sel.includes('cripto')?'<div class="card rwarn"><b>⚠️ Cuidado com as criptomoedas</b><p class="small" style="margin:4px 0 0">O preço oscila muito, a maioria delas perde valor com o tempo e existem muitas corretoras clandestinas e golpes. No jogo, como na vida real, a chance de perder é grande.</p></div>':''}
   ${sel.length===2?`<div class="card"><label for="rpct">Como dividir o dinheiro</label><input id="rpct" type="range" min="10" max="90" step="10" value="${RPCT}" style="width:100%"><div id="rdiv" class="small"></div></div>`:''}
   <button class="btn gold" id="rgo" style="width:100%;margin-top:10px" ${sel.length?'':'disabled'}>${sel.length?'Aplicar nesta rodada':'Escolha uma opção'}</button>
   <div class="row2" style="margin-top:8px"><button class="btn ghost" id="rsair">Voltar ao início</button><button class="btn ghost" id="rnovo">Recomeçar</button></div>
@@ -991,13 +994,14 @@ function rodAplicar(){if(!RSEL.length||ROD.fase!=='esc')return;const ev=rodEv(),
   const parts=RSEL.length===1?[[RSEL[0],antes]]:[[RSEL[0],antes*RPCT/100],[RSEL[1],antes-antes*RPCT/100]];
   const it=parts.map(([k,v])=>{const p=rodRet(k,ev),f=Math.max(0,v*(1+p/100));return{k,v,p,f}});
   ROD.s=Math.round(it.reduce((t,x)=>t+x.f,0)*100)/100;
-  it.forEach(x=>{if(!ROD.us.includes(x.k))ROD.us.push(x.k);if(x.k==='apostas'){ROD.ap+=x.v;ROD.apg+=x.f}});
+  it.forEach(x=>{if(!ROD.us.includes(x.k))ROD.us.push(x.k);if(x.k==='apostas'){ROD.ap+=x.v;ROD.apg+=x.f}if(x.k==='cripto'){ROD.cp=(ROD.cp||0)+x.v;ROD.cpg=(ROD.cpg||0)+x.f}});
+  ROD.bolhaV=ROD.bolha?1:0;ROD.bolha=ev&&ev.bolha?1:0;
   ROD.so.push(Math.round(ROD.so[ROD.so.length-1]*(1+ROD.rf/100)*100)/100);
   ROD.pi*=1+((ev&&ev.infl)||ROD_INFL)/100;ROD.pc.push(Math.round(ROD_INI/ROD.pi*100)/100);ROD.h.push(ROD.s);
   ROD.res={antes,it};ROD.fase='res';rodSave();rodTela();window.scrollTo(0,0)}
 function rodProx(){if(ROD.r>=ROD_N){ROD.fase='fim';rodPremio()}else{ROD.r++;ROD.fase='esc';ROD.res=null;rodEvento();RSEL=[];RPCT=50}rodSave();rodTela();window.scrollTo(0,0)}
 function rodPremio(){const a=me();if(ROD.pago)return;ROD.pago=1;a.rod=a.rod||{n:0,best:0};a.rod.n=(a.rod.n||0)+1;a.rod.best=Math.max(a.rod.best||0,Math.round(ROD.s));
-  medal(a,'rodadas');if(ROD.us.filter(k=>k!=='parado'&&k!=='apostas').length>=3&&!ROD.us.includes('apostas'))medal(a,'diversif');
+  medal(a,'rodadas');if(['rf','fii','acoes'].every(k=>ROD.us.includes(k))&&!ROD.us.includes('apostas')&&!ROD.us.includes('cripto'))medal(a,'diversif');
   if(a.rodd!==today()){a.rodd=today();gain(a,15);toast('🎲 Rodadas concluídas! +15')}save()}
 function rodGraf(){const W=320,H=150,P=34,S=[ROD.h,ROD.so,ROD.pc],all=S.flat(),mx=Math.max(...all,ROD_INI),mn=Math.min(...all,ROD_INI);
   const x=i=>P+(W-P-6)*i/ROD_N,y=v=>8+(H-26)*(1-(v-mn)/((mx-mn)||1));
@@ -1007,12 +1011,12 @@ function rodGraf(){const W=320,H=150,P=34,S=[ROD.h,ROD.so,ROD.pc],all=S.flat(),m
    <text x="0" y="${y(mx)+4}" font-size="9" fill="#556">${k(mx)}</text><text x="0" y="${y(mn)}" font-size="9" fill="#556">${k(mn)}</text>
    ${L(ROD.pc,'#9aa5b1',1)}${L(ROD.so,'#1e66f5')}${L(ROD.h,'#0b6e4f')}<text x="${P}" y="${H-2}" font-size="9" fill="#556">início</text><text x="${W-52}" y="${H-2}" font-size="9" fill="#556">rodada 10</text></svg>
    <div class="rleg small"><span><i style="background:#0b6e4f"></i>Sua carteira</span><span><i style="background:#1e66f5"></i>Só renda fixa</span><span><i style="background:#9aa5b1"></i>Dinheiro parado*</span></div>`}
-function rodFim(){const s=ROD.s,so=ROD.so[ROD.so.length-1],pc=ROD.pc[ROD.pc.length-1],g=(s/ROD_INI-1)*100,lic=[],div=ROD.us.filter(k=>k!=='parado'&&k!=='apostas').length>=3;
-  if(ROD.ap>0)lic.push(`🎰 Você colocou <b>${brlR(ROD.ap)}</b> nas apostas e recebeu de volta <b>${brlR(ROD.apg)}</b>. ${ROD.apg<ROD.ap?'A casa venceu, como quase sempre acontece.':'Desta vez deu sorte, mas a chance de perder era muito maior.'}`);
+function rodFim(){const s=ROD.s,so=ROD.so[ROD.so.length-1],pc=ROD.pc[ROD.pc.length-1],g=(s/ROD_INI-1)*100,lic=[],div=['rf','fii','acoes'].every(k=>ROD.us.includes(k));
+  if(ROD.ap>0){const d=ROD.apg-ROD.ap;lic.push(`🎰 Somando as rodadas em que você apostou, o resultado foi ${d<0?'uma perda de <b>'+brlR(-d)+'</b>. A casa venceu, como quase sempre acontece.':'um ganho de <b>'+brlR(d)+'</b>. Desta vez deu sorte, mas a chance de perder era muito maior.'}`)}
   if(ROD.us.includes('parado'))lic.push('💤 O dinheiro parado não rende e perde valor com a inflação.');
-  if(ROD.us.includes('cripto'))lic.push('🪙 As criptomoedas podem subir muito em uma rodada e despencar na seguinte.');
+  if(ROD.cp>0){const d=ROD.cpg-ROD.cp;lic.push(`🪙 Somando as rodadas com criptomoedas, o resultado foi ${d<0?'uma perda de <b>'+brlR(-d)+'</b>. O risco pesou: criptomoedas costumam perder valor, e golpes são comuns.':'um ganho de <b>'+brlR(d)+'</b>. Desta vez deu certo, mas o risco de perder era muito maior que a chance de ganhar.'}`)}
   lic.push(s>=so?'🏆 Você terminou com mais dinheiro do que teria só na renda fixa. Lembre-se: na vida real, quem corre mais risco também pode perder mais.':'🏦 Só na renda fixa, você teria terminado com mais dinheiro. Investimentos arriscados nem sempre compensam.');
-  lic.push(div?'🧺 Você diversificou: usou três ou mais tipos de investimento.':'🧺 Diversificar, ou seja, dividir o dinheiro entre tipos diferentes de investimento, ajuda a reduzir o risco.');
+  lic.push(div?'🧺 Você diversificou: usou renda fixa, fundos imobiliários e ações.':'🧺 Diversificar, ou seja, dividir o dinheiro entre tipos diferentes de investimento, ajuda a reduzir o risco.');
   $('#rodbody').innerHTML=rodTopo()+`<div class="card"><b>🏁 Resultado final</b>${rodGraf()}
    <table class="stab" style="margin-top:6px"><tbody><tr><td>Sua carteira</td><td><b>${brlR(s)}</b> <span class="${g>=0?'rpos':'rneg'}">(${g>=0?'+':''}${nBR(g,1)}%)</span></td></tr><tr><td>Só na renda fixa</td><td>${brlR(so)}</td></tr><tr><td>Dinheiro parado*</td><td>${brlR(pc)}</td></tr></tbody></table>
    <p class="small mut" style="margin:4px 0 0">* Quanto os R$ 10.000 parados valeriam em poder de compra, depois da inflação.</p></div>
