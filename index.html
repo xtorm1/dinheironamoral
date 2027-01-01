@@ -51,6 +51,16 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .jreq{margin:6px 0}
 .rwarn{background:#fff1f2;border-left:6px solid #e11d48}
 .gtx{text-align:left;line-height:1.45;margin:0}.gap{text-align:left;background:#f0f9f4;border-radius:12px;padding:8px 12px;margin-top:10px}.gap ul{margin:4px 0 0;padding-left:20px}.gap li{margin:4px 0;line-height:1.35}
+.ctabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding-bottom:2px}.ctabs button{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--ink)}.ctabs button.on{background:var(--g);border-color:var(--g);color:#fff}
+.cnivs{display:flex;flex-wrap:wrap;gap:6px}.cnivs span{background:#fff;border-radius:999px;padding:4px 10px;font-size:13px;box-shadow:0 1px 0 var(--line)}
+.cst{border-left:6px solid #94a3b8}.cst.on{border-left-color:#16a34a;background:#ecfdf3}.cst.off{border-left-color:#f59e0b;background:#fff7e6}
+.cres{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cres div{display:flex;flex-direction:column}.cres b{font-size:18px}
+.ctab td,.ctab th{font-size:13px;padding:5px 3px}.ctab td:nth-child(n+2){white-space:nowrap}
+.cbar{position:sticky;top:0;z-index:5}.cbt{display:flex;justify-content:space-between;gap:8px;font-size:15px}.cdist{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#e6ecf2;margin-top:8px}.cdist i{display:block;height:100%}
+.creg{margin:3px 0}.csec{font-size:17px;margin:16px 0 6px}
+.clin{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;background:#fff;border-radius:14px;padding:8px 10px;margin:6px 0;box-shadow:0 1px 0 var(--line)}.clin.on{box-shadow:0 0 0 2px var(--g) inset}
+.cli{display:flex;flex-direction:column;min-width:0}.cli b{font-size:15px}.cqt{display:flex;align-items:center;gap:4px}.cqt button{width:34px;height:34px;border-radius:10px;border:2px solid var(--g);background:#fff;color:var(--g);font-weight:800;font-size:18px;padding:0}.cqt input{width:72px;text-align:center;padding:6px 4px;font-size:15px;margin:0}
+.cvl{grid-column:2;text-align:right;color:var(--mut)}.cconf{position:sticky;bottom:70px;margin-top:10px}.ceu td{background:#ecfdf3;font-weight:700}.cext .small div{margin:2px 0}.creg2{margin:4px 0 0;padding-left:18px}.creg2 li{margin:4px 0}
 .rev{background:#fff4e5;border-left:6px solid #f59e0b}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ropt{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
@@ -339,6 +349,7 @@ th{font-size:13px;color:var(--mut)}
 <section id="loja" hidden><div class="scr" id="lojabody"></div></section>
 <section id="painel" hidden><div class="scr" id="painelbody"></div></section>
 <section id="rod" hidden><div class="scr" id="rodbody"></div></section>
+<section id="cart" hidden><div class="scr" id="cartbody"></div></section>
 
 <!-- NAV / MODAL / TOAST -->
 <style>
@@ -427,6 +438,7 @@ MEDALS.push(['compra1','🛍️','Primeira Compra','Comprou na lojinha'],['colec
 MEDALS.push(['camp1','🥇','Campeão do Ciclo','1º lugar geral num ciclo'],['camp2','🥈','Vice do Ciclo','2º lugar geral num ciclo'],['camp3','🥉','Pódio do Ciclo','3º lugar geral num ciclo'],['desafio','🔥','Desafio Cumprido','Cumpriu um Desafio da semana']);
 MEDALS.push(['leitor','📚','Leitor da Biblioteca','Concluiu a primeira leitura'],['bibli','🎓','Biblioteca Completa','Leu todas as leituras da Biblioteca']);
 MEDALS.push(['final','🏆','Desafio Final','Fez o Desafio Final da Biblioteca'],['final40','🧠','Mestre da Biblioteca','Acertou 88% ou mais no Desafio Final']);
+MEDALS.push(['cart1','💼','Primeira Carteira','Confirmou a primeira Carteira na Moral']);
 MEDALS.push(['rodadas','🎲','Investidor de Rodadas','Concluiu as Rodadas do Investidor'],['diversif','🧺','Ovos em Várias Cestas','Diversificou nas Rodadas, sem apostas nem criptomoedas'],['perfil','🧭','Conheço Meu Perfil','Fez o teste de perfil de investidor'],['carta5','🃏','Leitor de Cenários','Acertou 5 Cartas do dia']);
 MEDALS.push(['plan','🎯','Planejador','Salvou um plano em Minha meta'],['cert','📃','Certificado na Mão','Conquistou um certificado'],['familia','🏠','Missão em Família','Fez uma Missão para casa'],['familia5','👨‍👩‍👧','Família na Moral','Fez 5 Missões para casa']);
 MEDALS.push(['todos','👑','Magnata Completo','Conquistou os 15 módulos']);
@@ -874,7 +886,7 @@ const tipHTML=()=>`<div class="poupa" style="text-align:left;margin-top:10px"><s
 
 /* ===== telas ===== */
 let CUR='login';
-function show(id){CUR=id;for(const s of ['login','home','game','rank','medals','loja','leit','painel','rod'])$('#'+s).hidden=s!==id;
+function show(id){CUR=id;for(const s of ['login','home','game','rank','medals','loja','leit','painel','rod','cart'])$('#'+s).hidden=s!==id;
   const nv=$('#nav');nv.hidden=id==='login'||id==='game';if(!nv.hidden)renderNav();window.scrollTo(0,0)}
 function renderNav(){const it=[['home','🏠','Início'],['rank','🏆','Ranking'],['medals','🏅','Medalhas'],['loja','🛍️','Loja']];if(U.tipo!=='aluno')it.push(['painel','🧑‍🏫','Painel']);it.push(['sair','🚪','Sair']);
   $('#nav').innerHTML=it.map(x=>`<button data-go="${x[0]}" class="${CUR===x[0]?'on':''}"><i>${x[1]}</i>${x[2]}</button>`).join('')}
@@ -967,6 +979,7 @@ function jogosHTML(a){const q=rodReq(a),ok=rodOk(a),staff=U.tipo!=='aluno';
   <div class="mods">
   <button class="mod jmod" id="perfb"><span class="mh"><span class="ic">🧭</span><span class="n">INTRODUÇÃO</span></span><b>Meu perfil de investidor</b><span>Descubra quanto risco combina com você.</span><span class="tr jst">${a.perfil?'✅ '+PERFIS[a.perfil.p].ic+' '+PERFIS[a.perfil.p].n:'▶️ Fazer o teste'}</span></button>
   <button class="mod jmod ${ok?'':'lock'}" id="rodb"><span class="mh"><span class="ic">🎲</span><span class="n">JOGO 1${ok?'':' · 🔒'}</span></span><b>Rodadas do Investidor</b><span>Invista R$ 10.000 fictícios em 10 rodadas.</span><span class="tr jst">${ok?(staff&&!(q.bib&&q.perf)?'🔓 Acesso '+(U.tipo==='adm'?'do ADM':'do professor'):rodHome(a)):`${q.bib?'✅':'⬜'} Biblioteca<br>${q.perf?'✅':'⬜'} Meu perfil`}</span></button>
+ ${(()=>{const co=cartOk(a),n=cartDiasOk(a);return`<button class="mod jmod ${co?'':'lock'}" id="cartb"><span class="mh"><span class="ic">💼</span><span class="n">JOGO 2${co?'':' · 🔒'}</span></span><b>Carteira na Moral</b><span>Invista com preços reais, no fim de semana.</span><span class="tr jst">${co?(staff&&n<CART_DIAS?'🔓 Acesso '+(U.tipo==='adm'?'do ADM':'do professor'):'▶️ Abrir a carteira'):'🎲 Rodadas em '+Math.min(n,CART_DIAS)+' de '+CART_DIAS+' dias'}</span></button>`})()}
   </div><button class="btn ghost" id="glob" style="width:100%;margin-top:10px">📖 Glossário do investidor</button><div class="jbreve">🚧 Novos jogos em breve</div></div>`}
 function rodadas(){if(!rodOk(me()))return rodTrava();rodLoad();if(!ROD)rodNovo();RSEL=[];RPCT=50;rodTela();show('rod')}
 function rodTopo(){const a=me();return`<h2 class="sec" style="margin-top:4px">🎲 Rodadas do Investidor</h2>
@@ -1001,7 +1014,7 @@ function rodAplicar(){if(!RSEL.length||ROD.fase!=='esc')return;const ev=rodEv(),
   ROD.pi*=1+((ev&&ev.infl)||ROD_INFL)/100;ROD.pc.push(Math.round(ROD_INI/ROD.pi*100)/100);ROD.h.push(ROD.s);
   ROD.res={antes,it};ROD.fase='res';rodSave();rodTela();window.scrollTo(0,0)}
 function rodProx(){if(ROD.r>=ROD_N){ROD.fase='fim';rodPremio()}else{ROD.r++;ROD.fase='esc';ROD.res=null;rodEvento();RSEL=[];RPCT=50}rodSave();rodTela();window.scrollTo(0,0)}
-function rodPremio(){const a=me();if(ROD.pago)return;ROD.pago=1;a.rod=a.rod||{n:0,best:0};a.rod.n=(a.rod.n||0)+1;a.rod.best=Math.max(a.rod.best||0,Math.round(ROD.s));
+function rodPremio(){const a=me();if(ROD.pago)return;ROD.pago=1;a.rodDias=a.rodDias||[];if(!a.rodDias.includes(today()))a.rodDias.push(today());a.rod=a.rod||{n:0,best:0};a.rod.n=(a.rod.n||0)+1;a.rod.best=Math.max(a.rod.best||0,Math.round(ROD.s));
   medal(a,'rodadas');if(['rf','fii','acoes'].every(k=>ROD.us.includes(k))&&!ROD.us.includes('apostas')&&!ROD.us.includes('cripto'))medal(a,'diversif');
   if(a.rodd!==today()){a.rodd=today();gain(a,15);toast('🎲 Rodadas concluídas! +15')}save()}
 function rodGraf(){const W=320,H=150,P=34,S=[ROD.h,ROD.so,ROD.pc],all=S.flat(),mx=Math.max(...all,ROD_INI),mn=Math.min(...all,ROD_INI);
@@ -1072,9 +1085,10 @@ function glossario(i,teste){i=Math.max(0,Math.min(GLOS.length-1,i||0));const g=G
   <div class="big" style="font-size:48px">${g[0]}</div><h2 style="margin:0 0 6px">${g[1]}</h2><p class="gtx">${g[2]}</p>
   <div class="gap"><b>O que você aprende</b><ul>${g[3].map(t=>`<li>${t}</li>`).join('')}</ul></div>${g[4]?`<p class="small mut" style="text-align:left;margin:6px 0 0">📚 ${g[4]}</p>`:''}`,btns);const mb=document.querySelector('#modal .mbox');if(mb){mb.querySelector('button')?.focus({preventScroll:true});mb.scrollTop=0}}
 
-function perfilTeste(){perfil('teste')}
+const perfLock=a=>!!(a.perfil&&daysSince(a.perfil.d)<30);
+function perfilTeste(){if(perfLock(me())){toast('O teste de perfil só pode ser refeito 30 dias depois do último.');return perfil()}perfil('teste')}
 function perfil(modo){const a=me();
-  const intro=()=>modal(`<div class="big">🧭</div><h2>Qual é o seu perfil de investidor?</h2><p>O perfil de investidor mostra quanto risco você está disposto e preparado para correr. ${a.glo?'':'Primeiro, você vai conhecer os principais termos do mundo dos investimentos no <b>Glossário do investidor</b>. '}Depois, responderá a ${PQ.length} perguntas rápidas. Não existe resposta certa ou errada.</p>${a.perfil?`<p class="small">Seu último resultado: <b>${PERFIS[a.perfil.p].ic} ${PERFIS[a.perfil.p].n}</b> (${fdate(a.perfil.d)}).</p>`:''}`,a.glo?[['Fazer o teste',()=>perg(0,0)],['📖 Rever o glossário',()=>glossario(0,true)],[a.perfil?'Ver meu resultado':'Agora não',()=>{if(a.perfil)res(a.perfil.p)}]]:[['📖 Começar pelo glossário',()=>glossario(0,true)],['Agora não',()=>{}]]);
+  const intro=()=>modal(`<div class="big">🧭</div><h2>Qual é o seu perfil de investidor?</h2><p>O perfil de investidor mostra quanto risco você está disposto e preparado para correr. ${a.glo?'':'Primeiro, você vai conhecer os principais termos do mundo dos investimentos no <b>Glossário do investidor</b>. '}Depois, responderá a ${PQ.length} perguntas rápidas. Não existe resposta certa ou errada.</p>${a.perfil?`<p class="small">Seu último resultado: <b>${PERFIS[a.perfil.p].ic} ${PERFIS[a.perfil.p].n}</b> (${fdate(a.perfil.d)}).</p>`:''}`,a.glo?[[perfLock(a)?'🔒 Teste liberado em '+fdate(addD(a.perfil.d,30)):'Fazer o teste',()=>{if(perfLock(a))return toast('O teste de perfil só pode ser refeito 30 dias depois do último.');perg(0,0)}],['📖 Rever o glossário',()=>glossario(0,true)],[a.perfil?'Ver meu resultado':'Agora não',()=>{if(a.perfil)res(a.perfil.p)}]]:[['📖 Começar pelo glossário',()=>glossario(0,true)],['Agora não',()=>{}]]);
   const perg=(i,s)=>{if(i>=PQ.length)return fim(s);const q=PQ[i];
     modal(`<p class="small mut" style="margin:0 0 4px">Pergunta ${i+1} de ${PQ.length}</p><div class="pbar" style="margin:0 0 10px"><i style="width:${Math.round(i/PQ.length*100)}%"></i></div><h2 style="font-size:20px">${q[0]}</h2>`,q[1].map((t,j)=>[t,()=>perg(i+1,s+j+1)]).concat([['Cancelar',()=>{}]]));
     document.querySelectorAll('#modal .mbtns .btn').forEach((b,j)=>{if(j<3){b.classList.remove('gold');b.classList.add('ghost','popt')}})};
@@ -1116,6 +1130,152 @@ function cartaHTML(a){const c=cartaHoje(),f=a.carta&&a.carta.d===today()?a.carta
   ${f?`<div class="cfb ${f.r?'ok':'no'}">${f.r?'✅ Você acertou!':'❌ Não foi dessa vez. Resposta: <b>'+esc(c[3])+'</b>'}<br><span class="small">${c[5]}</span></div>`:`<div class="copts">${ord.map(i=>`<button class="btn ghost" data-carta="${i}">${esc(ops[i])}</button>`).join('')}</div>`}</div>`}
 function cartaResp(i){const a=me();if(a.carta&&a.carta.d===today())return;const r=+i===0?1:0;a.carta={d:today(),r};if(r){a.cartaN=(a.cartaN||0)+1;gain(a,5);toast('🃏 Resposta certa! +5');if(a.cartaN>=5)medal(a,'carta5')}save();home()}
 
+/* ===== Jogo 2: Carteira na Moral (preços reais, operações só no fim de semana) ===== */
+const CART_INI=10000,CART_DIAS=15;
+const CATN={rf:'🏦 Renda fixa',acao:'📊 Ações',bdr:'🌎 BDRs',etf:'📈 Fundos de índice',fii:'🏢 Fundos imobiliários',usd:'💵 Moeda estrangeira',cripto:'🪙 Criptomoedas'};
+const CORD=['rf','acao','bdr','etf','fii','usd','cripto'];
+const ATV=[
+ ['SELIC','Tesouro Selic','rf','Título público; rende a Selic todo dia útil'],['CDB','CDB 100% do CDI','rf','Título de banco; rende o CDI todo dia útil'],['POUP','Poupança','rf','Isenta de IR; rende toda sexta-feira'],
+ ['PETR4','Petrobras','acao','Petróleo'],['VALE3','Vale','acao','Mineração'],['ITUB4','Itaú Unibanco','acao','Bancos'],['BBAS3','Banco do Brasil','acao','Bancos'],['ABEV3','Ambev','acao','Bebidas'],['WEGE3','WEG','acao','Indústria'],['MGLU3','Magazine Luiza','acao','Varejo'],['LREN3','Lojas Renner','acao','Varejo'],['SUZB3','Suzano','acao','Papel e celulose'],['SLCE3','SLC Agrícola','acao','Agronegócio'],['VIVT3','Vivo','acao','Telecomunicações'],['SBSP3','Sabesp','acao','Saneamento'],['TAEE11','Taesa','acao','Energia'],['RENT3','Localiza','acao','Aluguel de carros'],['RADL3','Raia Drogasil','acao','Farmácias'],['EMBJ3','Embraer','acao','Aviação'],
+ ['JBSS32','JBS','bdr','Carnes; varia também com o dólar'],['ROXO34','Nubank','bdr','Banco digital; varia também com o dólar'],
+ ['BOVA11','BOVA11 (Ibovespa)','etf','Dezenas de empresas brasileiras em uma compra'],['IVVB11','IVVB11 (S&P 500)','etf','500 empresas dos EUA, em reais'],
+ ['HGLG11','HGLG11','fii','Galpões logísticos'],['XPML11','XPML11','fii','Shoppings'],['KNRI11','KNRI11','fii','Lajes corporativas e galpões'],['MXRF11','MXRF11','fii','Títulos imobiliários'],
+ ['USD','Dólar','usd','Cotação PTAX do Banco Central; não rende juros'],
+ ['BTC','Bitcoin','cripto','Oscila muito e sem fundamentos'],['ETH','Ethereum','cripto','Oscila muito e sem fundamentos']];
+const AT=Object.fromEntries(ATV.map(x=>[x[0],{k:x[0],n:x[1],c:x[2],d:x[3]}]));
+const porValor=k=>['rf','usd','cripto'].includes(AT[k].c);
+const NIV=['conservador','moderado','arrojado'];
+const LIM={conservador:{n:5,rf:60,rv:40,usd:20,cr:0},moderado:{n:6,rf:40,rv:60,usd:20,cr:5},arrojado:{n:8,rf:20,rv:80,usd:20,cr:15}};
+let PRC=null,PRCst='',CT='home',CDR=null;
+try{PRC=JSON.parse(localStorage.getItem('dnm_prc')||'null')}catch(e){}
+async function precosCarregar(){try{const r=await fetch('dados/precos.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(j&&j.p){PRC=j;try{localStorage.setItem('dnm_prc',JSON.stringify(j))}catch(e){}}PRCst='ok'}catch(e){PRCst=PRC?'cache':'erro'}}
+const brAgora=()=>{const f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23',weekday:'short'}).formatToParts(new Date()),g=t=>(f.find(x=>x.type===t)||{}).value;const date=g('year')+'-'+g('month')+'-'+g('day');return{date,h:+g('hour'),dow:pd(date).getDay()}};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const dow=s=>pd(s).getDay();
+const tempAtual=()=>{const d=brAgora().date;return d.slice(0,4)+'-'+(+d.slice(5,7)<=6?1:2)};
+const tempNome=t=>t.slice(5)+'º semestre de '+t.slice(0,4);
+function janela(){if(!PRC||!PRC.sexta||PRC.sexta.data!==PRC.data||dow(PRC.data)!==5)return false;const b=brAgora();return(b.dow===6&&b.h>=6&&b.date===addD(PRC.data,1))||(b.dow===0&&b.h<23&&b.date===addD(PRC.data,2))}
+const podeOperar=()=>U.tipo!=='aluno'?!!PRC:janela();
+const precoOp=k=>{const P=janela()&&PRC.sexta?PRC.sexta.p:PRC.p;return P[k]};
+const diasUteis=(d1,d2)=>{let n=0,d=pd(d1);const f=pd(d2);while(d<f){d.setDate(d.getDate()+1);const w=d.getDay();if(w>0&&w<6)n++}return n};
+const sextas=(d1,d2)=>{let n=0,d=pd(d1);const f=pd(d2);while(d<f){d.setDate(d.getDate()+1);if(d.getDay()===5)n++}return n};
+function rfFator(k,d1,d2){if(!PRC||!PRC.tx||d2<=d1)return 1;const t=PRC.tx;
+  if(k==='POUP'){const m=t.poup?t.poup.v/100:0.005;return Math.pow(Math.pow(1+m,1/4.3),sextas(d1,d2))}
+  const r=(k==='SELIC'?t.selic:t.cdi)||t.selic||t.cdi;const dia=r?r.v/100:0.0005;return Math.pow(1+dia,diasUteis(d1,d2))}
+const pVal=(k,x,P,data)=>AT[k].c==='rf'?x.b*rfFator(k,x.d,data):(x.q||0)*(P[k]||0);
+const semanasDe=d=>Math.floor(Math.max(0,daysSince(d))/7);
+const aliqRF=w=>w<=6?22.5:w<=12?20:w<=24?17.5:15;
+function irVenda(k,lucro,vendasAcoes,vendasCripto,x){const c=AT[k].c;if(lucro<=0)return[0,'Sem lucro, sem imposto'];
+  if(c==='rf'){if(k==='POUP')return[0,'Isento · poupança'];const a=aliqRF(semanasDe(x.d0||x.d));return[lucro*a/100,a.toString().replace('.',',')+'% · tabela regressiva ('+semanasDe(x.d0||x.d)+' sem.)']}
+  if(c==='acao')return vendasAcoes<=20000?[0,'Isento · vendas de ações até R$ 20 mil']:[lucro*.15,'15% · vendas de ações acima de R$ 20 mil'];
+  if(c==='bdr')return[lucro*.15,'15% · BDR não tem a isenção dos R$ 20 mil'];
+  if(c==='etf')return[lucro*.15,'15% · fundo de índice não tem a isenção dos R$ 20 mil'];
+  if(c==='fii')return[lucro*.2,'20% · venda de cotas de FII com lucro'];
+  if(c==='usd')return[0,'Isento nos valores do jogo'];
+  if(c==='cripto')return vendasCripto<=35000?[0,'Isento · vendas de cripto até R$ 35 mil']:[lucro*.15,'15% · vendas de cripto acima de R$ 35 mil'];return[0,'']}
+function cartNova(a){return{temp:tempAtual(),niv:(a.perfil&&a.perfil.p)||'moderado',nivD:today(),nivPat:CART_INI,caixa:CART_INI,pos:{},hist:[],ext:[],ir:{},semPos:0}}
+function cartGarante(a){if(!a.cart||a.cart.temp!==tempAtual()){if(a.cart&&a.cart.conf1){a.cartHist=(a.cartHist||[]).slice(-5);a.cartHist.push({temp:a.cart.temp,rent:+(cartResumo(a.cart).rent).toFixed(2),niv:a.cart.niv})}a.cart=cartNova(a)}return a.cart}
+function cartResumo(c,P,data){P=P||(PRC?PRC.p:{});data=data||(PRC?PRC.data:today());let bruto=c.caixa,irPot=0;const it=[];
+  Object.entries(c.pos||{}).forEach(([k,x])=>{if(!AT[k])return;const v=pVal(k,x,P,data),l=v-x.c;const[ir]=irVenda(k,l,0,0,x);bruto+=v;irPot+=ir;it.push({k,x,v,l})});
+  const liq=bruto-irPot;return{bruto,irPot,liq,rent:(liq/CART_INI-1)*100,it}}
+function cartSemana(a){const c=a.cart;if(!PRC||!PRC.sexta||!c.conf1||c.semRef===PRC.sexta.data)return;
+  const r=cartResumo(c,PRC.sexta.p,PRC.sexta.data),prev=c.hist.length?c.hist[c.hist.length-1].pat:CART_INI,sr=(r.liq/prev-1)*100;
+  c.hist.push({s:PRC.sexta.data,pat:+r.liq.toFixed(2),sr:+sr.toFixed(2)});c.hist=c.hist.slice(-30);c.semRef=PRC.sexta.data;c.semPos=sr>0?(c.semPos||0)+1:0;
+  const i=NIV.indexOf(c.niv),desde=(r.liq/(c.nivPat||CART_INI)-1)*100;
+  if(i>0&&(desde<=-10||sr<=-15)){c.niv=NIV[i-1];c.nivD=today();c.nivPat=r.liq;c.semPos=0;c.nivMsg='⬇️ Sua carteira desceu para o nível '+PERFIS[c.niv].n+' por causa das perdas. É uma proteção: menos risco permitido até você se recuperar.'}
+  else if(i<2&&c.semPos>=4&&daysSince(c.nivD)>=30){c.niv=NIV[i+1];c.nivD=today();c.nivPat=r.liq;c.semPos=0;c.nivMsg='⬆️ Parabéns! Por 4 semanas seguidas de carteira positiva, você subiu para o nível '+PERFIS[c.niv].n+'.'}}
+const cartDiasOk=a=>(a.rodDias||[]).length;
+const cartOk=a=>U.tipo!=='aluno'||cartDiasOk(a)>=CART_DIAS;
+function cartTrava(){const a=me(),n=cartDiasOk(a),rod=rodOk(a);
+  modal(`<div class="big">🔒</div><h2>Carteira na Moral</h2><p>Para abrir este jogo, termine as <b>Rodadas do Investidor</b> em pelo menos <b>${CART_DIAS} dias diferentes</b>.</p><div class="card" style="margin:8px 0"><b>Rodadas em ${Math.min(n,CART_DIAS)} de ${CART_DIAS} dias</b><div class="pbar" style="margin-top:6px"><i style="width:${Math.min(100,Math.round(n/CART_DIAS*100))}%"></i></div><p class="small mut" style="margin:6px 0 0">Conta um dia quando você termina as 10 rodadas de uma partida.</p></div>`,[[rod?'🎲 Jogar as Rodadas':'Fechar',()=>{if(rod)rodadas()}],['Fechar',()=>{}]])}
+async function carteira(aba){const a=me();if(!cartOk(a))return cartTrava();CT=aba||'home';CDR=null;cartGarante(a);$('#cartbody').innerHTML='<p class="mut">Carregando os preços...</p>';show('cart');await precosCarregar();if(U.tipo==='aluno')cartSemana(a);save();cartTela()}
+function cartTabs(){const t=[['home','💼 Carteira'],['montar','🛒 Montar'],['ext','🧾 Extrato'],['rank','🏆 Ranking'],['regras','📋 Regras']];return`<div class="ctabs">${t.map(([k,n])=>`<button class="${CT===k?'on':''}" data-ct="${k}">${n}</button>`).join('')}</div>`}
+function cartTopo(a){const c=a.cart,P=PERFIS[c.niv];return`<h2 class="sec" style="margin-top:4px">💼 Carteira na Moral</h2><p class="small mut" style="margin:-6px 0 8px">${tempNome(c.temp)} · dinheiro virtual, preços reais</p>
+  <div class="cnivs"><span>🧭 Perfil: <b>${a.perfil?PERFIS[a.perfil.p].n:'—'}</b></span><span>🎚️ Nível da carteira: <b>${P.ic} ${P.n}</b></span></div>${c.nivMsg?`<div class="card rev" style="margin-top:8px">${c.nivMsg}</div>`:''}${cartTabs()}`}
+function cartStatus(){if(!PRC)return`<div class="card cst off">⏳ <b>Aguardando os primeiros preços.</b><br><span class="small">A atualização acontece nos dias úteis, às 20h de Brasília.</span></div>`;
+  if(janela())return`<div class="card cst on">🟢 <b>Operações abertas</b> até domingo, 23h (horário de Brasília), com os preços de sexta-feira, ${fdate(PRC.sexta.data)}.</div>`;
+  return`<div class="card cst">🔒 <b>Operações fechadas.</b> A próxima janela abre no sábado, às 6h (horário de Brasília). Até lá, acompanhe a sua carteira.${U.tipo!=='aluno'?'<br><span class="small">🔓 Professor e ADM podem operar a qualquer momento, para testar o jogo.</span>':''}</div>`}
+function cartTela(){const a=me(),c=a.cart,b=$('#cartbody');
+  if(CT==='montar')return cartMontar();if(CT==='ext')return b.innerHTML=cartTopo(a)+cartExtrato(a);if(CT==='rank')return b.innerHTML=cartTopo(a)+cartRanking(a);if(CT==='regras')return b.innerHTML=cartTopo(a)+cartRegras(a);
+  const R=PRC?cartResumo(c):null;
+  b.innerHTML=cartTopo(a)+cartStatus()+(R?`<div class="card"><div class="cres"><div><span class="small mut">Patrimônio bruto</span><b>${brlR(R.bruto)}</b></div><div><span class="small mut">IR se vendesse tudo hoje</span><b>${brlR(R.irPot)}</b></div><div><span class="small mut">Patrimônio líquido</span><b>${brlR(R.liq)}</b></div><div><span class="small mut">Rentabilidade líquida</span><b class="${R.rent>=0?'rpos':'rneg'}">${R.rent>=0?'+':''}${nBR(R.rent,2)}%</b></div></div>
+   <p class="small" style="margin:8px 0 0">💵 Caixa (não rende): <b>${brlR(c.caixa)}</b></p></div>
+   ${R.it.length?`<div class="card"><b>📂 Meus investimentos</b><table class="stab ctab"><thead><tr><th>Ativo</th><th>Valor</th><th>Resultado</th><th>%</th></tr></thead><tbody>${R.it.sort((x,y)=>y.v-x.v).map(o=>`<tr><td>${esc(AT[o.k].n)}<br><span class="small mut">${porValor(o.k)&&AT[o.k].c!=='rf'?nBR(o.x.q,o.k==='USD'?2:6)+' '+(o.k==='USD'?'US$':o.k):AT[o.k].c==='rf'?'aplicado em '+fdate(o.x.d0||o.x.d):o.x.q+' × '+brlR(PRC.p[o.k]||0)}</span></td><td>${brlR(o.v)}</td><td class="${o.l>=0?'rpos':'rneg'}">${o.l>=0?'+':'−'}${brlR(Math.abs(o.l))}</td><td>${nBR(o.v/R.bruto*100,1)}%</td></tr>`).join('')}</tbody></table></div>`:`<div class="card"><b>📂 Carteira vazia</b><p class="small" style="margin:4px 0 0">Seus R$ 10.000 estão no caixa. ${podeOperar()?'Toque em "Montar" para investir.':'Monte a sua carteira no fim de semana.'}</p></div>`}
+   ${c.hist.length?`<div class="card"><b>📈 Evolução semanal</b>${cartGraf(c)}</div>`:''}`:'')+
+   (podeOperar()?`<button class="btn gold" data-ct="montar" style="width:100%">🛒 Montar minha carteira</button>`:'')+
+   `<p class="small mut" style="margin-top:10px">${PRC?'Preços de '+fdate(PRC.data)+'. ':''}Jogo educativo com dinheiro virtual; não é recomendação de investimento. ${PRC&&PRC.fontes?esc(PRC.fontes):'Fontes: brapi.dev, CoinGecko e Banco Central do Brasil.'}</p>
+   <button class="btn ghost" id="csair" style="width:100%;margin-top:8px">Voltar ao início</button>`}
+function cartGraf(c){const v=[CART_INI].concat(c.hist.map(h=>h.pat)),W=320,H=120,P=36,mx=Math.max(...v),mn=Math.min(...v),x=i=>P+(W-P-6)*i/Math.max(1,v.length-1),y=z=>8+(H-24)*(1-(z-mn)/((mx-mn)||1));
+  return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Patrimônio líquido semana a semana"><line x1="${P}" y1="${y(CART_INI)}" x2="${W-6}" y2="${y(CART_INI)}" stroke="#c9d3dc" stroke-dasharray="2 3"/><polyline fill="none" stroke="#0b6e4f" stroke-width="3" points="${v.map((z,i)=>x(i).toFixed(1)+','+y(z).toFixed(1)).join(' ')}"/><text x="0" y="${y(mx)+4}" font-size="9" fill="#556">${nBR(mx/1000,1)} mil</text><text x="0" y="${y(mn)}" font-size="9" fill="#556">${nBR(mn/1000,1)} mil</text><text x="${P}" y="${H-2}" font-size="9" fill="#556">início</text><text x="${W-60}" y="${H-2}" font-size="9" fill="#556">${c.hist.length} semana${c.hist.length>1?'s':''}</text></svg>`}
+/* ----- montar a carteira ----- */
+function cartDraftIni(a){const c=a.cart,D={};Object.entries(c.pos).forEach(([k,x])=>{D[k]=porValor(k)?Math.round(pVal(k,x,PRC.p,PRC.data)*100)/100:x.q});return D}
+function cartTotal(a){const c=a.cart;let t=c.caixa;Object.entries(c.pos).forEach(([k,x])=>{t+=AT[k].c==='rf'?pVal(k,x,PRC.p,PRC.data):(x.q||0)*(precoOp(k)||0)});return t}
+const dVal=(k,D)=>porValor(k)?(D[k]||0):(D[k]||0)*(precoOp(k)||0);
+function cartChecar(a,D){const L=LIM[a.cart.niv],tot=cartTotal(a),ks=Object.keys(D).filter(k=>D[k]>0),v=k=>dVal(k,D),soma=ks.reduce((s,k)=>s+v(k),0),caixa=tot-soma,pct=x=>tot?x/tot*100:0;
+  const cat=c=>ks.filter(k=>AT[k].c===c),sv=l=>l.reduce((s,k)=>s+v(k),0);
+  const rf=cat('rf'),rv=ks.filter(k=>['acao','bdr','etf','fii'].includes(AT[k].c)),nAc=ks.filter(k=>['acao','bdr','etf'].includes(AT[k].c)).length,nFii=cat('fii').length,cr=cat('cripto');
+  const imp=cartOps(a,D).imp;
+  const R=[[ks.length<=L.n,`Até ${L.n} ativos (você tem ${ks.length})`],[rf.length>=1,'Pelo menos 1 de renda fixa'],[pct(sv(rf))>=L.rf-0.05,`Renda fixa: mínimo de ${L.rf}% (agora ${nBR(pct(sv(rf)),1)}%)`],[pct(sv(rv))<=L.rv+0.05,`Renda variável: máximo de ${L.rv}% (agora ${nBR(pct(sv(rv)),1)}%)`],[pct(sv(cat('usd')))<=L.usd+0.05,`Dólar: máximo de ${L.usd}%`],
+   [L.cr?cr.length<=1&&pct(sv(cr))<=L.cr+0.05:cr.length===0,L.cr?`Criptomoeda: no máximo 1 e até ${L.cr}%`:'Criptomoeda: não permitida no nível Conservador'],[nFii<=nAc,`Fundos imobiliários (${nFii}) ≤ ações, BDRs e fundos de índice (${nAc})`],[caixa-imp>=-0.005,`Dinheiro suficiente (caixa depois dos impostos: ${brlR(caixa-imp)})`]];
+  const conc=ks.filter(k=>pct(v(k))>50);return{R,ok:R.every(r=>r[0]),caixa,tot,imp,conc,ks,pct,v}}
+function cartOps(a,D){const c=a.cart,ops=[];let vA=0,vC=0;const all=new Set(Object.keys(c.pos).concat(Object.keys(D)));
+  all.forEach(k=>{const x=c.pos[k],alvo=D[k]||0;if(porValor(k)){const atual=x?(AT[k].c==='rf'?pVal(k,x,PRC.p,PRC.data):x.q*precoOp(k)):0,dif=Math.round((alvo-atual)*100)/100;if(Math.abs(dif)<0.01)return;ops.push({k,t:dif>0?'C':'V',val:Math.abs(dif),atual})}
+    else{const q0=x?x.q:0,dq=alvo-q0;if(!dq)return;ops.push({k,t:dq>0?'C':'V',q:Math.abs(dq),val:Math.abs(dq)*precoOp(k),q0})}});
+  ops.filter(o=>o.t==='V').forEach(o=>{if(AT[o.k].c==='acao')vA+=o.val;if(AT[o.k].c==='cripto')vC+=o.val});
+  let imp=0;ops.filter(o=>o.t==='V').forEach(o=>{const x=c.pos[o.k];let lucro;if(porValor(o.k)){const f=o.val/o.atual;lucro=(o.atual-x.c)*f}else{const f=o.q/o.q0;lucro=o.val-x.c*f}o.lucro=lucro;const[ir,mot]=irVenda(o.k,lucro,vA,vC,x);o.ir=ir;o.mot=mot;imp+=ir});
+  return{ops,imp}}
+function cartMontar(){const a=me(),b=$('#cartbody');if(!PRC){b.innerHTML=cartTopo(a)+cartStatus();return}
+  if(!podeOperar()){b.innerHTML=cartTopo(a)+cartStatus()+'<p>A montagem da carteira abre no fim de semana: de sábado, 6h, até domingo, 23h (horário de Brasília).</p>';return}
+  if(!CDR)CDR=cartDraftIni(a);const K=cartChecar(a,CDR),L=LIM[a.cart.niv],dist={};K.ks.forEach(k=>{const g=['acao','bdr','etf','fii'].includes(AT[k].c)?'rv':AT[k].c;dist[g]=(dist[g]||0)+K.v(k)});
+  const barra=[['rf','#0b6e4f','Renda fixa'],['rv','#1e66f5','Renda variável'],['usd','#f59e0b','Dólar'],['cripto','#e11d48','Cripto']];
+  b.innerHTML=cartTopo(a)+`<div class="card cbar"><div class="cbt"><span>💵 Caixa: <b class="${K.caixa<0?'rneg':''}">${brlR(K.caixa)}</b></span><span><b>${K.ks.length}</b> de ${L.n} ativos</span></div>
+   <div class="cdist">${barra.map(([g,cor])=>dist[g]?`<i style="width:${K.pct(dist[g])}%;background:${cor}"></i>`:'').join('')}</div>
+   <div class="rleg small">${barra.map(([g,cor,n])=>`<span><i style="background:${cor}"></i>${n} ${nBR(K.pct(dist[g]||0),0)}%</span>`).join('')}</div></div>
+   <div class="card"><b>✅ Regras do nível ${PERFIS[a.cart.niv].n}</b>${K.R.map(r=>`<div class="small creg">${r[0]?'✅':'⬜'} ${r[1]}</div>`).join('')}${K.conc.length?`<p class="small" style="margin:6px 0 0">⚠️ Mais de 50% em ${K.conc.map(k=>AT[k].n).join(', ')}: que tal diversificar?</p>`:''}
+   <button class="btn ghost" id="csug" style="width:100%;margin-top:8px">💡 Sugestão do meu perfil</button></div>
+   ${CORD.map(cg=>`<h3 class="csec">${CATN[cg]}</h3>`+ATV.filter(x=>x[2]===cg).map(([k])=>cartLinha(k)).join('')).join('')}
+   <div class="cconf"><button class="btn gold" id="cconf" style="width:100%" ${K.ok?'':'disabled'}>${K.ok?'Revisar e confirmar':'Cumpra as regras para confirmar'}</button></div>`}
+function cartLinha(k){const v=porValor(k),x=CDR[k]||0,p=precoOp(k),ant=PRC.sextaAnt&&PRC.sextaAnt.p[k],vr=ant&&p?(p/ant-1)*100:null,sem=!p&&AT[k].c!=='rf';
+  return`<div class="clin${x>0?' on':''}"><div class="cli"><b>${esc(AT[k].n)}${AT[k].n!==k&&AT[k].c!=='rf'&&k!=='USD'&&AT[k].c!=='cripto'&&!AT[k].n.startsWith(k)?` <span class="small mut">${k}</span>`:''}</b><span class="small mut">${esc(AT[k].d)}${p&&AT[k].c!=='rf'?' · '+brlR(p)+(vr!=null?` <span class="${vr>=0?'rpos':'rneg'}">${vr>=0?'+':''}${nBR(vr,1)}% na semana</span>`:''):''}</span></div>
+   ${sem?'<span class="small mut">sem preço</span>':`<div class="cqt"><button data-cq="${k}" data-d="-1">−</button><input data-ci="${k}" type="number" inputmode="${v?'decimal':'numeric'}" min="0" step="${v?100:1}" value="${v?(x?Math.round(x):''):(x||'')}" placeholder="0"><button data-cq="${k}" data-d="1">+</button></div><span class="small cvl">${v?'R$':'= '+brlR(x*p)}</span>`}</div>`}
+function cartSug(){const a=me(),P=PERFIS[a.cart.niv];modal(`<div class="big">${P.ic}</div><h2>Sugestão para o nível ${P.n}</h2><p class="small" style="text-align:left">Exemplo de divisão, só como referência. Você escolhe os ativos.</p>${P.cart.filter(([n])=>LIM[a.cart.niv].cr||!n.includes('Cripto')).map(([n,v])=>`<div class="pcb"><span>${n}</span><span class="pbar"><i style="width:${v}%"></i></span><b>${v}%</b></div>`).join('')}<p class="small mut" style="text-align:left;margin-top:8px">Lembre-se dos limites: renda fixa mínima de ${LIM[a.cart.niv].rf}%, renda variável máxima de ${LIM[a.cart.niv].rv}% e até ${LIM[a.cart.niv].n} ativos.</p>`,[['Fechar',()=>{}]])}
+function cartRevisar(){const a=me(),K=cartChecar(a,CDR);if(!K.ok)return;const{ops,imp}=cartOps(a,CDR);if(!ops.length)return toast('Nenhuma alteração para confirmar.');
+  modal(`<div class="big">🧾</div><h2>Confirmar operações</h2><table class="stab" style="font-size:13px;text-align:left"><tbody>${ops.map(o=>`<tr><td>${o.t==='C'?'🟢 Compra':'🔴 Venda'} · ${esc(AT[o.k].n)}${o.q?' ('+o.q+')':''}${o.t==='V'?`<br><span class="small mut">${o.lucro>=0?'Lucro':'Prejuízo'} ${brlR(Math.abs(o.lucro))} · IR ${brlR(o.ir)} · ${esc(o.mot)}</span>`:''}</td><td>${brlR(o.val)}</td></tr>`).join('')}</tbody></table>
+  <p style="margin:8px 0 0">Impostos: <b>${brlR(imp)}</b> · Caixa depois: <b>${brlR(K.caixa-imp)}</b></p><p class="small mut">Até domingo, 23h, você ainda pode mudar a carteira. Vale a última versão confirmada.</p>`,[['✅ Confirmar',()=>cartAplicar(ops,imp)],['Voltar',()=>{}]])}
+function cartAplicar(ops,imp){const a=me(),c=a.cart,hoje=today(),sem=(PRC.sexta&&janela()?PRC.sexta.data:PRC.data),reg=[];
+  ops.filter(o=>o.t==='V').forEach(o=>{const x=c.pos[o.k];if(porValor(o.k)){const f=Math.min(1,o.val/o.atual),rest=o.atual-o.val;if(AT[o.k].c==='rf'){x.c-=x.c*f;x.b=rest;x.d=PRC.data}else{x.c-=x.c*f;x.q-=x.q*f}if(rest<0.01)delete c.pos[o.k]}else{const f=o.q/o.q0;x.c-=x.c*f;x.q-=o.q;if(x.q<=0)delete c.pos[o.k]}
+    c.caixa+=o.val-o.ir;const tp=AT[o.k].c;c.ir[tp]=(c.ir[tp]||0)+o.ir;reg.push({k:o.k,t:'V',q:o.q||null,v:+o.val.toFixed(2),l:+o.lucro.toFixed(2),ir:+o.ir.toFixed(2),m:o.mot})});
+  ops.filter(o=>o.t==='C').forEach(o=>{let x=c.pos[o.k];if(porValor(o.k)){if(AT[o.k].c==='rf'){const atual=x?pVal(o.k,x,PRC.p,PRC.data):0;x=x||{c:0,d0:PRC.data};x.b=atual+o.val;x.d=PRC.data;x.c+=o.val}else{x=x||{c:0,q:0,d0:PRC.data};x.q+=o.val/precoOp(o.k);x.c+=o.val}}else{x=x||{c:0,q:0,d0:PRC.data};x.q+=o.q;x.c+=o.val}c.pos[o.k]=x;c.caixa-=o.val;reg.push({k:o.k,t:'C',q:o.q||null,v:+o.val.toFixed(2)})});
+  c.caixa=Math.round(c.caixa*100)/100;let e=c.ext.find(z=>z.s===sem);if(!e){e={s:sem,ops:[]};c.ext.push(e)}e.ops=e.ops.concat(reg.map(r=>Object.assign(r,{d:hoje})));c.ext=c.ext.slice(-30);
+  if(!c.conf1){c.conf1=hoje;medal(a,'cart1')}if(U.tipo==='aluno'&&c.premio!==sem){c.premio=sem;gain(a,10);toast('💼 Carteira confirmada! +10')}else toast('💼 Carteira confirmada!');
+  CDR=null;CT='home';save();cartTela();window.scrollTo(0,0)}
+/* ----- extrato, ranking e regras ----- */
+function cartExtrato(a){const c=a.cart;if(!c.ext.length&&!c.hist.length)return'<div class="card"><p class="small" style="margin:0">Ainda não há movimentações nesta temporada.</p></div>';
+  const sems=[...new Set(c.ext.map(e=>e.s).concat(c.hist.map(h=>h.s)))].sort().reverse();
+  const irT=Object.entries(c.ir).filter(([,v])=>v>0);
+  return`<div class="card"><b>🧮 Impostos pagos na temporada</b>${irT.length?`<table class="stab" style="margin-top:4px"><tbody>${irT.map(([t,v])=>`<tr><td>${CATN[t]}</td><td>${brlR(v)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${brlR(irT.reduce((s,[,v])=>s+v,0))}</b></td></tr></tbody></table>`:'<p class="small" style="margin:4px 0 0">Nenhum imposto pago até agora.</p>'}</div>`+
+  sems.map(s=>{const e=c.ext.find(z=>z.s===s),h=c.hist.find(z=>z.s===s);const vend=e?e.ops.filter(o=>o.t==='V'):[],comp=e?e.ops.filter(o=>o.t==='C'):[];
+   return`<div class="card cext"><b>📅 Semana de ${fdate(s)}</b>${h?`<p class="small" style="margin:4px 0">Patrimônio líquido na sexta: <b>${brlR(h.pat)}</b> <span class="${h.sr>=0?'rpos':'rneg'}">(${h.sr>=0?'+':''}${nBR(h.sr,2)}% na semana)</span></p>`:''}
+   ${comp.length?`<div class="small"><b>Compras</b>${comp.map(o=>`<div>🟢 ${esc(AT[o.k]?AT[o.k].n:o.k)}${o.q?' · '+o.q+' un.':''} · ${brlR(o.v)}</div>`).join('')}</div>`:''}
+   ${vend.length?`<div class="small" style="margin-top:6px"><b>Vendas</b>${vend.map(o=>`<div>🔴 ${esc(AT[o.k]?AT[o.k].n:o.k)} · ${brlR(o.v)} · ${o.l>=0?'lucro':'prejuízo'} ${brlR(Math.abs(o.l))} · IR ${brlR(o.ir)} <span class="mut">(${esc(o.m)})</span> · líquido ${brlR(o.l-o.ir)}</div>`).join('')}</div>`:''}
+   ${!comp.length&&!vend.length?'<p class="small mut" style="margin:4px 0 0">Sem operações nesta semana.</p>':''}</div>`}).join('')}
+function cartRankLista(filtro){return alunos().filter(x=>x.cart&&x.cart.temp===tempAtual()&&x.cart.conf1&&filtro(x)).map(x=>({x,r:cartResumo(x.cart).rent})).sort((p,q)=>q.r-p.r)}
+function cartRanking(a){if(!PRC)return cartStatus();const linha=(o,i,eu)=>`<tr${eu?' class="ceu"':''}><td>${i+1}º</td><td>${avT(o.x.av)} ${esc(o.x.nick)}${U.tipo!=='aluno'?`<br><span class="small mut">${esc(o.x.turma)} · ${PERFIS[o.x.cart.niv].n}</span>`:''}</td><td class="${o.r>=0?'rpos':'rneg'}">${o.r>=0?'+':''}${nBR(o.r,2)}%</td></tr>`;
+  if(U.tipo!=='aluno'){const L=cartRankLista(()=>true);return`<div class="card"><b>🏆 Ranking completo (${L.length})</b><p class="small mut" style="margin:2px 0 6px">Rentabilidade líquida na temporada. Só professor e ADM veem a lista inteira.</p>${L.length?`<table class="stab"><tbody>${L.map((o,i)=>linha(o,i)).join('')}</tbody></table>`:'<p class="small">Nenhum aluno confirmou a carteira nesta temporada.</p>'}</div>`}
+  const L=cartRankLista(x=>x.turma===a.turma&&x.cart.niv===a.cart.niv),pos=L.findIndex(o=>o.x.nick===a.nick);
+  return`<div class="card"><b>🏆 Top 5 · Turma ${esc(a.turma)} · nível ${PERFIS[a.cart.niv].n}</b><p class="small mut" style="margin:2px 0 6px">Rentabilidade líquida (já descontados os impostos), comparando alunos do mesmo nível.</p>${L.length?`<table class="stab"><tbody>${L.slice(0,5).map((o,i)=>linha(o,i,o.x.nick===a.nick)).join('')}</tbody></table>`:'<p class="small">Ninguém do seu nível confirmou a carteira ainda.</p>'}
+   <p style="margin:8px 0 0">${pos>=0?`Você: <b>${pos+1}º lugar</b> de ${L.length}, com <b class="${L[pos].r>=0?'rpos':'rneg'}">${L[pos].r>=0?'+':''}${nBR(L[pos].r,2)}%</b>`:'Confirme a sua carteira para entrar no ranking.'}</p></div>`}
+function cartRegras(a){const L=LIM;return`<div class="card"><b>📆 Como funciona</b><ul class="small creg2"><li>Você começa cada temporada (um semestre) com R$ 10.000 virtuais.</li><li>Opere <b>só no fim de semana</b>: de sábado, 6h, até domingo, 23h (horário de Brasília), com os preços de fechamento de sexta-feira.</li><li>De segunda a sexta, a carteira é atualizada todos os dias úteis às 20h, mas fica bloqueada para operar.</li><li>O dinheiro no caixa não rende. A renda fixa rende todo dia útil; a poupança, toda sexta-feira.</li><li>Para as regras de tempo, <b>1 semana vale 1 mês</b>: o IR da renda fixa cai de 22,5% (até 6 semanas) para 20% (até 12), 17,5% (até 24) e 15% (depois disso).</li><li>Confirmar a carteira em um fim de semana vale +10 pontos.</li></ul></div>
+  <div class="card"><b>🧺 Regras para todos</b><ul class="small creg2"><li>Renda fixa obrigatória: pelo menos 1 (Tesouro Selic, CDB ou Poupança).</li><li>No máximo 1 criptomoeda.</li><li>Número de fundos imobiliários menor ou igual ao de ações, BDRs e fundos de índice.</li><li>Ações, BDRs, fundos de índice e FIIs em quantidade inteira; renda fixa, dólar e cripto por valor.</li></ul></div>
+  <div class="card"><b>🎚️ Limites por nível</b><table class="stab" style="font-size:13px"><thead><tr><th></th><th>Cons.</th><th>Mod.</th><th>Arroj.</th></tr></thead><tbody>
+  <tr><td>Ativos (máx.)</td><td>${L.conservador.n}</td><td>${L.moderado.n}</td><td>${L.arrojado.n}</td></tr><tr><td>Renda fixa (mín.)</td><td>60%</td><td>40%</td><td>20%</td></tr><tr><td>Renda variável (máx.)</td><td>40%</td><td>60%</td><td>80%</td></tr><tr><td>Dólar (máx.)</td><td>20%</td><td>20%</td><td>20%</td></tr><tr><td>Cripto (máx.)</td><td>não</td><td>5%</td><td>15%</td></tr></tbody></table>
+  <p class="small" style="margin:6px 0 0">⬆️ Sobe de nível: 4 semanas seguidas com a carteira positiva e pelo menos 30 dias no nível atual. ⬇️ Desce de nível: perda de 10% desde que entrou no nível, ou de 15% em uma semana.</p></div>
+  <div class="card"><b>🧮 Impostos</b><ul class="small creg2"><li>Tesouro Selic e CDB: tabela regressiva sobre o rendimento.</li><li>Poupança e dólar: isentos.</li><li>Ações: 15% sobre o lucro, mas isentas se as vendas de ações no mês ficarem até R$ 20 mil.</li><li>BDRs e fundos de índice: 15% sobre o lucro, sem essa isenção.</li><li>Fundos imobiliários: 20% sobre o lucro na venda das cotas.</li><li>Criptomoedas: 15% sobre o lucro, isentas se as vendas no mês ficarem até R$ 35 mil.</li></ul><p class="small mut" style="margin:0">Regras simplificadas de pessoa física, para fins educativos.</p></div>`}
+$('#cartbody').addEventListener('click',e=>{const t=e.target.closest('[data-ct]');if(t){CT=t.dataset.ct;if(CT!=='montar')CDR=null;cartTela();window.scrollTo(0,0);return}
+  if(e.target.closest('#csair'))return home();if(e.target.closest('#csug'))return cartSug();if(e.target.closest('#cconf'))return cartRevisar();
+  const q=e.target.closest('[data-cq]');if(q){const k=q.dataset.cq,d=+q.dataset.d,st=porValor(k)?100:1;CDR[k]=Math.max(0,(CDR[k]||0)+d*st);if(!CDR[k])delete CDR[k];const y=window.scrollY;cartMontar();window.scrollTo(0,y)}});
+$('#cartbody').addEventListener('change',e=>{const i=e.target.closest('[data-ci]');if(!i)return;const k=i.dataset.ci;let v=parseFloat(i.value)||0;v=porValor(k)?Math.max(0,Math.round(v*100)/100):Math.max(0,Math.floor(v));if(v)CDR[k]=v;else delete CDR[k];const y=window.scrollY;cartMontar();window.scrollTo(0,y)});
+
 function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);save();
   bancoRende(a);const {p,nx}=pat(a.total);const prog=nx?Math.round((a.total-p[0])/(nx[0]-p[0])*100):100;const tr=TRILHAS[a.trilha];
   $('#topbar').innerHTML=`${avHTML(a,'av')}<div class="info"><h2>${esc(a.nick)}</h2>${a.eq.tit?`<div class="tit">${esc(titOf(a))}</div>`:''}<div class="small">${U.tipo==='aluno'?'Turma '+esc(a.turma)+' · ':''}${tr.ic} ${tr.nome}${U.tipo==='prof'?' · Professor(a)':U.tipo==='adm'?' · Administrador':''}</div><div class="small">🎖️ ${p[1]}${nx?` → ${nx[1]}`:''}</div><div class="pbar"><i style="width:${prog}%"></i></div></div><div class="wal"><b>${a.moral}</b><span class="small">Moralzinhas</span><span>🏆 ${a.total} pontos</span></div>`;
@@ -1144,7 +1304,7 @@ function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);s
   ${U.tipo!=='adm'?'<button class="btn ghost" id="relb" style="width:100%;margin-top:12px">🚩 Relatar um problema</button>':''}
   <p class="foot">${FS?'🟢 Online':'Versão de teste · dados salvos neste aparelho'}<br>© 2026 S.R.Beltrame. Todos os direitos reservados.<br><a href="privacidade.html" style="color:var(--g)">Política de privacidade</a></p>`;
   show('home')}
-$('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();if(e.target.closest('#rodb'))return rodadas();if(e.target.closest('#perfb'))return perfil();if(e.target.closest('#glob'))return glossario(0,false);const cb=e.target.closest('[data-carta]');if(cb)return cartaResp(cb.dataset.carta);if(e.target.closest('#metab'))return meta();if(e.target.closest('#certb'))return certs();if(e.target.closest('#casab'))return casaFeita();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
+$('#homebody').addEventListener('click',e=>{if(e.target.closest('#bibb'))return biblioteca();if(e.target.closest('#rodb'))return rodadas();if(e.target.closest('#cartb'))return carteira();if(e.target.closest('#perfb'))return perfil();if(e.target.closest('#glob'))return glossario(0,false);const cb=e.target.closest('[data-carta]');if(cb)return cartaResp(cb.dataset.carta);if(e.target.closest('#metab'))return meta();if(e.target.closest('#certb'))return certs();if(e.target.closest('#casab'))return casaFeita();const b=e.target.closest('[data-m]');if(!b)return;const x=MODMAP[b.dataset.m];
   if(!x.ok)return toast('🚧 Esse módulo chega nas próximas etapas!');
   const s=modS(me(),x.id),a=me();const abre=()=>modulo(x,s);
   if(!(a.apr&&a.apr[x.id]))return aula(x.id,abre);abre()});

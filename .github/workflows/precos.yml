@@ -1,0 +1,35 @@
+name: Precos diarios (Carteira na Moral)
+
+on:
+  schedule:
+    # 20h de Brasilia = 23h UTC, de segunda a sexta
+    - cron: '0 23 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: precos
+  cancel-in-progress: false
+
+jobs:
+  precos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Buscar precos
+        env:
+          BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
+          COINGECKO_KEY: ${{ secrets.COINGECKO_KEY }}
+        run: node scripts/precos.mjs
+      - name: Salvar no repositorio
+        run: |
+          git config user.name "precos-bot"
+          git config user.email "precos-bot@users.noreply.github.com"
+          git add dados/precos.json
+          git diff --cached --quiet || git commit -m "Precos de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+          git push
