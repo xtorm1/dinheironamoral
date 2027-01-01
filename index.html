@@ -926,7 +926,7 @@ const ROPT={
  rf:{ic:'🏦',n:'Renda Fixa',d:'Rende pouco, mas sempre. Segue a Selic.'},
  fii:{ic:'🏢',n:'Fundos Imobiliários',d:'Pagam "aluguel" todo mês; a cota oscila um pouco.'},
  acoes:{ic:'📊',n:'Ações',d:'Podem subir ou cair bastante.'},
- cripto:{ic:'🪙',n:'Criptomoedas',d:'Risco altíssimo: costumam perder valor e há muitos golpes.'},
+ cripto:{ic:'🪙',n:'Criptomoedas',d:'Sobem e caem muito, sem fundamentos. Risco altíssimo.'},
  apostas:{ic:'🎰',n:'Apostas',d:'Não é investimento: a casa sempre vence.'},
  parado:{ic:'💤',n:'Dinheiro parado',d:'Não rende nada e perde para a inflação.'}};
 const RORD=['rf','fii','acoes','cripto','apostas','parado'];
@@ -951,9 +951,9 @@ function rodRet(k,ev){const f=ev&&ev.fx&&ev.fx[k]!=null?ev.fx[k]:null;
   if(k==='rf')return ROD.rf;if(k==='parado')return 0;
   if(k==='fii')return 0.6+(f!=null?f:pick([-3,-2,-1,0,1,2,3]));
   if(k==='acoes')return f!=null?f:pick([-12,-8,-4,-2,2,4,6,8,12,15]);
-  if(k==='cripto'){if(ROD.bolha)return -50;if(f!=null)return f;return Math.random()<0.08?-100:pick([-60,-45,-30,-20,-10,5,15])}
+  if(k==='cripto'){if(ROD.bolha)return -50;if(f!=null)return f;return Math.random()<0.05?-100:pick([-50,-35,-20,-10,10,25,45])}
   if(k==='apostas'){const x=Math.random();return x<0.8?-100:x<0.95?50:150}return 0}
-const rodTxt=(k,p)=>k==='apostas'?(p<0?'A casa venceu: você perdeu tudo o que apostou.':'Desta vez você ganhou, mas na maioria das vezes a aposta perde tudo.'):k==='parado'?'Parado, o dinheiro não rendeu e ainda perdeu para a inflação.':k==='rf'?'A renda fixa rendeu o combinado, sem surpresas.':k==='fii'?'O fundo pagou o "aluguel" do mês, e a cota '+(p>=0.6?'subiu ou ficou estável.':'caiu.'):k==='acoes'?(p>=0?'As ações subiram nesta rodada.':'As ações caíram nesta rodada.'):(p<=-100?'A corretora clandestina sumiu com o dinheiro: perda total, sem ninguém para devolver.':p<=-50&&ROD.bolhaV?'A bolha estourou: depois da euforia, o preço despencou.':p>0?'Subiu desta vez, mas cuidado: na maioria das rodadas, as criptomoedas perdem valor.':'A criptomoeda caiu: o risco é altíssimo.');
+const rodTxt=(k,p)=>k==='apostas'?(p<0?'A casa venceu: você perdeu tudo o que apostou.':'Desta vez você ganhou, mas na maioria das vezes a aposta perde tudo.'):k==='parado'?'Parado, o dinheiro não rendeu e ainda perdeu para a inflação.':k==='rf'?'A renda fixa rendeu o combinado, sem surpresas.':k==='fii'?'O fundo pagou o "aluguel" do mês, e a cota '+(p>=0.6?'subiu ou ficou estável.':'caiu.'):k==='acoes'?(p>=0?'As ações subiram nesta rodada.':'As ações caíram nesta rodada.'):(p<=-100?'A corretora clandestina sumiu com o dinheiro: perda total, sem ninguém para devolver.':p<=-50&&ROD.bolhaV?'A bolha estourou: depois da euforia, o preço despencou.':p>0?'Subiu desta vez, mas sem nenhum fundamento: o preço depende só de quanto as pessoas querem pagar e pode despencar a qualquer momento.':'A criptomoeda caiu: as oscilações são grandes e imprevisíveis.');
 const rodReq=a=>{const N=Object.keys(LEIT).length,n=Object.keys(LEIT).filter(k=>a.lidos&&a.lidos[k]).length;return{N,n,bib:bibOk(a),perf:!!a.perfil,qf:!!a.qf}};
 const rodOk=a=>U.tipo!=='aluno'||(bibOk(a)&&!!a.perfil);
 function rodTrava(){const a=me(),q=rodReq(a);
@@ -983,7 +983,7 @@ function rodTela(){const b=$('#rodbody');
   <p class="small" style="margin:8px 0">Escolha <b>até 2</b> opções para aplicar o seu dinheiro nesta rodada. Agora, a renda fixa rende <b>${nBR(ROD.rf,1)}%</b> por rodada.</p>
   <div class="rgrid">${RORD.map(k=>`<button class="ropt${sel.includes(k)?' on':''}" data-ro="${k}"><i>${ROPT[k].ic}</i><b>${ROPT[k].n}</b><span>${ROPT[k].d}</span></button>`).join('')}</div>
   ${ROD.bolha?'<div class="card rev"><b>💥 A bolha das criptomoedas vai estourar!</b><p class="small" style="margin:4px 0 0">Depois da euforia, quem tiver criptomoedas nesta rodada vai perder metade do valor.</p></div>':''}
-  ${sel.includes('cripto')?'<div class="card rwarn"><b>⚠️ Cuidado com as criptomoedas</b><p class="small" style="margin:4px 0 0">O preço oscila muito, a maioria delas perde valor com o tempo e existem muitas corretoras clandestinas e golpes. No jogo, como na vida real, a chance de perder é grande.</p></div>':''}
+  ${sel.includes('cripto')?'<div class="card rwarn"><b>⚠️ Cuidado com as criptomoedas</b><p class="small" style="margin:4px 0 0">O preço sobe e cai muito, sem fundamentos: depende apenas de quanto as pessoas estão dispostas a pagar. Além disso, existem muitas corretoras clandestinas e golpes. Se investir, use só uma parte pequena do dinheiro.</p></div>':''}
   ${sel.length===2?`<div class="card"><label for="rpct">Como dividir o dinheiro</label><input id="rpct" type="range" min="10" max="90" step="10" value="${RPCT}" style="width:100%"><div id="rdiv" class="small"></div></div>`:''}
   <button class="btn gold" id="rgo" style="width:100%;margin-top:10px" ${sel.length?'':'disabled'}>${sel.length?'Aplicar nesta rodada':'Escolha uma opção'}</button>
   <div class="row2" style="margin-top:8px"><button class="btn ghost" id="rsair">Voltar ao início</button><button class="btn ghost" id="rnovo">Recomeçar</button></div>
@@ -1014,7 +1014,7 @@ function rodGraf(){const W=320,H=150,P=34,S=[ROD.h,ROD.so,ROD.pc],all=S.flat(),m
 function rodFim(){const s=ROD.s,so=ROD.so[ROD.so.length-1],pc=ROD.pc[ROD.pc.length-1],g=(s/ROD_INI-1)*100,lic=[],div=['rf','fii','acoes'].every(k=>ROD.us.includes(k));
   if(ROD.ap>0){const d=ROD.apg-ROD.ap;lic.push(`🎰 Somando as rodadas em que você apostou, o resultado foi ${d<0?'uma perda de <b>'+brlR(-d)+'</b>. A casa venceu, como quase sempre acontece.':'um ganho de <b>'+brlR(d)+'</b>. Desta vez deu sorte, mas a chance de perder era muito maior.'}`)}
   if(ROD.us.includes('parado'))lic.push('💤 O dinheiro parado não rende e perde valor com a inflação.');
-  if(ROD.cp>0){const d=ROD.cpg-ROD.cp;lic.push(`🪙 Somando as rodadas com criptomoedas, o resultado foi ${d<0?'uma perda de <b>'+brlR(-d)+'</b>. O risco pesou: criptomoedas costumam perder valor, e golpes são comuns.':'um ganho de <b>'+brlR(d)+'</b>. Desta vez deu certo, mas o risco de perder era muito maior que a chance de ganhar.'}`)}
+  if(ROD.cp>0){const d=ROD.cpg-ROD.cp;lic.push(`🪙 Somando as rodadas com criptomoedas, o resultado foi ${d<0?'uma perda de <b>'+brlR(-d)+'</b>. As oscilações sem fundamento pesaram: por isso, a cripto deve ser, no máximo, uma parte pequena da carteira.':'um ganho de <b>'+brlR(d)+'</b>. Desta vez deu certo, mas as oscilações são imprevisíveis: poderia ter sido uma grande perda.'}`)}
   lic.push(s>=so?'🏆 Você terminou com mais dinheiro do que teria só na renda fixa. Lembre-se: na vida real, quem corre mais risco também pode perder mais.':'🏦 Só na renda fixa, você teria terminado com mais dinheiro. Investimentos arriscados nem sempre compensam.');
   lic.push(div?'🧺 Você diversificou: usou renda fixa, fundos imobiliários e ações.':'🧺 Diversificar, ou seja, dividir o dinheiro entre tipos diferentes de investimento, ajuda a reduzir o risco.');
   $('#rodbody').innerHTML=rodTopo()+`<div class="card"><b>🏁 Resultado final</b>${rodGraf()}
@@ -1034,7 +1034,7 @@ function rodHome(a){let t='10 rodadas';try{const r=JSON.parse(localStorage.getIt
 const PERFIS={
  conservador:{ic:'🛡️',n:'Conservador',x:'Você prefere segurança e não gosta de ver o dinheiro diminuir, nem por pouco tempo. Combinam com você investimentos de baixo risco, como a renda fixa: Tesouro Selic, CDB e poupança.',cart:[['🏦 Renda fixa',85],['🏢 Fundos imobiliários',15]],dica:'Combina com você manter a maior parte na renda fixa.'},
  moderado:{ic:'⚖️',n:'Moderado',x:'Você aceita algum risco para ganhar um pouco mais, mas sem exageros. Combina com você uma carteira equilibrada: a maior parte em renda fixa e uma parte em renda variável, como fundos imobiliários e ações.',cart:[['🏦 Renda fixa',60],['🏢 Fundos imobiliários',20],['📊 Ações',20]],dica:'Combina com você dividir entre renda fixa, fundos imobiliários e ações.'},
- arrojado:{ic:'🚀',n:'Arrojado',x:'Você aceita oscilações fortes em busca de ganhos maiores no longo prazo. Mesmo assim, é importante manter uma parte em renda fixa, como reserva, e diversificar.',cart:[['🏦 Renda fixa',35],['🏢 Fundos imobiliários',20],['📊 Ações',45]],dica:'Você aceita mais risco, mas lembre-se de diversificar e manter uma reserva.'}};
+ arrojado:{ic:'🚀',n:'Arrojado',x:'Você aceita oscilações fortes em busca de ganhos maiores no longo prazo. Mesmo assim, é importante manter uma parte em renda fixa, como reserva, e diversificar.',cart:[['🏦 Renda fixa',35],['🏢 Fundos imobiliários',20],['📊 Ações',40],['🪙 Criptomoedas',5]],dica:'Você aceita mais risco, mas lembre-se de diversificar e manter uma reserva.'}};
 const PQ=[
  ['Você ganhou R$ 100 de presente. O que faz?',['Guardo tudo em um lugar seguro','Guardo uma parte e arrisco uma parte pequena','Arrisco quase tudo para tentar ganhar mais']],
  ['O seu investimento caiu 20% em um mês. E agora?',['Retiro o dinheiro na hora','Espero com calma para ver se recupera','Aproveito e coloco mais dinheiro']],
@@ -1052,6 +1052,7 @@ function perfil(){const a=me();
   const fim=s=>{const p=perfOf(s),pri=!a.perfil;a.perfil={p,d:today()};medal(a,'perfil');if(pri){gain(a,10);toast('🧭 Teste concluído! +10')}save();res(p)};
   const res=p=>{const P=PERFIS[p];modal(`<div class="big">${P.ic}</div><h2>Perfil ${P.n}</h2><p style="text-align:left">${P.x}</p>
     <div class="card" style="text-align:left;margin:8px 0"><b>Exemplo de carteira para esse perfil</b>${P.cart.map(([n,v])=>`<div class="pcb"><span>${n}</span><span class="pbar"><i style="width:${v}%"></i></span><b>${v}%</b></div>`).join('')}</div>
+    ${p==='arrojado'?'<p class="small" style="text-align:left">🪙 Atenção: as criptomoedas oscilam muito e sem fundamentos, pois o preço depende apenas de quanto as pessoas querem pagar. Se usar, que seja uma parte pequena, que você aceite perder.</p>':''}
     <p class="small" style="text-align:left">🎰 Apostas não aparecem em nenhum perfil: não são investimento.</p>
     <p class="small mut" style="text-align:left">O exemplo é apenas educativo, não é uma recomendação de investimento. Nas corretoras, a avaliação do perfil é obrigatória antes de investir. Menores de 18 anos precisam de um responsável legal.</p>`,rodOk(a)?[['🎲 Testar nas Rodadas do Investidor',()=>rodadas()],['Fechar',()=>{if(CUR==='home')home()}]]:[['Fechar',()=>{if(CUR==='home')home()}]])};
   intro()}
