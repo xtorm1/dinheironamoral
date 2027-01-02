@@ -422,7 +422,7 @@ const hash=s=>{let h=7;for(const c of s)h=(h*131+c.charCodeAt(0))%1000000007;ret
 /* ===== dados (versão de teste: neste aparelho) ===== */
 const KEY='dnm_teste_v1';let DB=null,MEM=null;
 function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=MEM}
-  if(!DB)DB={profs:[],turmas:[],tarefas:[],alunos:{},pin:null};DB.relatos=DB.relatos||[];Object.values(DB.alunos).forEach(a=>fixA(a))}
+  if(!DB)DB={profs:[],turmas:[],tarefas:[],alunos:{},pin:null};DB.ppins=DB.ppins||{};DB.relatos=DB.relatos||[];Object.values(DB.alunos).forEach(a=>fixA(a))}
 function save(){MEM=DB;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}if(FS){clearTimeout(PT_);PT_=setTimeout(pushAll,600)}}
 let U=null;
 function saveSess(){try{localStorage.setItem(KEY+'_s',JSON.stringify(U))}catch(e){}}
@@ -927,6 +927,7 @@ $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(
 
 /* ===== entrada (um só campo, como no MathSoni) ===== */
 let TRI='moedinha',AV=AVS[0];
+const PROFS_INI=['SoniR','CristianeB','EricM','FabriciaF','RicardoA'];
 const profOf=k=>DB.profs.find(p=>p.toUpperCase()===k);
 const semAc=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function trilhasInfo(){const L=[['moedinha','perguntas moderadas, que ficam mais difíceis a cada nível'],['cofrinho','perguntas moderadas e difíceis misturadas, que ficam mais exigentes a cada nível'],['investidor','perguntas moderadas e difíceis misturadas, que ficam mais exigentes a cada nível']];
@@ -943,8 +944,8 @@ const BADX=['cu','pau','rola','fdp','vsf','pqp','puta','puto','pinto','anus'];
 const BADS=['merd','bosta','porra','caralh','buceta','viad','foda','arromb','otari','retardad','macaco','nazi','hitler','xoxota','corno','vagabund','piranha','safad','sexo','bicha','whats','zap','insta','tiktok','telegram','discord'];
 const nickRuim=n=>{const t=semAc(n);return BADX.includes(t)||BADS.some(w=>t.includes(w))};
 function lmode(){const k=$('#nick').value.trim().toUpperCase();const adm=k==='SONI',pr=!adm&&profOf(k);
-  $('#pinbox').hidden=!adm;$('#stubox').hidden=adm||!!pr;
-  $('#admpl').textContent=DB.pin?'PIN':'Primeiro acesso: crie um PIN de 4 a 6 números';
+  $('#pinbox').hidden=!adm&&!pr;$('#stubox').hidden=adm||!!pr;
+  const tem=adm?DB.pin:pr&&(DB.ppins||{})[pr.toUpperCase()];$('#admpl').textContent=tem?'PIN':'Primeiro acesso: crie um PIN de 4 a 6 números';
   $('#enta').textContent=adm||pr?'Entrar':'Entrar e jogar'}
 function renderLogin(){
   $('#turma').innerHTML=turmaList().map(t=>`<option>${esc(t)}</option>`).join('');
@@ -960,9 +961,9 @@ $('#enta').addEventListener('click',()=>{
     if(!/^\d{4,6}$/.test(p))return er.textContent='O PIN tem de 4 a 6 números.';
     if(!DB.pin){DB.pin=hash(p);toast('🔐 PIN criado. Guarde bem!')}else if(DB.pin!==hash(p))return er.textContent='PIN incorreto.';
     er.textContent='';$('#admp').value='';const sk='P:SONI';if(!DB.alunos[sk])DB.alunos[sk]=novo('SONI','—','investidor','👑',true);
-    U={tipo:'adm',key:sk,nome:'SONI'};save();saveSess();return home()}
+    U={tipo:'adm',key:sk,nome:'SONI'};if(!DB.seed){DB.seed=1;PROFS_INI.forEach(n=>{if(!DB.profs.some(p=>p.toUpperCase()===n.toUpperCase()))DB.profs.push(n)})}save();saveSess();return home()}
   const pr=profOf(k);
-  if(pr){er.textContent='';const sk='P:'+k;if(!DB.alunos[sk])DB.alunos[sk]=novo(pr,'—','investidor','🧑🏽‍🏫',true);
+  if(pr){const p=$('#admp').value.trim();if(!/^\d{4,6}$/.test(p))return er.textContent='O PIN tem de 4 a 6 números.';DB.ppins=DB.ppins||{};const K=pr.toUpperCase();if(!DB.ppins[K]){DB.ppins[K]=hash(p);toast('🔐 PIN criado. Guarde bem!')}else if(DB.ppins[K]!==hash(p))return er.textContent='PIN incorreto.';$('#admp').value='';er.textContent='';const sk='P:'+k;if(!DB.alunos[sk])DB.alunos[sk]=novo(pr,'—','investidor','🧑🏽‍🏫',true);
     U={tipo:'prof',key:sk,nome:pr};save();saveSess();return home()}
   if(!/^[A-Za-zÀ-ÿ]{3,15}$/.test(n))return er.textContent='Use de 3 a 15 letras, sem números, espaços ou símbolos.';
   if(nickRuim(n))return er.textContent='Esse apelido não é permitido. Escolha outro.';
@@ -1581,7 +1582,7 @@ $('#ativbody').addEventListener('click',e=>{const t=e.target;
 
 function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);{const e=etapaAtual(a);if(a.cond===undefined){a.cond=e;for(let k=1;k<=e;k++)medal(a,'cond'+k)}else if(e>a.cond){a.cond=e;setTimeout(()=>condUp(e),300)}}save();
   bancoRende(a);const {p,nx}=pat(a.total);const prog=nx?Math.round((a.total-p[0])/(nx[0]-p[0])*100):100;const tr=TRILHAS[a.trilha];
-  $('#topbar').innerHTML=`${avHTML(a,'av')}<div class="info"><h2>${esc(a.nick)}</h2>${a.eq.tit?`<div class="tit">${esc(titOf(a))}</div>`:''}<div class="small">${U.tipo==='aluno'?'Turma '+esc(a.turma)+' · ':''}<button class="trbtn" id="trinf2" aria-label="Como você evolui">${etapaNome(etapaAtual(a))} ⓘ</button>${U.tipo==='prof'?' · Professor(a)':U.tipo==='adm'?' · Administrador':''}</div><div class="small">🎖️ ${p[1]}${nx?` → ${nx[1]}`:''}</div><div class="pbar"><i style="width:${prog}%"></i></div></div><div class="wal"><b>${a.moral}</b><span class="small">Moralzinhas</span><span>🏆 ${a.total} pontos</span></div>`;
+  $('#topbar').innerHTML=`${avHTML(a,'av')}<div class="info"><h2>${esc(a.nick)}</h2>${a.eq.tit?`<div class="tit">${esc(titOf(a))}</div>`:''}<div class="small">${U.tipo==='aluno'?'Turma '+esc(a.turma)+' · ':''}${U.tipo==='aluno'?`<button class="trbtn" id="trinf2" aria-label="Como você evolui">${etapaNome(etapaAtual(a))} ⓘ</button>`:U.tipo==='prof'?'🧑‍🏫 Professor(a)':'👑 Administrador'}</div><div class="small">🎖️ ${p[1]}${nx?` → ${nx[1]}`:''}</div><div class="pbar"><i style="width:${prog}%"></i></div></div><div class="wal"><b>${a.moral}</b><span class="small">Moralzinhas</span><span>🏆 ${a.total} pontos</span></div>`;
   const d=dly(a),m=missao();const cofOn=a.cof.last===today()||a.cof.last===yest();const days=cofOn?a.cof.days:0;
   if(U.tipo==='aluno'){let ch=0;DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()&&!feito(t,a)).forEach(t=>{const lv=t.mod==='QF'?(a.qf?5:0):LEIT[t.mod]?(a.lidos&&a.lidos[t.mod]?5:0):a.mods[t.mod]?(a.mods[t.mod].done?5:a.mods[t.mod].max||0):0;if(lv>=t.nivel){tasksCheck(a,t.mod,lv);ch=1}});if(ch)save()}
   const tasks=U.tipo==='aluno'?DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()&&!t.des):[];const des=U.tipo==='aluno'?DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()&&t.des):[];
@@ -2526,7 +2527,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-guia]');if
 function painel(){const adm=U.tipo==='adm';const tabs=(adm?[['profs','Professores']]:[]).concat([['turmas','Turmas'],['tarefas','Tarefas'],['rel','Relatórios'],['ativ','📝 Atividades'],['hab','Habilidades']].concat(adm?[['rls','Relatos'+(DB.relatos.length?' ('+DB.relatos.length+')':'')]]:[]),[['guia','📘 Guia']]);
   if(!tabs.some(t=>t[0]===PT))PT=tabs[0][0];let h='';
   if(PT==='profs'){h=`<div class="card"><label for="np">Cadastrar professor</label><div class="row"><input id="np" maxlength="20" placeholder="Ex.: AnaP"><button class="btn" data-a="addp" style="flex:none">Cadastrar</button></div>
-    <div style="margin-top:10px">${DB.profs.length?DB.profs.map((p,i)=>`<div class="li"><span>👩‍🏫 ${esc(p)}</span><button class="btn ghost" data-a="delp" data-i="${i}">Remover</button></div>`).join(''):'<p class="mut">Nenhum professor cadastrado.</p>'}</div></div>`}
+    <div style="margin-top:10px">${DB.profs.length?DB.profs.map((p,i)=>{const pi=(DB.ppins||{})[p.toUpperCase()];return`<div class="li"><span>👩‍🏫 ${esc(p)}<br><span class="small mut">${pi?'🔐 PIN criado':'⏳ Ainda não entrou (cria o PIN no primeiro acesso)'}</span></span><span style="display:flex;gap:6px;flex:none">${pi?`<button class="btn ghost" data-a="rpin" data-i="${i}" style="padding:6px 10px">Zerar PIN</button>`:''}<button class="btn ghost" data-a="delp" data-i="${i}" style="padding:6px 10px">Remover</button></span></div>`}).join(''):'<p class="mut">Nenhum professor cadastrado.</p>'}</div></div>`}
   if(PT==='turmas'){h=`<div class="card"><label for="nt">Criar turma</label><div class="row"><input id="nt" maxlength="20" placeholder="Ex.: 6A"><button class="btn" data-a="addt" style="flex:none">Criar</button></div>
     <div style="margin-top:10px"><div class="li"><span>CONVIDADO <span class="small mut">(fixa)</span></span><span class="small">${alunos().filter(x=>x.turma==='CONVIDADO').length} alunos</span></div>${DB.turmas.slice().sort((x,y)=>x.nome.localeCompare(y.nome,'pt')).map(t=>`<div class="li"><span>${esc(t.nome)} <span class="small mut">· ${esc(t.prof)} · ${alunos().filter(x=>x.turma===t.nome).length} alunos</span></span>${adm||t.prof===U.nome?`<button class="btn ghost" data-a="delt" data-n="${esc(t.nome)}">Excluir</button>`:''}</div>`).join('')}</div></div>`}
   if(PT==='tarefas'){const ok=MODS.filter(x=>x.ok);h=`<div class="card"><b>Nova tarefa de casa</b>
@@ -2563,7 +2564,8 @@ $('#painelbody').addEventListener('click',e=>{const t=e.target.closest('[data-p]
   if(a==='csvf')return csvFinal();
   if(a==='addp'){const n=$('#np').value.trim();if(!/^[A-Za-zÀ-ÿ]{2,20}$/.test(n))return toast('Use só letras, sem espaço.');
     if(n.toUpperCase()==='SONI'||DB.profs.some(p=>p.toUpperCase()===n.toUpperCase()))return toast('Esse nome já existe.');DB.profs.push(n);save();toast('Professor cadastrado');painel()}
-  if(a==='delp'){const n=DB.profs[+b.dataset.i];modal(`<h2>Remover ${esc(n)}?</h2><p>Ele não conseguirá mais entrar como professor.</p>`,[['Remover',()=>{DB.profs.splice(+b.dataset.i,1);save();painel()}],['Cancelar',()=>{}]])}
+  if(a==='rpin'){const n=DB.profs[+b.dataset.i];return modal(`<h2>Zerar o PIN de ${esc(n)}?</h2><p>No próximo acesso, ${esc(n)} vai criar um PIN novo.</p>`,[['Zerar PIN',()=>{delete DB.ppins[n.toUpperCase()];save();toast('PIN zerado');painel()}],['Cancelar',()=>{}]])}
+  if(a==='delp'){const n=DB.profs[+b.dataset.i];modal(`<h2>Remover ${esc(n)}?</h2><p>Ele não conseguirá mais entrar como professor.</p>`,[['Remover',()=>{const x=DB.profs.splice(+b.dataset.i,1)[0];if(x&&DB.ppins)delete DB.ppins[x.toUpperCase()];save();painel()}],['Cancelar',()=>{}]])}
   if(a==='addt'){const n=$('#nt').value.trim().toUpperCase();if(!/^[A-Z0-9À-Ý ºª-]{1,20}$/.test(n))return toast('Nome de turma inválido.');
     if(turmaList().includes(n))return toast('Essa turma já existe.');DB.turmas.push({nome:n,prof:U.nome});save();toast('Turma criada');painel()}
   if(a==='delt'){const n=b.dataset.n;modal(`<h2>Excluir a turma ${esc(n)}?</h2><p>Os alunos dela passam para CONVIDADO.</p>`,[['Excluir',()=>{DB.turmas=DB.turmas.filter(t=>t.nome!==n);alunos().forEach(x=>{if(x.turma===n){x.turma='CONVIDADO';pushAluno(x)}});DB.tarefas=DB.tarefas.filter(t=>t.turma!==n);save();painel()}],['Cancelar',()=>{}]])}
@@ -2585,7 +2587,7 @@ $('#painelbody').addEventListener('change',e=>{if(e.target.id==='rt'){RT=e.targe
 /* ===== versão online (Firebase) ===== */
 const FBCFG={apiKey:"AIzaSyAyCox7CarDamBXdvwxryzBIUZboN13teQ",authDomain:"dinheiro-na-moral.firebaseapp.com",projectId:"dinheiro-na-moral",storageBucket:"dinheiro-na-moral.firebasestorage.app",messagingSenderId:"201025393364",appId:"1:201025393364:web:fd2577541a1b80db61a141"};
 var FS=null,PT_=null;let lastCfg='',lastTk={},lastA={},lastRl={},lastBc='',RF_=null;
-const cfgJ=()=>JSON.stringify({pin:DB.pin,profs:DB.profs,turmas:DB.turmas});
+const cfgJ=()=>JSON.stringify({pin:DB.pin,profs:DB.profs,turmas:DB.turmas,ppins:DB.ppins||{},seed:DB.seed||0});
 function pushAluno(x){if(!FS)return;const k=Object.keys(DB.alunos).find(k=>DB.alunos[k]===x);if(!k)return;const j=JSON.stringify(x);if(lastA[k]===j)return;lastA[k]=j;FS.collection('alunos').doc(k).set(JSON.parse(j)).catch(()=>toast('⚠️ Sem conexão: tentaremos de novo'))}
 function pushAll(){if(!FS)return;
   const c=cfgJ();if(c!==lastCfg){lastCfg=c;FS.collection('dnm').doc('config').set(JSON.parse(c))}
@@ -2599,7 +2601,7 @@ function refresh(){clearTimeout(RF_);RF_=setTimeout(()=>{if(!$('#modal').hidden)
 function listen(){
   FS.collection('alunos').onSnapshot(q=>{q.docChanges().forEach(ch=>{const id=ch.doc.id;if(U&&id===U.key)return;
     if(ch.type==='removed')delete DB.alunos[id];else{DB.alunos[id]=fixA(ch.doc.data());lastA[id]=JSON.stringify(DB.alunos[id])}});refresh()});
-  FS.collection('dnm').doc('config').onSnapshot(d=>{if(!d.exists||d.metadata.hasPendingWrites)return;const c=d.data();DB.pin=c.pin||null;DB.profs=c.profs||[];DB.turmas=c.turmas||[];lastCfg=cfgJ();refresh()});
+  FS.collection('dnm').doc('config').onSnapshot(d=>{if(!d.exists||d.metadata.hasPendingWrites)return;const c=d.data();DB.pin=c.pin||null;DB.profs=c.profs||[];DB.ppins=c.ppins||{};DB.seed=c.seed||0;DB.turmas=c.turmas||[];lastCfg=cfgJ();refresh()});
   FS.collection('relatos').onSnapshot(q=>{if(q.metadata.hasPendingWrites)return;DB.relatos=[];lastRl={};q.forEach(d=>{DB.relatos.push(d.data());lastRl[d.id]=1});DB.relatos.sort((x,y)=>x.id-y.id);refresh()});
   FS.collection('tarefas').onSnapshot(q=>{if(q.metadata.hasPendingWrites)return;DB.tarefas=[];lastTk={};q.forEach(d=>{const t=d.data();DB.tarefas.push(t);lastTk[d.id]=JSON.stringify(t)});refresh()})}
 function boot(){try{const s=JSON.parse(localStorage.getItem(KEY+'_s'));if(s&&DB.alunos[s.key]&&(s.tipo!=='prof'||DB.profs.includes(s.nome)))U=s}catch(e){}
@@ -2611,7 +2613,7 @@ if(window.firebase){
   const to=new Promise((_,r)=>setTimeout(()=>r('tempo'),10000));
   Promise.race([Promise.all([FS.collection('dnm').doc('config').get(),FS.collection('alunos').get(),FS.collection('tarefas').get(),FS.collection('relatos').get().catch(()=>null)]),to]).then(([c,al,tk,rl])=>{
     DB.relatos=[];lastRl={};if(rl)rl.forEach(d=>{DB.relatos.push(d.data());lastRl[d.id]=1});DB.relatos.sort((x,y)=>x.id-y.id);
-    const cd=c.exists?c.data():{};DB.pin=cd.pin||null;DB.profs=cd.profs||[];DB.turmas=cd.turmas||[];lastCfg=cfgJ();
+    const cd=c.exists?c.data():{};DB.pin=cd.pin||null;DB.profs=cd.profs||[];DB.ppins=cd.ppins||{};DB.seed=cd.seed||0;DB.turmas=cd.turmas||[];lastCfg=cfgJ();
     const LOC=DB.alunos||{};let SK=null;try{SK=(JSON.parse(localStorage.getItem(KEY+'_s'))||{}).key}catch(e){}
     DB.alunos={};al.forEach(d=>{DB.alunos[d.id]=fixA(d.data());lastA[d.id]=JSON.stringify(DB.alunos[d.id])});
     if(SK&&LOC[SK]){const l=fixA(LOC[SK]),sv=DB.alunos[SK];
