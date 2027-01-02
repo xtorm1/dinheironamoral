@@ -1595,11 +1595,12 @@ const TB_SAL=4000,TB_FIX=[['🏠','Moradia',1200],['⚡','Energia',250],['🚌',
 const TB_RES0=1000,TB_ANO0=2020,TB_MESES=360,TB_FUT=0.3,TB_REF=0.5,TB_DESP=3200,TB_IPVA=1500,TB_MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const TB_EV={
   imp1:[['💊','Farmácia: antibiótico e remédios',80,200],['🐶','Vacina do cachorro',80,150],['🧾','A conta de luz veio com bandeira vermelha',80,120],['👓','Óculos novos para a escola',150,250]],
-  imp2:[['🚿','Cano estourado: conserto hidráulico',300,700],['🔌','O chuveiro queimou: troca e instalação',300,450],['🦷','Dentista: tratamento de emergência',300,600],['📱','A tela do celular quebrou',300,700]],
+  imp2:[['🚿','Cano estourado: conserto hidráulico',300,700],['🔌','O chuveiro queimou: troca e instalação',300,450],['🦷','Dentista: tratamento de emergência',300,600],['📱','A tela do celular quebrou',300,700],['🔋','Auto elétrica: bateria e parte elétrica do carro',250,350],['🚙','Funilaria: amassado no carro',400,600]],
   imp3:[['🚗','O motor do carro quebrou',1000,2000],['🧊','A geladeira queimou',1500,2000]],
   ren:[['⏱️','Hora extra no trabalho',200,500],['🧑‍💻','Trabalho extra no fim de semana',150,250],['📦','Vendeu algo que não usava mais',80,150]],
-  ten:[['👟','Tênis em promoção',250,350],['🍔','Pedir delivery hoje',50,80],['🎮','Lançou um jogo novo',200,300],['🎤','Show da sua banda favorita',150,250],['📺','TV nova "imperdível"',1500,2500]],
-  soc:[['🎂','Aniversário de um amigo: presente',40,80],['🍕','Pizza com os colegas',50,80]],
+  ten:[['👟','Tênis em promoção',250,350],['🍔','Pedir delivery hoje',50,80],['🎮','Lançou um jogo novo',200,300],['🎤','Show da sua banda favorita',150,250]],
+  tenG:[['📺','TV nova "imperdível"',1500,2500]],
+  soc:[['🎂','Aniversário de um amigo: presente',40,80],['🍕','Pizza com os colegas',50,80],['✈️','Viagem extra de fim de semana',350,450]],
   cre:[['🏦','Empréstimo pré-aprovado de R$ 1.000, "sem burocracia"',1000],['💳','Cheque especial liberado: R$ 500 na conta',500]],
   tra:[['☀️','Dia tranquilo. Nada aconteceu.']]};
 const TB_CAL={1:['ten','🎭','Carnaval: blocos, fantasia e viagem',200,400],4:['soc','💐','Dia das Mães: presente',100,250],6:['soc','🏖️','Férias escolares: passeio com a família',300,600],7:['soc','👔','Dia dos Pais: presente',100,250],9:['soc','🧸','Dia das Crianças: presente',100,250],10:['ten','🛍️','Black Friday: "tudo pela metade do preço"',500,1200],11:['soc','🎄','Natal: presentes e ceia',400,800]};
@@ -1620,7 +1621,9 @@ function tbNovo(){const a=me(),F=tbFam(a),k=F.k,m=k%12;
   const renda=[['💼','Renda líquida da família',TB_SAL]];if(m===10)renda.push(['🎁','1ª parcela do 13º salário',TB_SAL/2]);if(m===11)renda.push(['🎁','2ª parcela do 13º salário',TB_SAL/2]);if(m===0&&k>=12)renda.push(['🏝️','Férias: 1/3 a mais sobre a renda',Math.round(TB_SAL/3)]);
   const fix=TB_FIX.map(x=>x.slice());if(m===0)fix.push(['🎒','Material escolar',400]);
   const parc=(F.parc||[]).filter(p=>p.n>0).map(p=>[p.ic,p.txt+' (parcela '+(p.t-p.n+1)+' de '+p.t+')',p.v]);
-  const tp=['imp1','imp1','imp2','imp2','ren','ren','ren','ten','ten','ten','soc','soc','cre','cre','tra'];if(Math.random()<.25)tp[3]='imp3';
+  const y=TB_ANO0+Math.floor(k/12);if(!F.anoC||F.anoC.y!==y)F.anoC={y,grande:0,ren:0};const nr=Math.max(0,3-F.anoC.ren);
+  const tp=['imp1','imp1','imp2','imp2',...Array(nr).fill('ren'),...['imp1','tra','tra'].slice(0,3-nr),'ten','ten','ten','soc','soc','cre','cre','tra'];
+  if(!F.anoC.grande){const x=Math.random();if(x<.25)tp[3]='imp3';else if(x<.35)tp[tp.indexOf('ten')]='tenG'}
   const cal=TB_CAL[m];tp.push(cal?'cal':'tra');const tipos=shuf(tp);
   const casas=[];let t=0;for(let i=0;i<=TB_FIM;i++){if(i===0)casas.push({k:'ini',ic:'🏁'});else if(TB_MERC.includes(i))casas.push({k:'mer',ic:'🛒'});else{let kk=tipos[t++],e;if(kk==='cal'){kk=cal[0];e=cal.slice(1)}else e=pick(TB_EV[kk]);casas.push({k:kk,ic:e[0],e,cal:tipos[t-1]==='cal'})}}
   TB={k,m,renda,fix,parc,casas,pos:0,car:F.car,res:F.res,inv:F.inv,dC:F.dC,dE:F.dE,invIni:0,resg:false,usouRes:false,tent:0,resist:0,log:[],pend:[],fase:'plan',dado:null,ipva:m===0?'vista':null,patIni:tbPat(F)};tbSalvar()}
@@ -1642,6 +1645,7 @@ function tbTela(){const b=$('#tabbody');if(TB.fase==='apos')return tbApos();
     ${TB.fix.map(x=>`<tr><td>${x[0]} ${x[1]}</td><td>− ${brlR(x[2])}</td></tr>`).join('')}${TB.parc.map(x=>`<tr><td>${x[0]} ${esc(x[1])}</td><td>− ${brlR(x[2])}</td></tr>`).join('')}
     ${ip?`<tr><td>🚗 IPVA e IPTU (${TB.ipva==='vista'?'à vista, 5% de desconto':'parcela 1 de 3'})</td><td>− ${brlR(TB.ipva==='vista'?Math.round(TB_IPVA*.95):TB_IPVA/3)}</td></tr>`:''}
     <tr class="atot"><td><b>Disponível para dividir</b></td><td><b>${brlR(S)}</b></td></tr></tbody></table>
+    ${F.anoC?`<p class="small mut" style="margin:6px 0 0">Em ${F.anoC.y}: rendas extras ${F.anoC.ren} de 3 · evento grande (acima de ${brlR(TB_SAL*.24)}) ${F.anoC.grande?'já aconteceu':'ainda pode acontecer'}.</p>`:''}
     ${ip?`<p class="small" style="margin:8px 0 4px"><b>Janeiro chegou com IPVA e IPTU (${brlR(TB_IPVA)}).</b> Como pagar?</p><label class="pop ${TB.ipva==='vista'?'on':''}"><input type="radio" name="tbip" value="vista" ${TB.ipva==='vista'?'checked':''}><span>À vista, com 5% de desconto</span><b>${brlR(Math.round(TB_IPVA*.95))}</b></label><label class="pop ${TB.ipva==='parc'?'on':''}"><input type="radio" name="tbip" value="parc" ${TB.ipva==='parc'?'checked':''}><span>Em 3 parcelas, sem desconto</span><b>3 × ${brlR(TB_IPVA/3)}</b></label>`:''}</div>
     <div class="card"><b>🧮 Divida o dinheiro</b><p class="small mut" style="margin:4px 0 6px">Ainda faltam as compras do mercado, 4 vezes no mês (de R$ 250 a R$ 400 cada, uns R$ 1.300 no total). Meta da Atividade 2: reservar 5% da renda (${brlR(TB_SAL*.05)}) e investir 10% (${brlR(TB_SAL*.1)}).</p>
     ${div?`<label class="alab" for="tbpag">💳 Pagar dívidas (${brlR(div)}): <b id="tbpagv"></b></label><input type="range" id="tbpag" min="0" max="${f10(Math.min(div,S))}" step="10" value="0">`:''}
@@ -1678,13 +1682,13 @@ function tbMercado(v){modal(`<div class="big">🛒</div><h2>Fim da semana</h2><p
 function tbEvento(c,v){const e=c.e,k=c.k;
   if(k==='imp1'||k==='imp2'||k==='imp3')modal(`<div class="big">${e[0]}</div><h2>${k==='imp3'?'Imprevisto grande!':'Imprevisto!'}</h2><p>${esc(e[1])}: <b>${brlR(v)}</b>.</p><p class="small mut">Imprevistos acontecem. É para isso que existe a reserva de emergência.</p>`,[['Pagar',()=>tbPagar(v,e[0],e[1],tbDone)]]);
   else if(k==='ren')modal(`<div class="big">${e[0]}</div><h2>Renda extra!</h2><p>${esc(e[1])}: <b>+ ${brlR(v)}</b>. O que fazer com esse dinheiro?</p>`,[['🛟 Guardar na reserva',()=>{TB.res+=v;tbLog(e[0],e[1]+' (reserva)',v);tbDone()}],['📈 Investir',()=>{TB.inv+=v;tbLog(e[0],e[1]+' (investido)',v);tbDone()}],['👛 Deixar na carteira',()=>{TB.car+=v;tbLog(e[0],e[1],v);tbDone()}]]);
-  else if(k==='ten'){TB.tent++;modal(`<div class="big">${e[0]}</div><h2>${c.cal?TB_MN[TB.m]+'!':'Tentação!'}</h2><p>${esc(e[1])}: <b>${brlR(v)}</b>. Isso é uma necessidade ou um desejo?</p>`,[['💪 Resistir',()=>{TB.resist++;tbLog(e[0],e[1]+' (resistiu)',0);tbDone()}],['🛍️ Comprar',()=>tbPagar(v,e[0],e[1],tbDone,true)]])}
+  else if(k==='ten'||k==='tenG'){TB.tent++;modal(`<div class="big">${e[0]}</div><h2>${c.cal?TB_MN[TB.m]+'!':'Tentação!'}</h2><p>${esc(e[1])}: <b>${brlR(v)}</b>. Isso é uma necessidade ou um desejo?</p>`,[['💪 Resistir',()=>{TB.resist++;tbLog(e[0],e[1]+' (resistiu)',0);tbDone()}],['🛍️ Comprar',()=>tbPagar(v,e[0],e[1],tbDone,true)]])}
   else if(k==='soc'){const m=Math.round(v/2/5)*5;modal(`<div class="big">${e[0]}</div><h2>${c.cal?'Data especial':'Compromisso com os amigos'}</h2><p>${esc(e[1])}: <b>${brlR(v)}</b>.</p>`,[['🎉 Participar',()=>tbPagar(v,e[0],e[1],tbDone,true)],[`💡 Algo mais em conta (${brlR(m)})`,()=>tbPagar(m,e[0],e[1]+' (mais em conta)',tbDone,true)],['🙅 Não gastar desta vez',()=>{tbLog(e[0],e[1]+' (não gastou)',0);tbDone()}]])}
   else if(k==='cre')modal(`<div class="big">${e[0]}</div><h2>Oferta de crédito</h2><p>${esc(e[1])}. Os juros são de <b>${TB_JE}% ao mês</b>.</p><p class="small mut">Crédito não é renda: é uma dívida que volta com juros.</p>`,[['🙅 Recusar',()=>{tbLog(e[0],'Recusou o crédito',0);tbDone()}],['✍️ Aceitar',()=>{TB.car+=e[2];TB.dE+=e[2];tbLog(e[0],'Pegou crédito (vira dívida)',e[2]);tbDone()}]]);
   else modal(`<div class="big">${e[0]}</div><p>${esc(e[1])}</p>`,[['Continuar',tbDone]])}
 function tbRolar(){if(TB.pend.length||TB.fase!=='jogo')return;const d=rnd(1,6),de=TB.pos,ate=Math.min(TB_FIM,de+d);TB.dado=d;TB.pos=ate;
   for(let i=de+1;i<=ate;i++)if(TB_MERC.includes(i))TB.pend.push({t:'mer',v:tbR(250,400)});
-  const c=TB.casas[ate];if(c.k!=='mer'){const e=c.e;TB.pend.push({t:'ev',i:ate,v:e.length>3?tbR(e[2],e[3]):0})}tbSalvar();tbTela();setTimeout(tbNext,350)}
+  const c=TB.casas[ate];if(c.k!=='mer'){const e=c.e;TB.pend.push({t:'ev',i:ate,v:e.length>3?tbR(e[2],e[3]):0});const A=tbFam(me()).anoC;if(A){if(c.k==='imp3'||c.k==='tenG')A.grande++;if(c.k==='ren')A.ren++}}tbSalvar();tbTela();setTimeout(tbNext,350)}
 function tbFechar(){const a=me(),F=tbFam(a),tx=tbTaxa(TB.k),base=Math.min(TB.invIni,TB.inv),rend=Math.round(base*tx.v)/100,jc=Math.round(TB.dC*TB_JC)/100,je=Math.round(TB.dE*TB_JE)/100;
   TB.rend=rend;TB.jc=jc;TB.je=je;TB.tx=tx;TB.inv+=rend;TB.dC+=jc;TB.dE+=je;
   ['res','inv','car','dC','dE'].forEach(k=>F[k]=Math.round(TB[k]*100)/100);F.rec+=tbSoma(TB.renda);if(TB.m===10||TB.m===11)F.p13++;if(TB.renda.some(x=>x[0]==='🏝️'))F.fer++;
