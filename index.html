@@ -929,7 +929,7 @@ $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(
 let TRI='moedinha',AV=AVS[0];
 const profOf=k=>DB.profs.find(p=>p.toUpperCase()===k);
 const semAc=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function trilhasInfo(){const L=[['moedinha','moderada, aumenta a cada nível'],['cofrinho','moderada, aumenta a cada nível'],['investidor','alta, desde o primeiro nível']];
+function trilhasInfo(){const L=[['moedinha','perguntas moderadas, que ficam mais difíceis a cada nível'],['cofrinho','perguntas moderadas e difíceis misturadas, que ficam mais exigentes a cada nível'],['investidor','perguntas moderadas e difíceis misturadas, que ficam mais exigentes a cada nível']];
   modal(`<h2>🧭 Como você evolui</h2><div style="text-align:left"><p class="small">Os 15 módulos são divididos em três etapas, dos conceitos mais simples aos mais avançados. Todos começam como 🪙 <b>Moedinha</b>.</p>
   <table class="stab" style="margin-top:6px"><thead><tr><th>Etapa</th><th>Módulos</th><th>Acerto</th><th>Chefão</th></tr></thead><tbody>${L.map(([k],i)=>`<tr><td>${TRILHAS[k].ic} ${TRILHAS[k].nome}</td><td>${etapaFaixa(i)}</td><td>${Math.round(5*TRILHAS[k].mult)}</td><td>${Math.round(100*TRILHAS[k].mult)}</td></tr>`).join('')}</tbody></table>
   <p class="small mut" style="margin:4px 0 0">Pontos por acerto e por chefão vencido. Os bônus de cada nível também aumentam nas etapas seguintes.</p>
@@ -1626,7 +1626,7 @@ const rpt=a=>!!G&&!G.treino&&!G.boss&&cicLv(a,G.mid)>=G.lvl;
 function startGame(mid,boss,op){op=op||{};G={mid,boss,treino:!!op.treino,lvl:op.lvl||1,q:0,lives:3,seq:0,ac:0,er:0,lvlErr:0,ganho:0,used:new Set(),lock:false,tm:null};if(mid==='m15')G.sim=newSim(G.lvl);show('game');nextQ();if(rpt(me()))toast('🔁 Nível '+G.lvl+' já concluído neste ciclo: os pontos valem 10%.')}
 const adj=p=>{const a=me();ensureCycle(a);return a.cic.done[G.mid]?Math.ceil(p*.1):p};
 /* nível do conteúdo conforme a trilha (módulos 3 a 15) */
-function effLv(mid,lv){return etapaIdx(mid)===2?[2,2,3,4,5][lv-1]:lv}
+function effLv(mid,lv){if(etapaIdx(mid)<=0)return lv;return Math.random()<.5?lv:[2,3,4,5,5][lv-1]}
 function hud(){const x=MODMAP[G.mid];
   $('#hud').innerHTML=`<button id="quit" aria-label="Sair da partida">✕</button><div class="ht"><b>${x.ic} ${x.nome}</b><span>${G.boss?'Chefão: '+x.boss.nome+' · '+(G.q+1)+'/5':(G.treino?'🏋️ Treino · ':'')+(G.sim?'Mês ':'Nível ')+G.lvl+' · '+(G.sim?'escolha ':'pergunta ')+(G.q+1)+'/10'}</span></div><div class="lv">${G.boss?'⏱️':G.treino?'∞':'❤️ '+G.lives}</div>`;
   $('#lbar').innerHTML=[1,2,3,4,5].map(i=>`<i class="${(G.boss||i<=G.lvl)?'on':''}"></i>`).join('');
