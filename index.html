@@ -1736,7 +1736,7 @@ $('#tabbody').addEventListener('click',e=>{const t=e.target;
   if(t.closest('#tbprox')){tbNovo();tbTela();window.scrollTo(0,0);return}
   if(t.closest('#tbapos'))return tbApos();
   if(t.closest('#tbproj'))return tbProj();
-  if(t.closest('#tbrec')){const F=tbFam(me());return modal(`<div class="big">🔄</div><h2>Recomeçar em janeiro de 2020?</h2><p>Você vai perder ${F.k} ${F.k===1?'mês':'meses'} de história da família. Os pontos e as medalhas continuam.</p>`,[['Recomeçar',()=>{const a=me();a.fam=null;a.tbCur=null;tbNovo();tbTela();window.scrollTo(0,0)}],['Cancelar',()=>{}]])}
+  if(t.closest('#tbrec')){const F=tbFam(me());return modal(`<div class="big">🔄</div><h2>Recomeçar em janeiro de 2020?</h2><p>Você vai perder ${F.k} ${F.k===1?'mês':'meses'} de história da família e as medalhas do Tabuleiro. Os pontos já ganhos continuam.</p>`,[['Recomeçar',()=>{const a=me();a.fam=null;a.tbCur=null;a.tab={n:0,best:0};a.medals=(a.medals||[]).filter(m=>!['tab1','tab3','tabano','tab30'].includes(m));tbNovo();tbTela();window.scrollTo(0,0)}],['Cancelar',()=>{}]])}
   if(t.closest('#tbnova')){const a=me();a.fam=null;a.tbCur=null;tbNovo();tbTela();window.scrollTo(0,0)}});
 function tbHome(a){const F=a.fam;return F&&F.k?(F.k>=TB_MESES?'🏖️ Aposentadoria':`📅 ${tbNomeMes(F.k)} · ${brlR(tbIdx(F))}/mês`):'▶️ Começar em janeiro de 2020'}
 
