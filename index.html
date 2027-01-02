@@ -1588,9 +1588,9 @@ $('#ativbody').addEventListener('click',e=>{const t=e.target;
   if(t.closest('#osave'))return orcSalvar()});
 
 /* ===== JOGO 3: Tabuleiro do Mês ===== */
-const TB_SAL=3000,TB_FIX=[['🏠','Aluguel',850],['⚡','Energia',160],['🚰','Água',90],['🌐','Internet',100],['🚌','Transporte',220]],TB_MERC=[5,10,15,20],TB_FIM=20,TB_JC=12,TB_JE=8,TB_JI=1;
+const TB_SAL=3000,TB_FIX=[['🏠','Moradia',1100],['⚡','Energia',300],['🚌','Transporte',250],['🚰','Água',150],['🌐','Internet',100]],TB_MERC=[5,10,15,20],TB_FIM=20,TB_JC=12,TB_JE=8,TB_JI=1;
 const TB_EV={
-  imp:[['💊','Remédio na farmácia',60,90],['📱','A tela do celular quebrou',200,300],['🚗','Pneu furado',100,150],['🦷','Dor de dente: consulta de emergência',150,250],['🔌','O chuveiro queimou',90,140],['🐶','Vacina do cachorro',80,120],['🧾','A conta de luz veio com bandeira vermelha',30,50]],
+  imp:[['💊','Remédio na farmácia',60,90],['📱','A tela do celular quebrou',200,300],['🚗','Pneu furado',100,150],['🦷','Dor de dente: consulta de emergência',150,250],['🔌','O chuveiro queimou',90,140],['🐶','Vacina do cachorro',80,120],['🧾','A conta de luz veio com bandeira vermelha',45,75]],
   ren:[['🧑‍💻','Você fez um trabalho extra',150,250],['📦','Vendeu algo que não usava mais',80,150],['🎁','Ganhou dinheiro de presente',50,100]],
   ten:[['👟','Tênis em promoção',250,350],['🍔','Pedir delivery hoje',50,80],['🎮','Lançou um jogo novo',200,300],['🎤','Show da sua banda favorita',150,250],['👕','Roupa da moda',120,200]],
   soc:[['🎂','Aniversário de um amigo: presente',40,80],['🍕','Pizza com os colegas',50,80]],
@@ -1611,8 +1611,8 @@ function tbTela(){const b=$('#tabbody'),L=tbLivre();
   if(TB.fase==='plan'){b.innerHTML=`<div class="lhead"><button class="btn ghost" data-tb="sair">← Início</button></div><h2 class="sec" style="margin-top:12px">🎲 Tabuleiro do Mês</h2>
     <div class="card"><b>📋 Como funciona</b><p class="small" style="margin:6px 0 0">Você vai viver um mês da vida adulta. Recebeu o salário, pagou as contas fixas e agora decide o que fazer com o resto. Depois, joga o dado e enfrenta o que aparecer: compras do mercado, imprevistos, tentações e ofertas de crédito.</p></div>
     <div class="card"><b>💵 Seu salário</b><table class="stab" style="margin-top:6px"><tbody><tr><td>Salário líquido</td><td><b>${brlR(TB_SAL)}</b></td></tr>${TB_FIX.map(x=>`<tr><td>${x[0]} ${x[1]}</td><td>− ${brlR(x[2])}</td></tr>`).join('')}<tr class="atot"><td><b>Sobra para o mês</b></td><td><b>${brlR(L)}</b></td></tr></tbody></table></div>
-    <div class="card"><b>🧮 Divida a sobra</b><p class="small mut" style="margin:4px 0 6px">Lembre: ainda faltam as compras do mercado, 4 vezes no mês (cerca de R$ 150 a R$ 200 cada).</p>
-    <label class="alab" for="tbres">🛟 Reserva de emergência: <b id="tbresv"></b></label><input type="range" id="tbres" min="0" max="${L}" step="10" value="100">
+    <div class="card"><b>🧮 Divida a sobra</b><p class="small mut" style="margin:4px 0 6px">Lembre: ainda faltam as compras do mercado, 4 vezes no mês (cerca de R$ 150 a R$ 200 cada, ou uns R$ 700 no total). No Orçamento da família, a meta era reservar 5% do salário (${brlR(TB_SAL*0.05)}) e investir 10% (${brlR(TB_SAL*0.10)}).</p>
+    <label class="alab" for="tbres">🛟 Reserva de emergência: <b id="tbresv"></b></label><input type="range" id="tbres" min="0" max="${L}" step="10" value="150">
     <label class="alab" for="tbinv">📈 Investir na renda fixa (rende ${TB_JI}% no mês): <b id="tbinvv"></b></label><input type="range" id="tbinv" min="0" max="${L}" step="10" value="100">
     <div class="orenda" style="margin-top:8px"><span class="small">👛 Fica na carteira para o mês: <b id="tbcarv"></b></span></div><p class="small rneg" id="tbplw" style="margin:6px 0 0"></p></div>
     <button class="btn" id="tbgo" style="width:100%;margin-top:12px">🎲 Começar o mês</button>`;tbPlan();return}
