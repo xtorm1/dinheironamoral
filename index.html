@@ -63,6 +63,7 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .ppanos{text-align:center;font-size:22px;margin:4px 0}#ativbody input[type=range]{padding:0;border:0;min-height:36px;accent-color:#0b6e4f;background:transparent}
 .ppfim{margin-top:8px;text-align:center;background:#0b6e4f;color:#fff;border-radius:12px;padding:8px;display:flex;flex-direction:column}.ppfim b{font-size:24px}
 .ppano{border-top:1px solid #e6ecf2;padding:6px 0}.ppano summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:4px 0;font-size:16px}.ppext{font-size:13px;margin-top:4px}.ppext td,.ppext th{white-space:nowrap;padding:4px 2px}.ppext{font-size:12px}.ppk{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.trbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline dotted;cursor:pointer}
 .lith{display:flex;align-items:center;gap:6px}.lith .lnome{flex:1}.lrem{flex:none;min-height:40px;padding:4px 10px}
 .lcalc{margin-top:6px}
 .atot td{border-top:2px solid var(--ink)}.agraf{width:100%;max-width:360px;display:block;margin:6px auto 0}
@@ -225,9 +226,10 @@ body.dal .sw.on{background:#1d4ed8}
       <label for="turma">Sua turma</label>
       <select id="turma"></select>
       <label>Sua trilha</label>
-      <p class="small mut" style="margin:0 0 6px">A trilha define a dificuldade das perguntas e quantos pontos cada acerto vale. Escolha a da sua idade.</p>
+      <p class="small mut" style="margin:0 0 6px">A trilha muda a dificuldade das perguntas dos módulos, os pontos de cada acerto e os módulos exigidos para o certificado. Escolha a da sua idade.</p>
       <div class="tri" id="tri"></div>
       <p class="small trih" id="trih"></p>
+      <button type="button" class="btn ghost" id="trinf" style="width:100%;margin-top:6px">🧭 Entenda as trilhas</button>
       <label>Seu avatar</label>
       <div class="avs" id="avs"></div>
       </div>
@@ -928,7 +930,14 @@ $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(
 let TRI='moedinha',AV=AVS[0];
 const profOf=k=>DB.profs.find(p=>p.toUpperCase()===k);
 const semAc=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const TRIH={moedinha:'🪙 <b>Moedinha:</b> perguntas mais simples, com valores pequenos e contas fáceis. Cada acerto vale os pontos normais (×1).',cofrinho:'🐷 <b>Cofrinho:</b> perguntas de dificuldade média. Cada acerto vale 50% a mais (×1,5).',investidor:'📈 <b>Investidor:</b> perguntas mais difíceis desde o primeiro nível, com contas maiores. Cada acerto vale o dobro (×2).'};
+const TRIH={moedinha:'🪙 <b>Moedinha</b> (6 a 10 anos)<br>• <b>Perguntas:</b> as mais simples, com valores pequenos e contas fáceis. Não chegam ao grau mais difícil.<br>• <b>Pontos:</b> normais (×1). Cada acerto vale 5 pontos.<br>• <b>Certificado:</b> conquistar 6 módulos.',cofrinho:'🐷 <b>Cofrinho</b> (11 a 14 anos)<br>• <b>Perguntas:</b> dificuldade média, que aumenta a cada nível até o grau mais difícil.<br>• <b>Pontos:</b> 50% a mais (×1,5). Cada acerto vale 8 pontos.<br>• <b>Certificado:</b> conquistar 12 módulos.',investidor:'📈 <b>Investidor</b> (15 anos ou mais e adultos)<br>• <b>Perguntas:</b> as mais difíceis, já a partir do primeiro nível, com contas maiores.<br>• <b>Pontos:</b> o dobro (×2). Cada acerto vale 10 pontos.<br>• <b>Certificado:</b> conquistar os 15 módulos.'};
+function trilhasInfo(){const T=['moedinha','cofrinho','investidor'],nm=k=>TRILHAS[k].ic+' '+TRILHAS[k].nome,EF={moedinha:[1,2,3,3,4],cofrinho:[1,2,3,4,5],investidor:[2,2,3,4,5]};
+  modal(`<h2>🧭 Entenda as trilhas</h2><div style="text-align:left"><p class="small">A trilha vale para os <b>15 módulos</b>. Ela muda três coisas:</p>
+  <p style="margin:10px 0 4px"><b>1. Pontos por acerto</b></p><table class="stab"><thead><tr><th>Trilha</th><th>Vale</th><th>Acerto</th><th>Chefão</th></tr></thead><tbody>${T.map(k=>`<tr><td>${nm(k)}</td><td>×${nBR(TRILHAS[k].mult,TRILHAS[k].mult%1?1:0)}</td><td>${Math.round(5*TRILHAS[k].mult)}</td><td>${Math.round(100*TRILHAS[k].mult)}</td></tr>`).join('')}</tbody></table><p class="small mut" style="margin:4px 0 0">Os bônus ao concluir cada nível também seguem o multiplicador.</p>
+  <p style="margin:12px 0 4px"><b>2. Dificuldade das perguntas</b></p><p class="small" style="margin:0 0 4px">Cada módulo tem 5 níveis. O número mostra o grau de dificuldade das perguntas em cada nível (1 = mais fácil, 5 = mais difícil).</p><table class="stab"><thead><tr><th>Nível</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>${T.map(k=>`<tr><td>${nm(k)}</td>${EF[k].map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="small mut" style="margin:4px 0 0">Nos módulos mais avançados, a Moedinha fica ainda mais leve. Os módulos 1 e 2 são iguais para todos.</p>
+  <p style="margin:12px 0 4px"><b>3. Certificado</b></p><ul class="small" style="margin:0;padding-left:18px">${T.map(k=>`<li>${nm(k)}: conquistar ${modsTrilha(k).length===15?'os 15 módulos':modsTrilha(k).length+' módulos'}.</li>`).join('')}</ul><p class="small mut" style="margin:4px 0 0">Todos os módulos ficam abertos para todas as trilhas.</p>
+  <p style="margin:12px 0 4px"><b>O que não muda</b></p><p class="small" style="margin:0">A Biblioteca, o Desafio Final, as Atividades, os Jogos do Investidor e a Carta do dia são iguais para todos.</p>
+  <p style="margin:12px 0 4px"><b>Trocar de trilha</b></p><p class="small" style="margin:0">Ao entrar de novo com o seu apelido, você pode escolher outra trilha. Os pontos e as medalhas já conquistados continuam.</p></div>`,[['Entendi',()=>{}]]);const mb=document.querySelector('#modal .mbox');if(mb){mb.querySelector('button')?.focus({preventScroll:true});mb.scrollTop=0}}
 const triH=()=>{const e=$('#trih');if(e)e.innerHTML=TRIH[TRI]};
 const BADX=['cu','pau','rola','fdp','vsf','pqp','puta','puto','pinto','anus'];
 const BADS=['merd','bosta','porra','caralh','buceta','viad','foda','arromb','otari','retardad','macaco','nazi','hitler','xoxota','corno','vagabund','piranha','safad','sexo','bicha','whats','zap','insta','tiktok','telegram','discord'];
@@ -945,6 +954,8 @@ function renderLogin(){
 $('#nick').addEventListener('input',lmode);
 $('#tri').addEventListener('click',e=>{const b=e.target.closest('button');if(b){TRI=b.dataset.k;document.querySelectorAll('#tri button').forEach(x=>x.classList.toggle('on',x===b));triH()}});
 $('#avs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){AV=b.dataset.a;document.querySelectorAll('#avs button').forEach(x=>x.classList.toggle('on',x===b))}});
+$('#trinf').addEventListener('click',trilhasInfo);
+$('#topbar').addEventListener('click',e=>{if(e.target.closest('#trinf2'))trilhasInfo()});
 $('#enta').addEventListener('click',()=>{
   const n=$('#nick').value.trim();const er=$('#erra');const k=n.toUpperCase();
   if(k==='SONI'){const p=$('#admp').value.trim();
@@ -1572,7 +1583,7 @@ $('#ativbody').addEventListener('click',e=>{const t=e.target;
 
 function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);save();
   bancoRende(a);const {p,nx}=pat(a.total);const prog=nx?Math.round((a.total-p[0])/(nx[0]-p[0])*100):100;const tr=TRILHAS[a.trilha];
-  $('#topbar').innerHTML=`${avHTML(a,'av')}<div class="info"><h2>${esc(a.nick)}</h2>${a.eq.tit?`<div class="tit">${esc(titOf(a))}</div>`:''}<div class="small">${U.tipo==='aluno'?'Turma '+esc(a.turma)+' · ':''}${tr.ic} ${tr.nome}${U.tipo==='prof'?' · Professor(a)':U.tipo==='adm'?' · Administrador':''}</div><div class="small">🎖️ ${p[1]}${nx?` → ${nx[1]}`:''}</div><div class="pbar"><i style="width:${prog}%"></i></div></div><div class="wal"><b>${a.moral}</b><span class="small">Moralzinhas</span><span>🏆 ${a.total} pontos</span></div>`;
+  $('#topbar').innerHTML=`${avHTML(a,'av')}<div class="info"><h2>${esc(a.nick)}</h2>${a.eq.tit?`<div class="tit">${esc(titOf(a))}</div>`:''}<div class="small">${U.tipo==='aluno'?'Turma '+esc(a.turma)+' · ':''}<button class="trbtn" id="trinf2" aria-label="Entenda as trilhas">${tr.ic} ${tr.nome} ⓘ</button>${U.tipo==='prof'?' · Professor(a)':U.tipo==='adm'?' · Administrador':''}</div><div class="small">🎖️ ${p[1]}${nx?` → ${nx[1]}`:''}</div><div class="pbar"><i style="width:${prog}%"></i></div></div><div class="wal"><b>${a.moral}</b><span class="small">Moralzinhas</span><span>🏆 ${a.total} pontos</span></div>`;
   const d=dly(a),m=missao();const cofOn=a.cof.last===today()||a.cof.last===yest();const days=cofOn?a.cof.days:0;
   if(U.tipo==='aluno'){let ch=0;DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()&&!feito(t,a)).forEach(t=>{const lv=t.mod==='QF'?(a.qf?5:0):LEIT[t.mod]?(a.lidos&&a.lidos[t.mod]?5:0):a.mods[t.mod]?(a.mods[t.mod].done?5:a.mods[t.mod].max||0):0;if(lv>=t.nivel){tasksCheck(a,t.mod,lv);ch=1}});if(ch)save()}
   const tasks=U.tipo==='aluno'?DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()&&!t.des):[];const des=U.tipo==='aluno'?DB.tarefas.filter(t=>t.turma===a.turma&&t.prazo>=today()&&t.des):[];
