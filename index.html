@@ -71,6 +71,8 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 #tabbody .stab td:last-child{white-space:nowrap;text-align:right}
 #tabbody .pop input{width:22px;min-height:22px;margin:0}
 .tbdado{text-align:center;margin-top:10px}.tbdv{font-size:56px;line-height:1.1}
+.tbst{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e6ecf2}.tbst>div:first-child{display:flex;flex-direction:column;font-size:14px}
+.tbstc{display:flex;align-items:center;gap:6px;flex:none}.tbstc .btn{padding:8px 10px;min-width:54px;font-size:15px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.tbstc .btn:disabled{opacity:.35}.tbstc b{min-width:90px;text-align:center;font-size:15px}
 .tbdie{width:76px;height:76px;margin:0 auto 8px;border-radius:18px;background:#fff;border:3px solid #0b6e4f;box-shadow:0 4px 0 #0b6e4f55;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#0b6e4f}
 .tbdie.rol{animation:tbsh .18s infinite}.tbdie.pop{animation:tbpop .6s}
 @keyframes tbsh{0%{transform:rotate(-14deg) scale(.95)}50%{transform:rotate(14deg) scale(1.05)}100%{transform:rotate(-14deg) scale(.95)}}
@@ -1702,7 +1704,7 @@ function tbCab(){const F=tbFam(me()),tx=tbTaxa(TB.k);return`<div class="lhead"><
   <h2 class="sec" style="margin-top:12px">🎲 Tabuleiro do Mês</h2><div class="tbmes"><b>📅 ${tbNomeMes(TB.k)}</b><span class="small">Mês ${TB.k+1} de ${TB_MESES} · Índice de Eficiência: <b class="${tbIdx(F)<0?'rneg':''}">${brlR(tbIdx(F))}/mês</b></span><span class="small mut">Poupança neste mês: ${nBR(tx.v,2)}% ${tx.t==='real'?'(taxa real do Banco Central)':tx.t==='fut'?'(simulação: acima da inflação, em reais de hoje)':'(valor de referência)'}</span></div>`}
 function tbSobra(){const ip=TB.m===0?(TB.ipva==='vista'?Math.round(tbIpvaV()*.95):tbIpvaV()/3):0;return tbSoma(TB.renda)-tbSoma(TB.fix)-tbSoma(TB.parc)-ip+TB.car}
 function tbTela(){const b=$('#tabbody');if(TB.fase==='apos')return tbApos();
-  if(TB.fase==='plan'){const F=tbFam(me()),div=TB.dC+TB.dE,S=tbSobra(),ip=TB.m===0,f10=x=>Math.max(0,Math.floor(x/10)*10),r0=Math.min(200,f10(S)),i0=Math.min(400,f10(S-r0));
+  if(TB.fase==='plan'){const F=tbFam(me()),div=TB.dC+TB.dE,S=tbSobra(),ip=TB.m===0,f10=x=>Math.max(0,Math.floor(x/10)*10),f50=x=>Math.max(0,Math.floor(x/50)*50),r0=Math.min(TB_SAL*.05,f50(S)),i0=Math.min(TB_SAL*.1,f50(S-r0));
     b.innerHTML=`${tbCab()}
     ${TB.k===0?`<div class="card"><b>📋 Como funciona</b><p class="small" style="margin:6px 0 0">Você vai cuidar do dinheiro de uma família de três pessoas: duas pessoas adultas, cada uma com renda líquida de ${brlR(TB_SAL1)} (${brlR(TB_SAL)} no total), e um(a) estudante adolescente. O jogo segue mês a mês, no calendário real, de janeiro de 2025 a dezembro de 2054: 30 anos. A cada mês, a família recebe a renda, paga as contas e você decide o que guardar. Depois, joga o dado e enfrenta o que aparecer. O que sobrar, e o que faltar, passa para o mês seguinte. A família começa <b>sem nenhum dinheiro guardado</b>.</p><p class="small" style="margin:6px 0 0">🔄 Se der errado, você pode recomeçar até o fim de novembro de ${TB_ANO0}. Ao começar dezembro, a família segue em frente.</p></div>`:''}
     <div class="card"><b>💵 O dinheiro do mês</b><table class="stab" style="margin-top:6px"><tbody>${TB.renda.map(x=>`<tr><td>${x[0]} ${x[1]}</td><td class="rpos">+ ${brlR(x[2])}</td></tr>`).join('')}${TB.car?`<tr><td>👛 Sobrou na carteira do mês passado</td><td class="rpos">+ ${brlR(TB.car)}</td></tr>`:''}
@@ -1713,18 +1715,26 @@ function tbTela(){const b=$('#tabbody');if(TB.fase==='apos')return tbApos();
     ${F.anoC?`<p class="small mut" style="margin:6px 0 0">Em ${F.anoC.y}: rendas extras ${F.anoC.ren} de 3 · evento grande (acima de ${brlR(TB_SAL*.24)}) ${F.anoC.grande?'já aconteceu':'ainda pode acontecer'}.</p>`:''}
     ${ip?`<p class="small" style="margin:8px 0 4px"><b>Janeiro chegou com o IPVA do carro (${brlR(tbIpvaV())}).</b> Como pagar?</p><label class="pop ${TB.ipva==='vista'?'on':''}"><input type="radio" name="tbip" value="vista" ${TB.ipva==='vista'?'checked':''}><span>À vista, com 5% de desconto</span><b>${brlR(Math.round(tbIpvaV()*.95))}</b></label><label class="pop ${TB.ipva==='parc'?'on':''}"><input type="radio" name="tbip" value="parc" ${TB.ipva==='parc'?'checked':''}><span>Em 3 parcelas, sem desconto</span><b>3 × ${brlR(tbIpvaV()/3)}</b></label>`:''}</div>
     ${tbTrocaCard()}<div class="card"><b>🧮 Divida o dinheiro</b><p class="small mut" style="margin:4px 0 6px">Ainda faltam as compras do mercado, todo sábado: ${TB.nSab} vezes neste mês (de R$ 300 a R$ 500 cada, uns ${brlR(TB.nSab*400)} no total). Meta da Atividade 2: reservar 5% da renda (${brlR(TB_SAL*.05)}) e investir 10% (${brlR(TB_SAL*.1)}).</p>
-    ${div?`<label class="alab" for="tbpag">💳 Pagar dívidas (${brlR(div)}): <b id="tbpagv"></b></label><input type="range" id="tbpag" min="0" max="${f10(Math.min(div,S))}" step="10" value="0">`:''}
-    <label class="alab" for="tbres">🛟 Guardar na reserva (hoje: ${brlR(TB.res)}): <b id="tbresv"></b></label><input type="range" id="tbres" min="0" max="${f10(S)}" step="10" value="${r0}">
-    <label class="alab" for="tbinv">📈 Investir (hoje: ${brlR(TB.inv)}): <b id="tbinvv"></b></label><input type="range" id="tbinv" min="0" max="${f10(S)}" step="10" value="${i0}">
-    <div class="orenda" style="margin-top:8px"><span class="small">👛 Fica na carteira para o mês: <b id="tbcarv"></b></span></div><p class="small rneg" id="tbplw" style="margin:6px 0 0"></p></div>
+    ${div?tbStep('tbpag','💳 Pagar dívidas',`dívida: ${brlR(div)}`,0):''}
+    ${tbStep('tbres','🛟 Guardar na reserva',`hoje: ${brlR(TB.res)}`,r0)}
+    ${tbStep('tbinv','📈 Investir',`hoje: ${brlR(TB.inv)}`,i0)}
+    <div class="orenda" style="margin-top:8px"><span class="small">👛 Fica na carteira para o mês: <b id="tbcarv"></b></span></div><p class="small" id="tbplw" style="margin:6px 0 0;color:#b3261e"></p></div>
     <button class="btn" id="tbgo" style="width:100%;margin-top:12px">🎲 Começar ${TB_MN[TB.m].toLowerCase()}</button>
     ${tbLinha(F)}${tbBotoes(F)}`;tbPlan();return}
   b.innerHTML=`${tbCab()}${tbBarra()}<div id="tbtab">${tbTab()}</div>
   ${TB.fase==='fim'?tbFim():`<div class="tbdado">${tbDadoHTML()}<p class="small" id="tbmsg" style="margin:0 0 8px">${TB.dado?`Último dado: <b>${TB.dado}</b> · dia ${TB.pos} de ${TB.fim}`:`O dado vai de 1 a ${TB_DADO}. Cada número é um dia.`}</p><button class="btn" id="tbroll" style="width:100%">🎲 Jogar o dado</button></div>`}
   ${TB.log.length?`<div class="card"><b>📒 Extrato de ${TB_MN[TB.m].toLowerCase()}</b>${TB.log.slice().reverse().map(l=>`<div class="tblog"><span>${l[0]} ${esc(l[1])}</span><b class="${l[2]<0?'rneg':l[2]>0?'rpos':''}">${l[2]?(l[2]>0?'+ ':'− ')+brlR(Math.abs(l[2])):''}</b></div>`).join('')}</div>`:''}`}
-function tbPlan(){const S=tbSobra(),g=id=>$('#'+id)?+$('#'+id).value:0,p=g('tbpag'),r=g('tbres'),i=g('tbinv'),c=S-p-r-i;
-  if($('#tbpagv'))$('#tbpagv').textContent=brlR(p);$('#tbresv').textContent=brlR(r);$('#tbinvv').textContent=brlR(i);$('#tbcarv').textContent=brlR(Math.max(0,c));
-  $('#tbplw').textContent=c<0?'A soma passou do disponível. Diminua algum valor.':'';$('#tbgo').disabled=c<0}
+function tbStep(id,t,sub,v){return`<div class="tbst"><div><b>${t}</b><span class="small mut">${sub}</span></div><div class="tbstc"><button type="button" class="btn ghost" data-st="${id}" data-d="-50" aria-label="Menos R$ 50">− 50</button><b id="${id}v" aria-live="polite"></b><button type="button" class="btn ghost" data-st="${id}" data-d="50" aria-label="Mais R$ 50">+ 50</button></div><input type="hidden" id="${id}" value="${v}"></div>`}
+function tbMaxSt(id){const S=tbSobra(),g=x=>$('#'+x)?+$('#'+x).value:0,outros=['tbpag','tbres','tbinv'].filter(x=>x!==id).reduce((a,x)=>a+g(x),0);let m=Math.max(0,S-outros);if(id==='tbpag')m=Math.min(m,TB.dC+TB.dE);return Math.floor(m*100)/100}
+function tbStepGo(id,d){const el=$('#'+id);if(!el)return;const cur=+el.value,mx=tbMaxSt(id);let v=d>0?Math.min(mx,Math.floor((cur+d)/50)*50):Math.max(0,Math.ceil((cur+d)/50)*50);if(d>0&&v<=cur)v=mx;if(d<0&&cur>mx)v=Math.min(v,mx);el.value=Math.round(v*100)/100;tbPlan()}
+function tbPlan(){const S=tbSobra(),g=id=>$('#'+id)?+$('#'+id).value:0,p=g('tbpag'),r=g('tbres'),i=g('tbinv'),c=Math.round((S-p-r-i)*100)/100;
+  ['tbpag','tbres','tbinv'].forEach(id=>{if(!$('#'+id))return;$('#'+id+'v').textContent=brlR(g(id));const mx=tbMaxSt(id);document.querySelectorAll(`[data-st="${id}"]`).forEach(b=>b.disabled=+b.dataset.d<0?g(id)<=0:g(id)>=mx)});
+  $('#tbcarv').textContent=brlR(Math.max(0,c));const merc=TB.nSab*400;
+  $('#tbplw').textContent=c<0?'A soma passou do disponível. Diminua algum valor.':c<merc?`⚠️ A carteira pode não cobrir o mercado (uns ${brlR(merc)}). O que faltar vai para o cartão.`:'';$('#tbgo').disabled=c<0}
+let TB_REP=null;const tbRepStop=()=>{clearTimeout(TB_REP);clearInterval(TB_REP);TB_REP=null};
+$('#tabbody').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-st]');if(!b||b.disabled)return;e.preventDefault();const id=b.dataset.st,d=+b.dataset.d;tbStepGo(id,d);tbRepStop();TB_REP=setTimeout(()=>{TB_REP=setInterval(()=>{if(b.disabled)return tbRepStop();tbStepGo(id,d)},110)},450)});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>$('#tabbody').addEventListener(ev,tbRepStop));
+$('#tabbody').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b&&e.detail===0&&!b.disabled)tbStepGo(b.dataset.st,+b.dataset.d)});
 function tbLog(ic,t,v){TB.log.push([ic,t,v||0])}
 function tbIniciar(conf){const F0=tbFam(me());if(!conf&&TB.k===11&&!F0.semRec)return modal(`<div class="big">⚠️</div><h2>Atenção: dezembro de ${TB_ANO0}</h2><p>Se você começar dezembro, <b>não será mais possível recomeçar a família</b>. Daqui em diante, como na vida real, ela segue em frente com as escolhas que você fez.</p><p class="small">Se quiser tentar de novo desde janeiro, esta é a última chance.</p>`,
   [['🎲 Começar dezembro',()=>{F0.semRec=1;save();tbIniciar(1)}],['🔄 Recomeçar em janeiro de '+TB_ANO0,tbRecomecar],['Voltar',()=>{}]]);
