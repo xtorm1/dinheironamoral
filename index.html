@@ -1588,7 +1588,7 @@ $('#ativbody').addEventListener('click',e=>{const t=e.target;
   if(t.closest('#osave'))return orcSalvar()});
 
 /* ===== JOGO 3: Tabuleiro do Mês ===== */
-const TB_SAL=3000,TB_FIX=[['🏠','Moradia',1000],['⚡','Energia',250],['🚌','Transporte',250],['🚰','Água',120],['🌐','Internet',80]],TB_MERC=[5,10,15,20],TB_FIM=20,TB_JC=12,TB_JE=8,TB_JI=1;
+const TB_SAL=4000,TB_FIX=[['🏠','Moradia',1200],['⚡','Energia',250],['🚌','Transporte',250],['🚰','Água',120],['🌐','Internet',80]],TB_MERC=[5,10,15,20],TB_FIM=20,TB_JC=12,TB_JE=8,TB_JI=1;
 const TB_EV={
   imp:[['💊','Remédio na farmácia',60,90],['📱','A tela do celular quebrou',200,300],['🚗','Pneu furado',100,150],['🦷','Dor de dente: consulta de emergência',150,250],['🔌','O chuveiro queimou',90,140],['🐶','Vacina do cachorro',80,120],['🧾','A conta de luz veio com bandeira vermelha',45,75]],
   ren:[['🧑‍💻','Você fez um trabalho extra',150,250],['📦','Vendeu algo que não usava mais',80,150],['🎁','Ganhou dinheiro de presente',50,100]],
@@ -1609,10 +1609,10 @@ function tbTab(){const ord=[[0,1,2,3,4,5,6],[13,12,11,10,9,8,7],[14,15,16,17,18,
   <p class="small mut" style="margin:4px 0 0;text-align:center">🛒 Compras do mercado a cada semana · o mês termina na casa ${TB_FIM}</p>`}
 function tbTela(){const b=$('#tabbody'),L=tbLivre();
   if(TB.fase==='plan'){b.innerHTML=`<div class="lhead"><button class="btn ghost" data-tb="sair">← Início</button></div><h2 class="sec" style="margin-top:12px">🎲 Tabuleiro do Mês</h2>
-    <div class="card"><b>📋 Como funciona</b><p class="small" style="margin:6px 0 0">Você vai viver um mês da vida adulta. Recebeu o salário, pagou as contas fixas e agora decide o que fazer com o resto. Depois, joga o dado e enfrenta o que aparecer: compras do mercado, imprevistos, tentações e ofertas de crédito.</p></div>
-    <div class="card"><b>💵 Seu salário</b><table class="stab" style="margin-top:6px"><tbody><tr><td>Salário líquido</td><td><b>${brlR(TB_SAL)}</b></td></tr>${TB_FIX.map(x=>`<tr><td>${x[0]} ${x[1]}</td><td>− ${brlR(x[2])}</td></tr>`).join('')}<tr class="atot"><td><b>Sobra para o mês</b></td><td><b>${brlR(L)}</b></td></tr></tbody></table></div>
-    <div class="card"><b>🧮 Divida a sobra</b><p class="small mut" style="margin:4px 0 6px">Lembre: ainda faltam as compras do mercado, 4 vezes no mês (cerca de R$ 150 a R$ 200 cada, ou uns R$ 700 no total). No Orçamento da família, a meta era reservar 5% do salário (${brlR(TB_SAL*0.05)}) e investir 10% (${brlR(TB_SAL*0.10)}).</p>
-    <label class="alab" for="tbres">🛟 Reserva de emergência: <b id="tbresv"></b></label><input type="range" id="tbres" min="0" max="${L}" step="10" value="150">
+    <div class="card"><b>📋 Como funciona</b><p class="small" style="margin:6px 0 0">Você vai cuidar do dinheiro de uma família por um mês. A família recebeu a renda do mês, pagou as contas fixas e agora você decide o que fazer com o resto. Depois, joga o dado e enfrenta o que aparecer: compras do mercado, imprevistos, tentações e ofertas de crédito.</p></div>
+    <div class="card"><b>💵 Renda da família</b><table class="stab" style="margin-top:6px"><tbody><tr><td>Renda líquida da família</td><td><b>${brlR(TB_SAL)}</b></td></tr>${TB_FIX.map(x=>`<tr><td>${x[0]} ${x[1]}</td><td>− ${brlR(x[2])}</td></tr>`).join('')}<tr class="atot"><td><b>Sobra para o mês</b></td><td><b>${brlR(L)}</b></td></tr></tbody></table></div>
+    <div class="card"><b>🧮 Divida a sobra</b><p class="small mut" style="margin:4px 0 6px">Lembre: ainda faltam as compras do mercado da família, 4 vezes no mês (cerca de R$ 250 a R$ 350 cada, ou uns R$ 1.200 no total). No Orçamento da família, a meta era reservar 5% da renda (${brlR(TB_SAL*0.05)}) e investir 10% (${brlR(TB_SAL*0.10)}).</p>
+    <label class="alab" for="tbres">🛟 Reserva de emergência: <b id="tbresv"></b></label><input type="range" id="tbres" min="0" max="${L}" step="10" value="200">
     <label class="alab" for="tbinv">📈 Investir na renda fixa (rende ${TB_JI}% no mês): <b id="tbinvv"></b></label><input type="range" id="tbinv" min="0" max="${L}" step="10" value="100">
     <div class="orenda" style="margin-top:8px"><span class="small">👛 Fica na carteira para o mês: <b id="tbcarv"></b></span></div><p class="small rneg" id="tbplw" style="margin:6px 0 0"></p></div>
     <button class="btn" id="tbgo" style="width:100%;margin-top:12px">🎲 Começar o mês</button>`;tbPlan();return}
@@ -1632,7 +1632,7 @@ function tbCobrir(f,ic,txt,done){const op=[];
   if(TB.inv>0)op.push([`📈 Resgatar o investimento (${brlR(TB.inv)})`,()=>{const u=Math.min(TB.inv,f);TB.inv-=u;TB.resg=true;tbLog('📈',txt+' (resgate)',-u);f-=u;f>0?tbCobrir(f,ic,txt,done):done()}]);
   op.push([`💳 Pagar no cartão (juros de ${TB_JC}% ao mês)`,()=>{TB.dC+=f;tbLog('💳',txt+' (cartão)',-f);done()}]);
   modal(`<div class="big">${ic}</div><h2>Faltam ${brlR(f)}</h2><p>Seu dinheiro da carteira acabou. Como você vai pagar <b>${esc(txt)}</b>?</p>${TB.resg?'':'<p class="small mut">Resgatar o investimento antes do fim do mês faz você perder o rendimento.</p>'}`,op)}
-function tbMercado(){const v=tbR(150,200);TB.q.push(()=>modal(`<div class="big">🛒</div><h2>Fim da semana</h2><p>Hora das compras do mercado: <b>${brlR(v)}</b>.</p>`,[['Pagar',()=>tbPagar(v,'🛒','Mercado da semana',tbNext)]]))}
+function tbMercado(){const v=tbR(250,350);TB.q.push(()=>modal(`<div class="big">🛒</div><h2>Fim da semana</h2><p>Hora das compras do mercado: <b>${brlR(v)}</b>.</p>`,[['Pagar',()=>tbPagar(v,'🛒','Mercado da semana',tbNext)]]))}
 function tbEvento(c){const e=c.e;
   if(c.k==='imp'){const v=tbR(e[2],e[3]);TB.q.push(()=>modal(`<div class="big">${e[0]}</div><h2>Imprevisto!</h2><p>${esc(e[1])}: <b>${brlR(v)}</b>.</p><p class="small mut">Imprevistos acontecem. É para isso que existe a reserva de emergência.</p>`,[['Pagar',()=>tbPagar(v,e[0],e[1],tbNext)]]))}
   else if(c.k==='ren'){const v=tbR(e[2],e[3]);TB.q.push(()=>modal(`<div class="big">${e[0]}</div><h2>Renda extra!</h2><p>${esc(e[1])}: <b>+ ${brlR(v)}</b>. O que fazer com esse dinheiro?</p>`,[['🛟 Guardar na reserva',()=>{TB.res+=v;tbLog(e[0],e[1]+' (reserva)',v);tbNext()}],['📈 Investir',()=>{TB.inv+=v;tbLog(e[0],e[1]+' (investido)',v);tbNext()}],['👛 Deixar na carteira',()=>{TB.car+=v;tbLog(e[0],e[1],v);tbNext()}]]))}
@@ -1662,7 +1662,7 @@ function tbPremio(){const a=me(),R=tbCalc();a.tab=a.tab||{n:0,best:0};a.tab.n++;
 $('#tabbody').addEventListener('input',e=>{if(TB&&TB.fase==='plan'&&/tbres|tbinv/.test(e.target.id))tbPlan()});
 $('#tabbody').addEventListener('click',e=>{const t=e.target;
   if(t.closest('[data-tb=sair]'))return home();
-  if(t.closest('#tbgo')){const r=+$('#tbres').value,i=+$('#tbinv').value,c=tbLivre()-r-i;if(c<0)return;TB.res=r;TB.inv=i;TB.car=c;TB.fase='jogo';tbLog('💵','Sobra do salário dividida',0);tbTela();window.scrollTo(0,0);return}
+  if(t.closest('#tbgo')){const r=+$('#tbres').value,i=+$('#tbinv').value,c=tbLivre()-r-i;if(c<0)return;TB.res=r;TB.inv=i;TB.car=c;TB.fase='jogo';tbLog('💵','Sobra da renda dividida',0);tbTela();window.scrollTo(0,0);return}
   if(t.closest('#tbroll'))return tbRolar();
   if(t.closest('#tbnovo')){tbNovo();tbTela();window.scrollTo(0,0)}});
 function tbHome(a){const T=a.tab;return T&&T.n?`✅ ${T.n} ${T.n>1?'meses':'mês'} · melhor: ${'⭐'.repeat(T.best)||'☆'}`:'▶️ Jogar'}
