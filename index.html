@@ -67,6 +67,9 @@ textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid #8fae9d;
 .rkme{text-align:center;display:flex;flex-direction:column;gap:2px;border:3px solid #e0a800}.rkme.ok{border-color:var(--g);background:#e3f7ea}.rkv{font-size:26px}
 .tbbar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}.tbbar span{background:#fff;border-radius:12px;padding:6px 2px;text-align:center;display:flex;flex-direction:column;font-size:18px;box-shadow:0 2px 0 var(--line)}.tbbar b{font-size:13px}.tbbar i{font-style:normal;font-size:11px;color:#556}
 .tbg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0 0}.tbc{aspect-ratio:1;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;box-shadow:0 2px 0 var(--line)}.tbc i{font-style:normal;font-size:10px;color:#556}.tbc.on{background:#ffe9a8;outline:3px solid #e0a800}.tb_mer{background:#e3f7ea}.tb_ini{background:#dbeafe}
+.tbmes{display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:14px;padding:8px 10px;margin:4px 0 6px;box-shadow:0 2px 0 var(--line)}.tbmes b{font-size:18px}.tb_cal{outline:2px dashed #e0a800}.rkmine td{background:#fff3c4}
+#tabbody .stab td:last-child{white-space:nowrap;text-align:right}
+#tabbody .pop input{width:22px;min-height:22px;margin:0}
 .tbdado{text-align:center;margin-top:10px}.tbdv{font-size:56px;line-height:1.1}.tblog{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0;border-bottom:1px solid #e6ecf2}
 #tabbody input[type=range]{width:100%;accent-color:#0b6e4f}
 .trbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline dotted;cursor:pointer}
@@ -477,7 +480,7 @@ MEDALS.push(['leitor','📚','Leitor da Biblioteca','Concluiu a primeira leitura
 MEDALS.push(['final','🏆','Desafio Final','Fez o Desafio Final da Biblioteca'],['final40','🧠','Mestre da Biblioteca','Acertou 88% ou mais no Desafio Final']);
 MEDALS.push(['cart1','💼','Primeira Carteira','Confirmou a primeira Carteira na Moral']);
 MEDALS.push(['rodadas','🎲','Investidor de Rodadas','Concluiu as Rodadas do Investidor'],['diversif','🧺','Ovos em Várias Cestas','Diversificou nas Rodadas, sem apostas nem criptomoedas'],['perfil','🧭','Conheço Meu Perfil','Fez o teste de perfil de investidor'],['carta5','🃏','Leitor de Cenários','Acertou 5 Cartas do dia'],['luz','⚡','Detetive da Energia','Concluiu a atividade Conta de luz'],['orc','🏠','Orçamento na Ponta do Lápis','Concluiu a atividade Orçamento da família'],['selic','📈','Analista da Selic','Entregou o texto sobre a taxa Selic'],['poup','🐖','Poupador de Longo Prazo','Concluiu a atividade Dinheiro rendendo']);
-MEDALS.push(['plan','🎯','Planejador','Salvou um plano em Minha meta'],['cert','📃','Certificado na Mão','Conquistou um certificado'],['tab1','🎲','Primeiro Mês','Concluiu um mês no Tabuleiro do Mês'],['tab3','🌟','Mês Perfeito','Fechou um mês do Tabuleiro com 3 estrelas'],['cond1','🐷','Cofrinho','Conquistou os módulos 1 a 6'],['cond2','📈','Investidor','Conquistou os módulos 7 a 11'],['cond3','🏆','Investidor Completo','Conquistou os módulos 12 a 15 e liberou os Jogos do Investidor'],['familia','🏠','Missão em Família','Fez uma Missão para casa'],['familia5','👨‍👩‍👧','Família na Moral','Fez 5 Missões para casa']);
+MEDALS.push(['plan','🎯','Planejador','Salvou um plano em Minha meta'],['cert','📃','Certificado na Mão','Conquistou um certificado'],['tab1','🎲','Primeiro Mês','Concluiu um mês no Tabuleiro do Mês'],['tab3','🌟','Mês Perfeito','Fechou um mês do Tabuleiro com 3 estrelas'],['tabano','📆','1 Ano de Família','Completou 12 meses no Tabuleiro do Mês'],['tab30','🏖️','Aposentadoria','Completou os 30 anos do Tabuleiro do Mês'],['cond1','🐷','Cofrinho','Conquistou os módulos 1 a 6'],['cond2','📈','Investidor','Conquistou os módulos 7 a 11'],['cond3','🏆','Investidor Completo','Conquistou os módulos 12 a 15 e liberou os Jogos do Investidor'],['familia','🏠','Missão em Família','Fez uma Missão para casa'],['familia5','👨‍👩‍👧','Família na Moral','Fez 5 Missões para casa']);
 MEDALS.push(['todos','👑','Magnata Completo','Conquistou os 15 módulos']);
 const PAT=[[0,'Moedinha'],[500,'Poupador'],[2000,'Esperto'],[5000,'Investidor'],[10000,'Magnata na Moral']];
 const MIS=[
@@ -1027,7 +1030,7 @@ function jogosHTML(a){const q=rodReq(a),ok=rodOk(a),staff=U.tipo!=='aluno';
   <button class="mod jmod ${a.glo?'':'lock'}" id="perfb"><span class="mh"><span class="ic">🧭</span><span class="n">INTRODUÇÃO${a.glo?'':' · 🔒'}</span></span><b>Meu perfil de investidor</b><span>Descubra quanto risco combina com você.</span><span class="tr jst">${a.perfil?'✅ '+PERFIS[a.perfil.p].ic+' '+PERFIS[a.perfil.p].n:a.glo?'▶️ Fazer o teste':'⬜ Glossário do investidor'}</span></button>
   <button class="mod jmod ${ok?'':'lock'}" id="rodb"><span class="mh"><span class="ic">🎲</span><span class="n">JOGO 1${ok?'':' · 🔒'}</span></span><b>Rodadas do Investidor</b><span>Invista R$ 10.000 fictícios em 10 rodadas.</span><span class="tr jst">${ok?(staff&&!(q.inv&&q.perf)?'🔓 Acesso '+(U.tipo==='adm'?'do ADM':'do professor'):rodHome(a)):`${q.inv?'✅':'⬜'} Etapa Investidor<br>${q.perf?'✅':'⬜'} Meu perfil`}</span></button>
  ${(()=>{const co=cartOk(a),n=cartDiasOk(a);return`<button class="mod jmod ${co?'':'lock'}" id="cartb"><span class="mh"><span class="ic">💼</span><span class="n">JOGO 2${co?'':' · 🔒'}</span></span><b>Carteira na Moral</b><span>Invista com preços reais, no fim de semana.</span><span class="tr jst">${co?(staff&&n<CART_DIAS?'🔓 Acesso '+(U.tipo==='adm'?'do ADM':'do professor'):'▶️ Abrir a carteira'):'🎲 Rodadas em '+Math.min(n,CART_DIAS)+' de '+CART_DIAS+' dias'}</span></button>`})()}
-  <button class="mod jmod ${ok?'':'lock'}" id="tabb"><span class="mh"><span class="ic">🎲</span><span class="n">JOGO 3${ok?'':' · 🔒'}</span></span><b>Tabuleiro do Mês</b><span>Viva um mês da vida adulta e feche no azul.</span><span class="tr jst">${ok?tbHome(a):`${q.inv?'✅':'⬜'} Etapa Investidor<br>${q.perf?'✅':'⬜'} Meu perfil`}</span></button>
+  <button class="mod jmod ${ok?'':'lock'}" id="tabb"><span class="mh"><span class="ic">🎲</span><span class="n">JOGO 3${ok?'':' · 🔒'}</span></span><b>Tabuleiro do Mês</b><span>Cuide do dinheiro de uma família por 30 anos, mês a mês.</span><span class="tr jst">${ok?tbHome(a):`${q.inv?'✅':'⬜'} Etapa Investidor<br>${q.perf?'✅':'⬜'} Meu perfil`}</span></button>
   </div><div class="jbreve">🚧 Novos jogos em breve</div></div>`}
 function rodadas(){if(!rodOk(me()))return rodTrava();rodLoad();if(!ROD)rodNovo();RSEL=[];RPCT=50;rodTela();show('rod')}
 function rodTopo(){const a=me();return`<h2 class="sec" style="margin-top:4px">🎲 Rodadas do Investidor</h2>
@@ -1587,85 +1590,155 @@ $('#ativbody').addEventListener('click',e=>{const t=e.target;
   if(t.closest('#opcopy')){orcPrevLer();orcPrevIt(ORD).forEach(([k])=>{const v=k[0]==='x'?((ORD.x[+k.slice(1)]||{}).v||0):(+ORD.v[k]||0);(ORD.p[k]=ORD.p[k]||[0,0,0])[2]=v});const y=window.scrollY;orcTela();window.scrollTo(0,y);toast('📋 Orçamento copiado para o mês 3');return}
   if(t.closest('#osave'))return orcSalvar()});
 
-/* ===== JOGO 3: Tabuleiro do Mês ===== */
-const TB_SAL=4000,TB_FIX=[['🏠','Moradia',1200],['⚡','Energia',250],['🚌','Transporte',250],['🚰','Água',120],['🌐','Internet',80]],TB_MERC=[5,10,15,20],TB_FIM=20,TB_JC=12,TB_JE=8,TB_JI=1;
+/* ===== JOGO 3: Tabuleiro do Mês — a vida de uma família de 2020 a 2049 ===== */
+const TB_SAL=4000,TB_FIX=[['🏠','Moradia',1200],['⚡','Energia',250],['🚌','Transporte',250],['🚰','Água',120],['🌐','Internet',80]],TB_MERC=[5,10,15,20],TB_FIM=20,TB_JC=12,TB_JE=8;
+const TB_RES0=1000,TB_ANO0=2020,TB_MESES=360,TB_FUT=0.3,TB_REF=0.5,TB_DESP=3200,TB_IPVA=1500,TB_MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const TB_EV={
-  imp:[['💊','Remédio na farmácia',60,90],['📱','A tela do celular quebrou',200,300],['🚗','Pneu furado',100,150],['🦷','Dor de dente: consulta de emergência',150,250],['🔌','O chuveiro queimou',90,140],['🐶','Vacina do cachorro',80,120],['🧾','A conta de luz veio com bandeira vermelha',45,75]],
-  ren:[['🧑‍💻','Você fez um trabalho extra',150,250],['📦','Vendeu algo que não usava mais',80,150],['🎁','Ganhou dinheiro de presente',50,100]],
-  ten:[['👟','Tênis em promoção',250,350],['🍔','Pedir delivery hoje',50,80],['🎮','Lançou um jogo novo',200,300],['🎤','Show da sua banda favorita',150,250],['👕','Roupa da moda',120,200]],
+  imp1:[['💊','Farmácia: antibiótico e remédios',80,200],['🐶','Vacina do cachorro',80,150],['🧾','A conta de luz veio com bandeira vermelha',80,120],['👓','Óculos novos para a escola',150,250]],
+  imp2:[['🚿','Cano estourado: conserto hidráulico',300,700],['🔌','O chuveiro queimou: troca e instalação',300,450],['🦷','Dentista: tratamento de emergência',300,600],['📱','A tela do celular quebrou',300,700]],
+  imp3:[['🚗','O motor do carro quebrou',1000,2000],['🧊','A geladeira queimou',1500,2000]],
+  ren:[['⏱️','Hora extra no trabalho',200,500],['🧑‍💻','Trabalho extra no fim de semana',150,250],['📦','Vendeu algo que não usava mais',80,150]],
+  ten:[['👟','Tênis em promoção',250,350],['🍔','Pedir delivery hoje',50,80],['🎮','Lançou um jogo novo',200,300],['🎤','Show da sua banda favorita',150,250],['📺','TV nova "imperdível"',1500,2500]],
   soc:[['🎂','Aniversário de um amigo: presente',40,80],['🍕','Pizza com os colegas',50,80]],
   cre:[['🏦','Empréstimo pré-aprovado de R$ 1.000, "sem burocracia"',1000],['💳','Cheque especial liberado: R$ 500 na conta',500]],
   tra:[['☀️','Dia tranquilo. Nada aconteceu.']]};
+const TB_CAL={1:['ten','🎭','Carnaval: blocos, fantasia e viagem',200,400],4:['soc','💐','Dia das Mães: presente',100,250],6:['soc','🏖️','Férias escolares: passeio com a família',300,600],7:['soc','👔','Dia dos Pais: presente',100,250],9:['soc','🧸','Dia das Crianças: presente',100,250],10:['ten','🛍️','Black Friday: "tudo pela metade do preço"',500,1200],11:['soc','🎄','Natal: presentes e ceia',400,800]};
 let TB=null;
 const tbR=(a,b)=>Math.round(rnd(a,b)/5)*5;
-const tbLivre=()=>TB_SAL-TB_FIX.reduce((s,x)=>s+x[2],0);
-function tbNovo(){const tipos=shuf([...Array(4).fill('imp'),...Array(3).fill('ren'),...Array(4).fill('ten'),...Array(2).fill('soc'),...Array(2).fill('cre'),'tra']);
-  const casas=[];let t=0;for(let i=0;i<=TB_FIM;i++){if(i===0)casas.push({k:'ini',ic:'🏁'});else if(TB_MERC.includes(i))casas.push({k:'mer',ic:'🛒'});else{const k=tipos[t++],e=pick(TB_EV[k]);casas.push({k,ic:e[0],e})}}
-  TB={casas,pos:0,car:0,res:0,inv:0,resg:false,dC:0,dE:0,usouRes:false,tent:0,resist:0,cred:0,log:[],q:[],fase:'plan',dado:null}}
-function tabuleiro(){const a=me();if(!rodOk(a))return rodTrava('Tabuleiro do Mês');tbNovo();tbTela();show('tab');window.scrollTo(0,0)}
+const tbYM=k=>(TB_ANO0+Math.floor(k/12))+'-'+String(k%12+1).padStart(2,'0');
+const tbNomeMes=k=>TB_MN[k%12]+' de '+(TB_ANO0+Math.floor(k/12));
+function tbTaxa(k){const ym=tbYM(k);if(ym>today().slice(0,7))return{v:TB_FUT,t:'fut'};const H=ppHist();if(H&&H[ym]!=null)return{v:H[ym],t:'real'};return{v:TB_REF,t:'ref'}}
+function tbFam(a){if(!a.fam)a.fam={k:0,res:TB_RES0,inv:0,car:0,dC:0,dE:0,parc:[],rec:0,p13:0,fer:0,azul:0,h:[]};return a.fam}
+const tbPat=F=>Math.round((F.car+F.res+F.inv-F.dC-F.dE)*100)/100;
+const tbPatC=F=>Math.round((tbPat(F)-TB_RES0)*100)/100;
+const tbMesesEq=F=>F.k+0.5*F.p13+F.fer/3;
+const tbIdx=F=>{const m=tbMesesEq(F);return m?Math.round(tbPatC(F)/m*100)/100:0};
+const tbPodeRecomecar=F=>F.k<12&&!F.p13;
+const tbSoma=L=>L.reduce((s,x)=>s+x[2],0);
+function tbSalvar(){const a=me();a.tbCur=JSON.parse(JSON.stringify(TB));save()}
+function tbNovo(){const a=me(),F=tbFam(a),k=F.k,m=k%12;
+  const renda=[['💼','Renda líquida da família',TB_SAL]];if(m===10)renda.push(['🎁','1ª parcela do 13º salário',TB_SAL/2]);if(m===11)renda.push(['🎁','2ª parcela do 13º salário',TB_SAL/2]);if(m===0&&k>=12)renda.push(['🏝️','Férias: 1/3 a mais sobre a renda',Math.round(TB_SAL/3)]);
+  const fix=TB_FIX.map(x=>x.slice());if(m===0)fix.push(['🎒','Material escolar',400]);
+  const parc=(F.parc||[]).filter(p=>p.n>0).map(p=>[p.ic,p.txt+' (parcela '+(p.t-p.n+1)+' de '+p.t+')',p.v]);
+  const tp=['imp1','imp1','imp2','imp2','ren','ren','ren','ten','ten','ten','soc','soc','cre','cre','tra'];if(Math.random()<.25)tp[3]='imp3';
+  const cal=TB_CAL[m];tp.push(cal?'cal':'tra');const tipos=shuf(tp);
+  const casas=[];let t=0;for(let i=0;i<=TB_FIM;i++){if(i===0)casas.push({k:'ini',ic:'🏁'});else if(TB_MERC.includes(i))casas.push({k:'mer',ic:'🛒'});else{let kk=tipos[t++],e;if(kk==='cal'){kk=cal[0];e=cal.slice(1)}else e=pick(TB_EV[kk]);casas.push({k:kk,ic:e[0],e,cal:tipos[t-1]==='cal'})}}
+  TB={k,m,renda,fix,parc,casas,pos:0,car:F.car,res:F.res,inv:F.inv,dC:F.dC,dE:F.dE,invIni:0,resg:false,usouRes:false,tent:0,resist:0,log:[],pend:[],fase:'plan',dado:null,ipva:m===0?'vista':null,patIni:tbPat(F)};tbSalvar()}
+function tabuleiro(){const a=me();if(!rodOk(a))return rodTrava('Tabuleiro do Mês');if(!PRC){try{PRC=JSON.parse(localStorage.getItem('dnm_prc'))}catch(e){}}
+  const F=tbFam(a);if(a.tbCur&&a.tbCur.k===F.k&&F.k<TB_MESES)TB=a.tbCur;else if(F.k<TB_MESES)tbNovo();else TB={fase:'apos'};
+  tbTela();show('tab');window.scrollTo(0,0);if(!PRC)precosCarregar().then(()=>{if(CUR==='tab'&&TB&&TB.fase==='plan')tbTela()});if(TB.pend&&TB.pend.length)setTimeout(tbNext,300)}
 function tbBarra(){return`<div class="tbbar"><span>👛<b>${brlR(TB.car)}</b><i>Carteira</i></span><span>🛟<b>${brlR(TB.res)}</b><i>Reserva</i></span><span>📈<b>${brlR(TB.inv)}</b><i>Investido</i></span><span class="${TB.dC+TB.dE?'rneg':''}">💳<b>${brlR(TB.dC+TB.dE)}</b><i>Dívida</i></span></div>`}
 function tbTab(){const ord=[[0,1,2,3,4,5,6],[13,12,11,10,9,8,7],[14,15,16,17,18,19,20]];
-  return`<div class="tbg">${ord.flat().map(i=>{const c=TB.casas[i];return`<div class="tbc ${i===TB.pos?'on':''} tb_${c.k}"><span>${i===TB.pos?'🧍':c.ic}</span><i>${i===0?'Início':i===TB_FIM?'Fim':i}</i></div>`}).join('')}</div>
-  <p class="small mut" style="margin:4px 0 0;text-align:center">🛒 Compras do mercado a cada semana · o mês termina na casa ${TB_FIM}</p>`}
-function tbTela(){const b=$('#tabbody'),L=tbLivre();
-  if(TB.fase==='plan'){b.innerHTML=`<div class="lhead"><button class="btn ghost" data-tb="sair">← Início</button></div><h2 class="sec" style="margin-top:12px">🎲 Tabuleiro do Mês</h2>
-    <div class="card"><b>📋 Como funciona</b><p class="small" style="margin:6px 0 0">Você vai cuidar do dinheiro de uma família por um mês. A família recebeu a renda do mês, pagou as contas fixas e agora você decide o que fazer com o resto. Depois, joga o dado e enfrenta o que aparecer: compras do mercado, imprevistos, tentações e ofertas de crédito.</p></div>
-    <div class="card"><b>💵 Renda da família</b><table class="stab" style="margin-top:6px"><tbody><tr><td>Renda líquida da família</td><td><b>${brlR(TB_SAL)}</b></td></tr>${TB_FIX.map(x=>`<tr><td>${x[0]} ${x[1]}</td><td>− ${brlR(x[2])}</td></tr>`).join('')}<tr class="atot"><td><b>Sobra para o mês</b></td><td><b>${brlR(L)}</b></td></tr></tbody></table></div>
-    <div class="card"><b>🧮 Divida a sobra</b><p class="small mut" style="margin:4px 0 6px">Lembre: ainda faltam as compras do mercado da família, 4 vezes no mês (de R$ 250 a R$ 400 cada, ou uns R$ 1.300 no total). No Orçamento da família, a meta era reservar 5% da renda (${brlR(TB_SAL*0.05)}) e investir 10% (${brlR(TB_SAL*0.10)}).</p>
-    <label class="alab" for="tbres">🛟 Reserva de emergência: <b id="tbresv"></b></label><input type="range" id="tbres" min="0" max="${L}" step="10" value="200">
-    <label class="alab" for="tbinv">📈 Investir na renda fixa (rende ${TB_JI}% no mês): <b id="tbinvv"></b></label><input type="range" id="tbinv" min="0" max="${L}" step="10" value="100">
+  return`<div class="tbg">${ord.flat().map(i=>{const c=TB.casas[i];return`<div class="tbc ${i===TB.pos?'on':''} tb_${c.k}${c.cal?' tb_cal':''}"><span>${i===TB.pos?'🧍':c.ic}</span><i>${i===0?'Início':i===TB_FIM?'Fim':i}</i></div>`}).join('')}</div>
+  <p class="small mut" style="margin:4px 0 0;text-align:center">🛒 Mercado a cada semana · o mês termina na casa ${TB_FIM}</p>`}
+function tbCab(){const F=tbFam(me()),tx=tbTaxa(TB.k);return`<div class="lhead"><button class="btn ghost" data-tb="sair">← Início</button><button class="btn ghost" data-tb="rank">🏆 Ranking</button></div>
+  <h2 class="sec" style="margin-top:12px">🎲 Tabuleiro do Mês</h2><div class="tbmes"><b>📅 ${tbNomeMes(TB.k)}</b><span class="small">Mês ${TB.k+1} de ${TB_MESES} · Índice de Eficiência: <b class="${tbIdx(F)<0?'rneg':''}">${brlR(tbIdx(F))}/mês</b></span><span class="small mut">Poupança neste mês: ${nBR(tx.v,2)}% ${tx.t==='real'?'(taxa real do Banco Central)':tx.t==='fut'?'(simulação: acima da inflação, em reais de hoje)':'(valor de referência)'}</span></div>`}
+function tbSobra(){const ip=TB.m===0?(TB.ipva==='vista'?Math.round(TB_IPVA*.95):TB_IPVA/3):0;return tbSoma(TB.renda)-tbSoma(TB.fix)-tbSoma(TB.parc)-ip+TB.car}
+function tbTela(){const b=$('#tabbody');if(TB.fase==='apos')return tbApos();
+  if(TB.fase==='plan'){const F=tbFam(me()),div=TB.dC+TB.dE,S=tbSobra(),ip=TB.m===0,f10=x=>Math.max(0,Math.floor(x/10)*10),r0=Math.min(200,f10(S)),i0=Math.min(400,f10(S-r0));
+    b.innerHTML=`${tbCab()}
+    ${TB.k===0?`<div class="card"><b>📋 Como funciona</b><p class="small" style="margin:6px 0 0">Você vai cuidar do dinheiro de uma família, mês a mês, de janeiro de 2020 a dezembro de 2049: 30 anos. A cada mês, a família recebe a renda, paga as contas e você decide o que guardar. Depois, joga o dado e enfrenta o que aparecer. O que sobrar, e o que faltar, passa para o mês seguinte. A família começa com ${brlR(TB_RES0)} guardados na reserva.</p></div>`:''}
+    <div class="card"><b>💵 O dinheiro do mês</b><table class="stab" style="margin-top:6px"><tbody>${TB.renda.map(x=>`<tr><td>${x[0]} ${x[1]}</td><td class="rpos">+ ${brlR(x[2])}</td></tr>`).join('')}${TB.car?`<tr><td>👛 Sobrou na carteira do mês passado</td><td class="rpos">+ ${brlR(TB.car)}</td></tr>`:''}
+    ${TB.fix.map(x=>`<tr><td>${x[0]} ${x[1]}</td><td>− ${brlR(x[2])}</td></tr>`).join('')}${TB.parc.map(x=>`<tr><td>${x[0]} ${esc(x[1])}</td><td>− ${brlR(x[2])}</td></tr>`).join('')}
+    ${ip?`<tr><td>🚗 IPVA e IPTU (${TB.ipva==='vista'?'à vista, 5% de desconto':'parcela 1 de 3'})</td><td>− ${brlR(TB.ipva==='vista'?Math.round(TB_IPVA*.95):TB_IPVA/3)}</td></tr>`:''}
+    <tr class="atot"><td><b>Disponível para dividir</b></td><td><b>${brlR(S)}</b></td></tr></tbody></table>
+    ${ip?`<p class="small" style="margin:8px 0 4px"><b>Janeiro chegou com IPVA e IPTU (${brlR(TB_IPVA)}).</b> Como pagar?</p><label class="pop ${TB.ipva==='vista'?'on':''}"><input type="radio" name="tbip" value="vista" ${TB.ipva==='vista'?'checked':''}><span>À vista, com 5% de desconto</span><b>${brlR(Math.round(TB_IPVA*.95))}</b></label><label class="pop ${TB.ipva==='parc'?'on':''}"><input type="radio" name="tbip" value="parc" ${TB.ipva==='parc'?'checked':''}><span>Em 3 parcelas, sem desconto</span><b>3 × ${brlR(TB_IPVA/3)}</b></label>`:''}</div>
+    <div class="card"><b>🧮 Divida o dinheiro</b><p class="small mut" style="margin:4px 0 6px">Ainda faltam as compras do mercado, 4 vezes no mês (de R$ 250 a R$ 400 cada, uns R$ 1.300 no total). Meta da Atividade 2: reservar 5% da renda (${brlR(TB_SAL*.05)}) e investir 10% (${brlR(TB_SAL*.1)}).</p>
+    ${div?`<label class="alab" for="tbpag">💳 Pagar dívidas (${brlR(div)}): <b id="tbpagv"></b></label><input type="range" id="tbpag" min="0" max="${f10(Math.min(div,S))}" step="10" value="0">`:''}
+    <label class="alab" for="tbres">🛟 Guardar na reserva (hoje: ${brlR(TB.res)}): <b id="tbresv"></b></label><input type="range" id="tbres" min="0" max="${f10(S)}" step="10" value="${r0}">
+    <label class="alab" for="tbinv">📈 Investir (hoje: ${brlR(TB.inv)}): <b id="tbinvv"></b></label><input type="range" id="tbinv" min="0" max="${f10(S)}" step="10" value="${i0}">
     <div class="orenda" style="margin-top:8px"><span class="small">👛 Fica na carteira para o mês: <b id="tbcarv"></b></span></div><p class="small rneg" id="tbplw" style="margin:6px 0 0"></p></div>
-    <button class="btn" id="tbgo" style="width:100%;margin-top:12px">🎲 Começar o mês</button>`;tbPlan();return}
-  b.innerHTML=`<div class="lhead"><button class="btn ghost" data-tb="sair">← Início</button></div><h2 class="sec" style="margin-top:12px">🎲 Tabuleiro do Mês</h2>${tbBarra()}${tbTab()}
+    <button class="btn" id="tbgo" style="width:100%;margin-top:12px">🎲 Começar ${TB_MN[TB.m].toLowerCase()}</button>
+    ${tbLinha(F)}${tbBotoes(F)}`;tbPlan();return}
+  b.innerHTML=`${tbCab()}${tbBarra()}${tbTab()}
   ${TB.fase==='fim'?tbFim():`<div class="tbdado"><div class="tbdv">${TB.dado?['⚀','⚁','⚂','⚃','⚄','⚅'][TB.dado-1]:'🎲'}</div><button class="btn" id="tbroll" style="width:100%">🎲 Jogar o dado</button></div>`}
-  ${TB.log.length?`<div class="card"><b>📒 Extrato do mês</b>${TB.log.slice().reverse().map(l=>`<div class="tblog"><span>${l[0]} ${esc(l[1])}</span><b class="${l[2]<0?'rneg':l[2]>0?'rpos':''}">${l[2]?(l[2]>0?'+ ':'− ')+brlR(Math.abs(l[2])):''}</b></div>`).join('')}</div>`:''}`}
-function tbPlan(){const L=tbLivre(),r=+$('#tbres').value,i=+$('#tbinv').value,c=L-r-i;$('#tbresv').textContent=brlR(r);$('#tbinvv').textContent=brlR(i);$('#tbcarv').textContent=brlR(Math.max(0,c));
-  $('#tbplw').textContent=c<0?'A soma passou da sobra. Diminua a reserva ou o investimento.':'';$('#tbgo').disabled=c<0}
+  ${TB.log.length?`<div class="card"><b>📒 Extrato de ${TB_MN[TB.m].toLowerCase()}</b>${TB.log.slice().reverse().map(l=>`<div class="tblog"><span>${l[0]} ${esc(l[1])}</span><b class="${l[2]<0?'rneg':l[2]>0?'rpos':''}">${l[2]?(l[2]>0?'+ ':'− ')+brlR(Math.abs(l[2])):''}</b></div>`).join('')}</div>`:''}`}
+function tbPlan(){const S=tbSobra(),g=id=>$('#'+id)?+$('#'+id).value:0,p=g('tbpag'),r=g('tbres'),i=g('tbinv'),c=S-p-r-i;
+  if($('#tbpagv'))$('#tbpagv').textContent=brlR(p);$('#tbresv').textContent=brlR(r);$('#tbinvv').textContent=brlR(i);$('#tbcarv').textContent=brlR(Math.max(0,c));
+  $('#tbplw').textContent=c<0?'A soma passou do disponível. Diminua algum valor.':'';$('#tbgo').disabled=c<0}
 function tbLog(ic,t,v){TB.log.push([ic,t,v||0])}
-function tbNext(){const f=TB.q.shift();if(f)return f();tbTela();if(TB.pos>=TB_FIM&&TB.fase!=='fim'){TB.fase='fim';tbTela();tbPremio()}}
-/* pagar um valor; se faltar dinheiro na carteira, o jogador escolhe como cobrir */
+function tbIniciar(){const g=id=>$('#'+id)?+$('#'+id).value:0,S=tbSobra(),p=g('tbpag'),r=g('tbres'),i=g('tbinv'),c=S-p-r-i;if(c<0)return;
+  const F=tbFam(me());TB.renda.forEach(x=>tbLog(x[0],x[1],x[2]));tbLog('🧾','Contas fixas'+(TB.m===0?' e material escolar':''),-tbSoma(TB.fix));TB.parc.forEach(x=>tbLog(x[0],x[1],-x[2]));
+  (F.parc||[]).forEach(q=>{if(q.n>0)q.n--});F.parc=(F.parc||[]).filter(q=>q.n>0);
+  if(TB.m===0){if(TB.ipva==='vista')tbLog('🚗','IPVA e IPTU à vista (5% de desconto)',-Math.round(TB_IPVA*.95));else{tbLog('🚗','IPVA e IPTU (parcela 1 de 3)',-TB_IPVA/3);F.parc.push({ic:'🚗',txt:'IPVA e IPTU',v:TB_IPVA/3,n:2,t:3})}}
+  if(p){let x=p;const c1=Math.min(TB.dC,x);TB.dC-=c1;x-=c1;TB.dE=Math.max(0,TB.dE-x);tbLog('💳','Pagamento de dívidas',-p)}
+  TB.res+=r;TB.inv+=i;TB.car=c;TB.invIni=TB.inv;if(r)tbLog('🛟','Guardado na reserva',-r);if(i)tbLog('📈','Investido',-i);TB.fase='jogo';tbSalvar();tbTela();window.scrollTo(0,0)}
+function tbDone(){TB.pend.shift();tbSalvar();tbNext()}
+function tbNext(){if(TB.pend.length){const it=TB.pend[0];return it.t==='mer'?tbMercado(it.v):tbEvento(TB.casas[it.i],it.v)}
+  tbSalvar();tbTela();if(TB.pos>=TB_FIM&&TB.fase==='jogo')tbFechar()}
 function tbPagar(v,ic,txt,done,opc){if(TB.car>=v){TB.car-=v;tbLog(ic,txt,-v);return done()}
-  if(opc)return modal(`<div class="big">${ic}</div><h2>Não cabe na carteira</h2><p>${esc(txt)} custa <b>${brlR(v)}</b>, mas você só tem <b>${brlR(TB.car)}</b> na carteira.</p>`,[['Desistir',()=>{if(/Tentação|tent/.test(ic+txt)||TB.casas[TB.pos].k==='ten')TB.resist++;tbLog(ic,txt+' (desistiu)',0);done()}],['Comprar assim mesmo',()=>tbPagar(v,ic,txt,done,false)]]);
+  if(opc)return modal(`<div class="big">${ic}</div><h2>Não cabe na carteira</h2><p>${esc(txt)} custa <b>${brlR(v)}</b>, mas você só tem <b>${brlR(TB.car)}</b> na carteira.</p>`,[['Desistir',()=>{if(TB.casas[TB.pos].k==='ten')TB.resist++;tbLog(ic,txt+' (desistiu)',0);done()}],['Comprar assim mesmo',()=>tbPagar(v,ic,txt,done,false)]]);
   const pago=TB.car;TB.car=0;if(pago)tbLog(ic,txt+' (parte da carteira)',-pago);tbCobrir(v-pago,ic,txt,done)}
 function tbCobrir(f,ic,txt,done){const op=[];
   if(TB.res>0)op.push([`🛟 Usar a reserva (${brlR(TB.res)})`,()=>{const u=Math.min(TB.res,f);TB.res-=u;TB.usouRes=true;tbLog('🛟',txt+' (reserva)',-u);f-=u;f>0?tbCobrir(f,ic,txt,done):done()}]);
   if(TB.inv>0)op.push([`📈 Resgatar o investimento (${brlR(TB.inv)})`,()=>{const u=Math.min(TB.inv,f);TB.inv-=u;TB.resg=true;tbLog('📈',txt+' (resgate)',-u);f-=u;f>0?tbCobrir(f,ic,txt,done):done()}]);
   op.push([`💳 Pagar no cartão (juros de ${TB_JC}% ao mês)`,()=>{TB.dC+=f;tbLog('💳',txt+' (cartão)',-f);done()}]);
-  modal(`<div class="big">${ic}</div><h2>Faltam ${brlR(f)}</h2><p>Seu dinheiro da carteira acabou. Como você vai pagar <b>${esc(txt)}</b>?</p>${TB.resg?'':'<p class="small mut">Resgatar o investimento antes do fim do mês faz você perder o rendimento.</p>'}`,op)}
-function tbMercado(){const v=tbR(250,400);TB.q.push(()=>modal(`<div class="big">🛒</div><h2>Fim da semana</h2><p>Hora das compras do mercado: <b>${brlR(v)}</b>.</p>`,[['Pagar',()=>tbPagar(v,'🛒','Mercado da semana',tbNext)]]))}
-function tbEvento(c){const e=c.e;
-  if(c.k==='imp'){const v=tbR(e[2],e[3]);TB.q.push(()=>modal(`<div class="big">${e[0]}</div><h2>Imprevisto!</h2><p>${esc(e[1])}: <b>${brlR(v)}</b>.</p><p class="small mut">Imprevistos acontecem. É para isso que existe a reserva de emergência.</p>`,[['Pagar',()=>tbPagar(v,e[0],e[1],tbNext)]]))}
-  else if(c.k==='ren'){const v=tbR(e[2],e[3]);TB.q.push(()=>modal(`<div class="big">${e[0]}</div><h2>Renda extra!</h2><p>${esc(e[1])}: <b>+ ${brlR(v)}</b>. O que fazer com esse dinheiro?</p>`,[['🛟 Guardar na reserva',()=>{TB.res+=v;tbLog(e[0],e[1]+' (reserva)',v);tbNext()}],['📈 Investir',()=>{TB.inv+=v;tbLog(e[0],e[1]+' (investido)',v);tbNext()}],['👛 Deixar na carteira',()=>{TB.car+=v;tbLog(e[0],e[1],v);tbNext()}]]))}
-  else if(c.k==='ten'){const v=tbR(e[2],e[3]);TB.tent++;TB.q.push(()=>modal(`<div class="big">${e[0]}</div><h2>Tentação!</h2><p>${esc(e[1])}: <b>${brlR(v)}</b>. Isso é uma necessidade ou um desejo?</p>`,[['💪 Resistir',()=>{TB.resist++;tbLog(e[0],e[1]+' (resistiu)',0);tbNext()}],['🛍️ Comprar',()=>tbPagar(v,e[0],e[1],tbNext,true)]]))}
-  else if(c.k==='soc'){const v=tbR(e[2],e[3]),m=Math.round(v/2/5)*5;TB.q.push(()=>modal(`<div class="big">${e[0]}</div><h2>Compromisso com os amigos</h2><p>${esc(e[1])}: <b>${brlR(v)}</b>.</p>`,[['🎉 Participar',()=>tbPagar(v,e[0],e[1],tbNext,true)],[`💡 Sugerir algo mais em conta (${brlR(m)})`,()=>tbPagar(m,e[0],e[1]+' (mais em conta)',tbNext,true)],['🙅 Não ir desta vez',()=>{tbLog(e[0],e[1]+' (não foi)',0);tbNext()}]]))}
-  else if(c.k==='cre'){const v=e[2];TB.q.push(()=>modal(`<div class="big">${e[0]}</div><h2>Oferta de crédito</h2><p>${esc(e[1])}. Os juros são de <b>${TB_JE}% ao mês</b>.</p><p class="small mut">Crédito não é renda: é uma dívida que volta com juros.</p>`,[['🙅 Recusar',()=>{tbLog(e[0],'Recusou o crédito',0);tbNext()}],['✍️ Aceitar',()=>{TB.car+=v;TB.dE+=v;TB.cred++;tbLog(e[0],'Pegou crédito (vira dívida)',v);tbNext()}]]))}
-  else TB.q.push(()=>modal(`<div class="big">${e[0]}</div><p>${esc(e[1])}</p>`,[['Continuar',tbNext]]))}
-function tbRolar(){if(TB.q.length||TB.fase!=='jogo')return;const d=rnd(1,6),de=TB.pos,ate=Math.min(TB_FIM,de+d);TB.dado=d;TB.pos=ate;tbTela();
-  for(let i=de+1;i<=ate;i++)if(TB_MERC.includes(i))tbMercado();
-  const c=TB.casas[ate];if(c.k!=='mer')tbEvento(c);setTimeout(tbNext,350)}
-function tbCalc(){const rend=TB.resg?0:Math.round(TB.inv*TB_JI)/100,jc=Math.round(TB.dC*TB_JC)/100,je=Math.round(TB.dE*TB_JE)/100,div=TB.dC+jc+TB.dE+je,pat=TB.car+TB.res+TB.inv+rend-div;
-  const st=[[div===0,'Terminou o mês sem dívidas'],[TB.res>0,'Ainda tem reserva de emergência'],[TB.inv>0&&!TB.resg,'Manteve o investimento até o fim do mês']];
-  return{rend,jc,je,div,pat,st,n:st.filter(x=>x[0]).length}}
-function tbFim(){const R=tbCalc(),L=tbLivre(),ok=R.pat>0?'pos':R.pat<0?'neg':'zer';
-  return`<div class="card osal ${ok}"><b>${ok==='pos'?'✅ Mês fechado no azul':ok==='neg'?'🔴 Mês fechado no vermelho':'⚖️ Mês fechado no zero'}</b><br><span class="small">${'⭐'.repeat(R.n)}${'☆'.repeat(3-R.n)}</span></div>
-  <div class="card"><b>🧾 Fechamento do mês</b><table class="stab" style="margin-top:6px"><tbody>
-  <tr><td>👛 Carteira</td><td>${brlR(TB.car)}</td></tr><tr><td>🛟 Reserva</td><td>${brlR(TB.res)}</td></tr><tr><td>📈 Investido</td><td>${brlR(TB.inv)}</td></tr>
-  <tr><td>📈 Rendimento (${TB_JI}%)</td><td class="rpos">${TB.resg?'perdido no resgate':'+ '+brlR(R.rend)}</td></tr>
-  ${TB.dC?`<tr><td>💳 Cartão + juros de ${TB_JC}%</td><td class="rneg">− ${brlR(TB.dC+R.jc)}</td></tr>`:''}${TB.dE?`<tr><td>🏦 Empréstimo + juros de ${TB_JE}%</td><td class="rneg">− ${brlR(TB.dE+R.je)}</td></tr>`:''}
-  <tr class="atot"><td><b>Resultado do mês</b></td><td class="${R.pat<0?'rneg':''}"><b>${R.pat<0?'− ':''}${brlR(Math.abs(R.pat))}</b></td></tr></tbody></table>
-  <p class="small mut" style="margin:6px 0 0">Você começou com ${brlR(L)} de sobra. Tentações: resistiu a ${TB.resist} de ${TB.tent}.</p></div>
+  modal(`<div class="big">${ic}</div><h2>Faltam ${brlR(f)}</h2><p>Seu dinheiro da carteira acabou. Como você vai pagar <b>${esc(txt)}</b>?</p><p class="small mut">O valor resgatado do investimento não rende neste mês.</p>`,op)}
+function tbMercado(v){modal(`<div class="big">🛒</div><h2>Fim da semana</h2><p>Hora das compras do mercado: <b>${brlR(v)}</b>.</p>`,[['Pagar',()=>tbPagar(v,'🛒','Mercado da semana',tbDone)]])}
+function tbEvento(c,v){const e=c.e,k=c.k;
+  if(k==='imp1'||k==='imp2'||k==='imp3')modal(`<div class="big">${e[0]}</div><h2>${k==='imp3'?'Imprevisto grande!':'Imprevisto!'}</h2><p>${esc(e[1])}: <b>${brlR(v)}</b>.</p><p class="small mut">Imprevistos acontecem. É para isso que existe a reserva de emergência.</p>`,[['Pagar',()=>tbPagar(v,e[0],e[1],tbDone)]]);
+  else if(k==='ren')modal(`<div class="big">${e[0]}</div><h2>Renda extra!</h2><p>${esc(e[1])}: <b>+ ${brlR(v)}</b>. O que fazer com esse dinheiro?</p>`,[['🛟 Guardar na reserva',()=>{TB.res+=v;tbLog(e[0],e[1]+' (reserva)',v);tbDone()}],['📈 Investir',()=>{TB.inv+=v;tbLog(e[0],e[1]+' (investido)',v);tbDone()}],['👛 Deixar na carteira',()=>{TB.car+=v;tbLog(e[0],e[1],v);tbDone()}]]);
+  else if(k==='ten'){TB.tent++;modal(`<div class="big">${e[0]}</div><h2>${c.cal?TB_MN[TB.m]+'!':'Tentação!'}</h2><p>${esc(e[1])}: <b>${brlR(v)}</b>. Isso é uma necessidade ou um desejo?</p>`,[['💪 Resistir',()=>{TB.resist++;tbLog(e[0],e[1]+' (resistiu)',0);tbDone()}],['🛍️ Comprar',()=>tbPagar(v,e[0],e[1],tbDone,true)]])}
+  else if(k==='soc'){const m=Math.round(v/2/5)*5;modal(`<div class="big">${e[0]}</div><h2>${c.cal?'Data especial':'Compromisso com os amigos'}</h2><p>${esc(e[1])}: <b>${brlR(v)}</b>.</p>`,[['🎉 Participar',()=>tbPagar(v,e[0],e[1],tbDone,true)],[`💡 Algo mais em conta (${brlR(m)})`,()=>tbPagar(m,e[0],e[1]+' (mais em conta)',tbDone,true)],['🙅 Não gastar desta vez',()=>{tbLog(e[0],e[1]+' (não gastou)',0);tbDone()}]])}
+  else if(k==='cre')modal(`<div class="big">${e[0]}</div><h2>Oferta de crédito</h2><p>${esc(e[1])}. Os juros são de <b>${TB_JE}% ao mês</b>.</p><p class="small mut">Crédito não é renda: é uma dívida que volta com juros.</p>`,[['🙅 Recusar',()=>{tbLog(e[0],'Recusou o crédito',0);tbDone()}],['✍️ Aceitar',()=>{TB.car+=e[2];TB.dE+=e[2];tbLog(e[0],'Pegou crédito (vira dívida)',e[2]);tbDone()}]]);
+  else modal(`<div class="big">${e[0]}</div><p>${esc(e[1])}</p>`,[['Continuar',tbDone]])}
+function tbRolar(){if(TB.pend.length||TB.fase!=='jogo')return;const d=rnd(1,6),de=TB.pos,ate=Math.min(TB_FIM,de+d);TB.dado=d;TB.pos=ate;
+  for(let i=de+1;i<=ate;i++)if(TB_MERC.includes(i))TB.pend.push({t:'mer',v:tbR(250,400)});
+  const c=TB.casas[ate];if(c.k!=='mer'){const e=c.e;TB.pend.push({t:'ev',i:ate,v:e.length>3?tbR(e[2],e[3]):0})}tbSalvar();tbTela();setTimeout(tbNext,350)}
+function tbFechar(){const a=me(),F=tbFam(a),tx=tbTaxa(TB.k),base=Math.min(TB.invIni,TB.inv),rend=Math.round(base*tx.v)/100,jc=Math.round(TB.dC*TB_JC)/100,je=Math.round(TB.dE*TB_JE)/100;
+  TB.rend=rend;TB.jc=jc;TB.je=je;TB.tx=tx;TB.inv+=rend;TB.dC+=jc;TB.dE+=je;
+  ['res','inv','car','dC','dE'].forEach(k=>F[k]=Math.round(TB[k]*100)/100);F.rec+=tbSoma(TB.renda);if(TB.m===10||TB.m===11)F.p13++;if(TB.renda.some(x=>x[0]==='🏝️'))F.fer++;
+  const pat=tbPat(F);TB.azul=pat>=TB.patIni;if(TB.azul)F.azul++;F.h.push([Math.round(pat),Math.round(F.rec)]);F.k++;TB.fase='fim';a.tbCur=null;
+  a.tab=a.tab||{n:0,best:0};a.tab.n++;const R=tbStars();a.tab.best=Math.max(a.tab.best,R.n);medal(a,'tab1');if(R.n===3)medal(a,'tab3');if(F.k>=12)medal(a,'tabano');if(F.k>=TB_MESES)medal(a,'tab30');
+  if(atvPt(a)&&a.tabd!==today()){a.tabd=today();gain(a,15);toast('🎲 Mês concluído! +15')}save();tbTela();window.scrollTo(0,0);
+  if(TB.m===11||[60,120,240,360].includes(F.k))tbMarco()}
+function tbStars(){const st=[[TB.dC+TB.dE===0,'Terminou o mês sem dívidas'],[TB.res>0,'Tem reserva de emergência'],[TB.inv>0&&!TB.resg,'Manteve o investimento rendendo']];return{st,n:st.filter(x=>x[0]).length}}
+function tbFim(){const F=tbFam(me()),R=tbStars(),pat=tbPat(F),dif=Math.round((pat-TB.patIni)*100)/100;
+  return`<div class="card osal ${TB.azul?'pos':'neg'}"><b>${TB.azul?'✅ Mês fechado no azul':'🔴 Mês fechado no vermelho'}</b><br><span class="small">O patrimônio ${dif>=0?'cresceu':'diminuiu'} ${brlR(Math.abs(dif))} em ${TB_MN[TB.m].toLowerCase()}. ${'⭐'.repeat(R.n)}${'☆'.repeat(3-R.n)}</span></div>
+  <div class="card"><b>🧾 Fechamento de ${TB_MN[TB.m].toLowerCase()}</b><table class="stab" style="margin-top:6px"><tbody>
+  <tr><td>👛 Carteira (passa para o mês seguinte)</td><td>${brlR(F.car)}</td></tr><tr><td>🛟 Reserva</td><td>${brlR(F.res)}</td></tr><tr><td>📈 Investido</td><td>${brlR(F.inv)}</td></tr>
+  <tr><td>📈 Rendimento do mês (${nBR(TB.tx.v,2)}%)</td><td class="rpos">+ ${brlR(TB.rend)}</td></tr>
+  ${F.dC?`<tr><td>💳 Cartão, com juros de ${TB_JC}%</td><td class="rneg">− ${brlR(F.dC)}</td></tr>`:''}${F.dE?`<tr><td>🏦 Empréstimo, com juros de ${TB_JE}%</td><td class="rneg">− ${brlR(F.dE)}</td></tr>`:''}
+  <tr class="atot"><td><b>Patrimônio da família</b></td><td class="${pat<0?'rneg':''}"><b>${pat<0?'− ':''}${brlR(Math.abs(pat))}</b></td></tr></tbody></table>
+  <p class="small mut" style="margin:6px 0 0">Tentações: resistiu a ${TB.resist} de ${TB.tent}.${TB.resg?' O valor resgatado do investimento não rendeu neste mês.':''}</p></div>
   <div class="card"><b>⭐ Estrelas do mês</b>${R.st.map(([o,t])=>`<div class="small" style="margin-top:4px">${o?'⭐':'☆'} ${t}</div>`).join('')}
-  ${R.div?`<p class="small" style="margin:8px 0 0">💡 A dívida passa para o próximo mês já com juros. Uma reserva maior e menos compras por impulso teriam evitado a dívida.</p>`:TB.usouRes?`<p class="small" style="margin:8px 0 0">💡 A reserva cumpriu o papel dela: cobriu o imprevisto sem dívida.</p>`:''}</div>
-  <button class="btn" id="tbnovo" style="width:100%;margin-top:12px">🔄 Jogar outro mês</button>`}
-function tbPremio(){const a=me(),R=tbCalc();a.tab=a.tab||{n:0,best:0};a.tab.n++;a.tab.best=Math.max(a.tab.best,R.n);medal(a,'tab1');if(R.n===3)medal(a,'tab3');
-  if(atvPt(a)&&a.tabd!==today()){a.tabd=today();gain(a,15);toast('🎲 Mês concluído! +15')}save()}
-$('#tabbody').addEventListener('input',e=>{if(TB&&TB.fase==='plan'&&/tbres|tbinv/.test(e.target.id))tbPlan()});
+  ${F.dC+F.dE?`<p class="small" style="margin:8px 0 0">💡 A dívida passa para o próximo mês com juros. Use a opção "Pagar dívidas" no início do mês.</p>`:TB.usouRes?`<p class="small" style="margin:8px 0 0">💡 A reserva cumpriu o papel dela: cobriu o imprevisto sem dívida.</p>`:''}</div>
+  ${F.k<TB_MESES?`<button class="btn" id="tbprox" style="width:100%;margin-top:12px">➡️ Ir para ${tbNomeMes(F.k).toLowerCase()}</button>`:`<button class="btn" id="tbapos" style="width:100%;margin-top:12px">🏖️ Ver a aposentadoria</button>`}`}
+function tbMarco(){const F=tbFam(me()),ano=TB_ANO0+Math.floor((F.k-1)/12),h=F.h,ini=h.length>12?h[h.length-13]:[TB_RES0,0],fim=h[h.length-1],recAno=fim[1]-ini[1],cres=fim[0]-ini[0],anos=F.k/12;
+  const marco=[60,120,240].includes(F.k)?`<p><b>🎯 ${anos} anos de família!</b></p>`:'';if(F.k>=TB_MESES)return tbApos();
+  modal(`<div class="big">📆</div><h2>Balanço de ${ano}</h2>${marco}<table class="stab" style="text-align:left"><tbody><tr><td>Renda recebida no ano</td><td><b>${brlR(recAno)}</b></td></tr><tr><td>Patrimônio ${cres>=0?'acumulado':'perdido'} no ano</td><td class="${cres<0?'rneg':'rpos'}"><b>${cres<0?'− ':''}${brlR(Math.abs(cres))}</b></td></tr><tr><td>Patrimônio da família</td><td><b>${brlR(fim[0])}</b></td></tr><tr><td>Índice de Eficiência</td><td><b>${brlR(tbIdx(F))}/mês</b></td></tr></tbody></table><p class="small">A família recebeu ${brlR(recAno)} e guardou ${recAno?nBR(Math.max(0,cres)/recAno*100,0):0}% disso.</p>`,[['Continuar',()=>{}]])}
+function tbLinha(F){const h=F.h;if(h.length<2)return'';const W=300,H=150,l=6,bt=18,X=h.length-1,mx=Math.max(1,...h.map(x=>x[1])),mn=Math.min(0,...h.map(x=>x[0])),px=k=>l+k/X*(W-l-6),py=y=>H-bt-((y-mn)/(mx-mn))*(H-bt-10);
+  const ln=i=>h.map((x,k)=>(k?'L':'M')+px(k).toFixed(1)+','+py(x[i]).toFixed(1)).join(' '),u=h[X];
+  return`<div class="card"><b>📈 Linha do tempo da família</b><svg viewBox="0 0 ${W} ${H}" class="agraf" role="img" aria-label="Patrimônio e renda recebida ao longo dos meses"><line x1="${l}" y1="${py(0)}" x2="${W-4}" y2="${py(0)}" stroke="#8fae9d"/><path d="${ln(1)}" fill="none" stroke="#e0a800" stroke-width="2" stroke-dasharray="5 4"/><path d="${ln(0)}" fill="none" stroke="#0b6e4f" stroke-width="3"/><text x="${l}" y="${H-4}" font-size="10" fill="#34475c">jan. ${TB_ANO0}</text><text x="${W-4}" y="${H-4}" text-anchor="end" font-size="10" fill="#34475c">${tbNomeMes(X).slice(0,3).toLowerCase()}. ${TB_ANO0+Math.floor(X/12)}</text></svg>
+  <div class="small" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><span><i class="ppk" style="background:#e0a800"></i>Renda recebida: <b>${brlR(u[1])}</b></span><span><i class="ppk" style="background:#0b6e4f"></i>Patrimônio: <b>${brlR(u[0])}</b></span></div></div>`}
+function tbBotoes(F){return`${F.k>=6?'<button class="btn ghost" id="tbproj" style="width:100%;margin-top:10px">🔮 Projetar o futuro</button>':''}${tbPodeRecomecar(F)&&F.k>0?'<button class="btn ghost" id="tbrec" style="width:100%;margin-top:10px">🔄 Recomeçar em janeiro de 2020</button>':''}
+  ${F.k>0&&!tbPodeRecomecar(F)?'<p class="small mut" style="margin:8px 0 0;text-align:center">Depois do primeiro 13º salário, não é mais possível recomeçar. Como na vida real, a família segue em frente.</p>':F.k>0?'<p class="small mut" style="margin:8px 0 0;text-align:center">Você pode recomeçar só até receber o primeiro 13º salário, em novembro de 2020.</p>':''}`}
+function tbProj(){const F=tbFam(me()),i=TB_FUT/100,n=TB_MESES-F.k,g=Math.pow(1+i,n),idx=tbIdx(F),pat=tbPat(F),fv=x=>Math.round(pat*g+x*(g-1)/i),f1=fv(Math.max(0,idx)),meta=TB_SAL*.15,f2=fv(meta);
+  modal(`<div class="big">🔮</div><h2>Se continuar assim…</h2><p>Hoje, a família guarda em média <b>${brlR(idx)} por mês</b> (Índice de Eficiência).</p><table class="stab" style="text-align:left"><tbody><tr><td>Em janeiro de 2050, continuando assim</td><td><b>${brlR(f1)}</b></td></tr><tr><td>Guardando 15% da renda (${brlR(meta)} por mês)</td><td><b>${brlR(f2)}</b></td></tr></tbody></table><p class="small mut">Projeção com rendimento de ${nBR(TB_FUT,1)}% ao mês acima da inflação, em reais de hoje. Não vale para o ranking.</p>`,[['Fechar',()=>{}]])}
+function tbApos(){const a=me(),F=tbFam(a),pat=tbPat(F),meses=Math.max(0,Math.floor(pat/TB_DESP));TB={fase:'apos'};
+  $('#tabbody').innerHTML=`<div class="lhead"><button class="btn ghost" data-tb="sair">← Início</button><button class="btn ghost" data-tb="rank">🏆 Ranking</button></div><h2 class="sec" style="margin-top:12px">🏖️ Aposentadoria: janeiro de 2050</h2>
+  <div class="card ltot"><b>30 anos de família</b><div class="ltotg"><div><span class="small">Renda recebida</span><b>${brlR(F.rec)}</b></div><div><span class="small">Patrimônio</span><b class="${pat<0?'rneg':'rpos'}">${brlR(pat)}</b></div></div>
+  <div class="ppfim"><span class="small">O patrimônio sustentaria a família por</span><b>${meses} ${meses===1?'mês':'meses'}${meses>=12?' ('+nBR(meses/12,1)+' anos)':''}</b></div>
+  <p class="small" style="margin:8px 0 0">Índice de Eficiência: <b>${brlR(tbIdx(F))}/mês</b> · meses no azul: ${F.azul} de ${TB_MESES}.</p></div>${tbLinha(F)}
+  <button class="btn" id="tbnova" style="width:100%;margin-top:12px">👶 Começar uma nova família</button>`}
+function tbRanking(){const a=me(),staff=U.tipo!=='aluno',L=alunos().filter(x=>x.fam&&x.fam.k>=6&&(staff||x.turma===a.turma)).map(x=>({x,i:tbIdx(x.fam),az:x.fam.azul})).sort((p,q)=>q.i-p.i||q.az-p.az),TOP=staff?50:5,pos=L.findIndex(r=>r.x===a);
+  const linhas=L.slice(0,TOP).map((r,i)=>`<tr class="${r.x===a?'rkmine':''}"><td>${['🥇','🥈','🥉'][i]||i+1}</td><td style="text-align:left">${avT(r.x.av)} ${esc(r.x.nick)}${staff?` <span class="small mut">${esc(r.x.turma)}</span>`:''}</td><td class="${r.i<0?'rneg':''}"><b>${brlR(r.i)}</b></td></tr>`).join('');
+  let meu='';if(!staff){const F=tbFam(a),mi=tbIdx(F);if(F.k<6)meu=`<p class="small">Jogue pelo menos 6 meses para entrar no ranking. Você já jogou ${F.k}.</p>`;else if(pos>=0&&pos<TOP)meu='<p class="small rpos"><b>🎉 Você está no Top 5!</b></p>';else{const q=L[TOP-1];meu=`<p class="small">Seu índice: <b>${brlR(mi)}/mês</b>. Faltam <b>${brlR(Math.max(0.01,q.i-mi+0.01))}/mês</b> para entrar no Top 5.</p>`}}
+  modal(`<h2>🏆 Ranking do Tabuleiro</h2><p class="small mut">Pelo Índice de Eficiência: patrimônio ÷ meses de renda (cada parcela do 13º vale meio mês, e cada 1/3 de férias, um terço de mês). Mínimo de 6 meses jogados.${staff?'':' Top 5 da sua turma.'}</p>
+  ${L.length?`<table class="stab"><thead><tr><th></th><th>Aluno</th><th>Índice</th></tr></thead><tbody>${linhas}</tbody></table>`:'<p class="mut">Ninguém jogou 6 meses ainda.</p>'}${meu}`,[['Fechar',()=>{}]])}
+$('#tabbody').addEventListener('input',e=>{if(TB&&TB.fase==='plan'&&/tbres|tbinv|tbpag/.test(e.target.id))tbPlan()});
+$('#tabbody').addEventListener('change',e=>{if(TB&&TB.fase==='plan'&&e.target.name==='tbip'){TB.ipva=e.target.value;tbSalvar();tbTela()}});
 $('#tabbody').addEventListener('click',e=>{const t=e.target;
   if(t.closest('[data-tb=sair]'))return home();
-  if(t.closest('#tbgo')){const r=+$('#tbres').value,i=+$('#tbinv').value,c=tbLivre()-r-i;if(c<0)return;TB.res=r;TB.inv=i;TB.car=c;TB.fase='jogo';tbLog('💵','Sobra da renda dividida',0);tbTela();window.scrollTo(0,0);return}
+  if(t.closest('[data-tb=rank]'))return tbRanking();
+  if(t.closest('#tbgo'))return tbIniciar();
   if(t.closest('#tbroll'))return tbRolar();
-  if(t.closest('#tbnovo')){tbNovo();tbTela();window.scrollTo(0,0)}});
-function tbHome(a){const T=a.tab;return T&&T.n?`✅ ${T.n} ${T.n>1?'meses':'mês'} · melhor: ${'⭐'.repeat(T.best)||'☆'}`:'▶️ Jogar'}
+  if(t.closest('#tbprox')){tbNovo();tbTela();window.scrollTo(0,0);return}
+  if(t.closest('#tbapos'))return tbApos();
+  if(t.closest('#tbproj'))return tbProj();
+  if(t.closest('#tbrec')){const F=tbFam(me());return modal(`<div class="big">🔄</div><h2>Recomeçar em janeiro de 2020?</h2><p>Você vai perder ${F.k} ${F.k===1?'mês':'meses'} de história da família. Os pontos e as medalhas continuam.</p>`,[['Recomeçar',()=>{const a=me();a.fam=null;a.tbCur=null;tbNovo();tbTela();window.scrollTo(0,0)}],['Cancelar',()=>{}]])}
+  if(t.closest('#tbnova')){const a=me();a.fam=null;a.tbCur=null;tbNovo();tbTela();window.scrollTo(0,0)}});
+function tbHome(a){const F=a.fam;return F&&F.k?(F.k>=TB_MESES?'🏖️ Aposentadoria':`📅 ${tbNomeMes(F.k)} · ${brlR(tbIdx(F))}/mês`):'▶️ Começar em janeiro de 2020'}
 
 function home(){G=null;const a=me();a.ult=today();ensureCycle(a);campMedals(a);{const e=etapaAtual(a);if(a.cond===undefined){a.cond=e;for(let k=1;k<=e;k++)medal(a,'cond'+k)}else if(e>a.cond){a.cond=e;setTimeout(()=>condUp(e),300)}}save();
   bancoRende(a);const {p,nx}=pat(a.total);const prog=nx?Math.round((a.total-p[0])/(nx[0]-p[0])*100):100;const tr=TRILHAS[a.trilha];
