@@ -14,7 +14,8 @@ const diaSemana = d => new Date(d + 'T12:00:00Z').getUTCDay(); // 0 dom ... 5 se
 const num = v => (typeof v === 'number' && isFinite(v) && v > 0) ? v : null;
 
 async function json(url, opt = {}) {
-  const r = await fetch(url, opt);
+  let r = await fetch(url, opt);
+  if (r.status === 304) r = await fetch(url, Object.assign({}, opt, { cache: 'no-store', headers: Object.assign({ 'Cache-Control': 'no-cache', Pragma: 'no-cache' }, opt.headers || {}) }));
   if (!r.ok) throw new Error(url.split('?')[0] + ' → HTTP ' + r.status);
   return r.json();
 }
@@ -53,7 +54,9 @@ async function sgs(serie) {
 // Série 25: depósitos até 03/05/2012 (regra antiga). Série 195: depósitos a partir de 04/05/2012 (regra atual).
 const brData = iso => iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4);
 async function sgsFaixa(serie, ini, fim) {
-  const j = await json('https://api.bcb.gov.br/dados/serie/bcdata.sgs.' + serie + '/dados?formato=json&dataInicial=' + brData(ini) + '&dataFinal=' + brData(fim));
+  if (ini > fim) return [];
+  let j;
+  try { j = await json('https://api.bcb.gov.br/dados/serie/bcdata.sgs.' + serie + '/dados?formato=json&dataInicial=' + brData(ini) + '&dataFinal=' + brData(fim)); } catch (e) { if (/HTTP 404/.test(e.message)) return []; throw e; } // 404: sem dados no período
   return Array.isArray(j) ? j : [];
 }
 export function poupDia10(lista, h = {}) {
