@@ -1602,7 +1602,7 @@ $('#ativbody').addEventListener('click',e=>{const t=e.target;
   if(t.closest('#osave'))return orcSalvar()});
 
 /* ===== JOGO 3: Tabuleiro do Mês — a vida de uma família de 2025 a 2054, no calendário real ===== */
-const TB_SAL=4000,TB_FIX=[['🏠','Moradia',1200],['⚡','Energia',250],['🚌','Transporte',250],['🚰','Água',120],['🌐','Internet',80]],TB_JC=12,TB_JE=8;
+const TB_SAL=5000,TB_SAL1=2500,TB_FIX=[['🏠','Moradia',1200],['⚡','Energia',250],['🚌','Transporte',250],['🚰','Água',120],['🌐','Internet',80]],TB_JC=12,TB_JE=8;
 const TB_RES0=0,TB_ANO0=2025,TB_VER=2,TB_DADO=6,TB_SEM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],TB_MESES=360,TB_FUT=0.3,TB_REF=0.5,TB_DESP=3200,TB_IPVA=900,TB_TROCA=10000,TB_JF=1.5,TB_PMAX=0.3,TB_MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const TB_EV={
   imp1:[['💊','Farmácia: antibiótico e remédios',80,200],['🐶','Vacina do cachorro',80,150],['🧾','A conta de luz veio com bandeira vermelha',80,120],['👓','Óculos novos para a escola',150,250]],
@@ -1687,7 +1687,7 @@ function tabuleiro(){const a=me();if(!rodOk(a))return rodTrava('Tabuleiro do Mê
 function tbRecomecar(){const a=me();a.fam=null;a.tbCur=null;a.tab={n:0,best:0};a.medals=(a.medals||[]).filter(m=>!['tab1','tab3','tabano','tab30'].includes(m));save();tbNovo();tbTela();window.scrollTo(0,0);tbIntro()}
 function tbIntro(){const F=tbFam(me());if(F.intro||F.k>0)return;
   modal(`<div class="big">🎲</div><h2>Antes de começar</h2><div style="text-align:left">
-  <p class="small">🏠 A sua família começa em <b>janeiro de ${TB_ANO0}</b>, com renda líquida de <b>${brlR(TB_SAL)}</b> por mês e <b>nenhum dinheiro guardado</b>.</p>
+  <p class="small">🏠 A sua família começa em <b>janeiro de ${TB_ANO0}</b> e <b>sem nenhum dinheiro guardado</b>. São <b>duas pessoas adultas</b>, cada uma com renda líquida de <b>${brlR(TB_SAL1)}</b>, e <b>um(a) estudante adolescente</b>. A renda da família é de <b>${brlR(TB_SAL)}</b> por mês.</p>
   <p class="small">📅 O tabuleiro segue o <b>calendário real</b>: cada casa é um dia do mês. Todo sábado tem mercado, e as datas especiais caem no dia certo.</p>
   <p class="small">⚠️ <b>Janeiro é o mês mais pesado</b>: contas fixas, IPVA e mercado. Sem reserva, qualquer imprevisto vira dívida. Planeje antes de jogar o dado.</p>
   <p class="small">🚗 Quando a família juntar ${brlR(TB_TROCA)} (reserva + investimento), poderá trocar de carro.</p>
@@ -1704,7 +1704,7 @@ function tbSobra(){const ip=TB.m===0?(TB.ipva==='vista'?Math.round(tbIpvaV()*.95
 function tbTela(){const b=$('#tabbody');if(TB.fase==='apos')return tbApos();
   if(TB.fase==='plan'){const F=tbFam(me()),div=TB.dC+TB.dE,S=tbSobra(),ip=TB.m===0,f10=x=>Math.max(0,Math.floor(x/10)*10),r0=Math.min(200,f10(S)),i0=Math.min(400,f10(S-r0));
     b.innerHTML=`${tbCab()}
-    ${TB.k===0?`<div class="card"><b>📋 Como funciona</b><p class="small" style="margin:6px 0 0">Você vai cuidar do dinheiro de uma família, mês a mês, no calendário real, de janeiro de 2025 a dezembro de 2054: 30 anos. A cada mês, a família recebe a renda, paga as contas e você decide o que guardar. Depois, joga o dado e enfrenta o que aparecer. O que sobrar, e o que faltar, passa para o mês seguinte. A família começa <b>sem nenhum dinheiro guardado</b>.</p><p class="small" style="margin:6px 0 0">🔄 Se der errado, você pode recomeçar até o fim de novembro de ${TB_ANO0}. Ao começar dezembro, a família segue em frente.</p></div>`:''}
+    ${TB.k===0?`<div class="card"><b>📋 Como funciona</b><p class="small" style="margin:6px 0 0">Você vai cuidar do dinheiro de uma família de três pessoas: duas pessoas adultas, cada uma com renda líquida de ${brlR(TB_SAL1)} (${brlR(TB_SAL)} no total), e um(a) estudante adolescente. O jogo segue mês a mês, no calendário real, de janeiro de 2025 a dezembro de 2054: 30 anos. A cada mês, a família recebe a renda, paga as contas e você decide o que guardar. Depois, joga o dado e enfrenta o que aparecer. O que sobrar, e o que faltar, passa para o mês seguinte. A família começa <b>sem nenhum dinheiro guardado</b>.</p><p class="small" style="margin:6px 0 0">🔄 Se der errado, você pode recomeçar até o fim de novembro de ${TB_ANO0}. Ao começar dezembro, a família segue em frente.</p></div>`:''}
     <div class="card"><b>💵 O dinheiro do mês</b><table class="stab" style="margin-top:6px"><tbody>${TB.renda.map(x=>`<tr><td>${x[0]} ${x[1]}</td><td class="rpos">+ ${brlR(x[2])}</td></tr>`).join('')}${TB.car?`<tr><td>👛 Sobrou na carteira do mês passado</td><td class="rpos">+ ${brlR(TB.car)}</td></tr>`:''}
     ${TB.fix.map(x=>`<tr><td>${x[0]} ${x[1]}</td><td>− ${brlR(x[2])}</td></tr>`).join('')}${TB.parc.map(x=>`<tr><td>${x[0]} ${esc(x[1])}</td><td>− ${brlR(x[2])}</td></tr>`).join('')}
     ${ip?`<tr><td>🚗 IPVA (${TB.ipva==='vista'?'à vista, 5% de desconto':'parcela 1 de 3'})</td><td>− ${brlR(TB.ipva==='vista'?Math.round(tbIpvaV()*.95):tbIpvaV()/3)}</td></tr>`:''}
